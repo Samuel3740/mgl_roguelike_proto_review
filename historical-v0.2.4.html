@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>이전 버전 v0.2.4</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#1d120d;color:#f6eadb;font:16px/1.6 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}header,section,nav{padding:24px max(16px,calc(50vw - 600px))}header{background:#5b4a20;color:#fff}.version-note{margin:8px 0 0;color:#f3dfa8}nav{position:sticky;top:0;z-index:2;display:flex;gap:16px;overflow-x:auto;background:#1d120d;border-bottom:1px solid #54382a}nav a{flex:none;color:#d6ec8c;text-decoration:none}section{scroll-margin-top:52px}section:nth-of-type(even){background:#2b1a12}h1,h2,h3{line-height:1.25;margin:0}h2{font-size:28px}.lead{margin:8px 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}.sw{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}figure{margin:0}img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0c0705}figcaption{padding-top:8px}.muted{color:#dcc8b3}.v{color:#b9dc58;font-size:14px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #54382a;padding:10px;text-align:left}@media(max-width:600px){header,section,nav{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main>
+  <section id="move">
+    <h2>이동</h2>
+    <p class="lead">v0.2.4에서는 방향키 또는 WASD로 방 안을 한 칸씩 이동했습니다.</p>
+    <div class="grid"><figure><img src="images/v0.2.4/walk.webp" alt="방 안에서 전사가 이동하는 모습"><figcaption><h3>방 안에서 걷기</h3><p class="muted">이전 버전의 이동 화면입니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure></div>
+  </section>
+
+  <section id="ambush">
+    <h2>매복</h2>
+    <p class="lead">v0.2.4 기준: 일반 방에 처음 들어갈 때 10% 확률로 숨어 있던 몬스터가 나타났습니다. 이 매복 규칙은 v0.3.0의 걸음당 매복과 다른 과거 규칙입니다.</p>
+    <div class="grid">
+      <figure><img src="images/v0.2.4/ambush-clip.webp" alt="옆 방으로 이동한 순간 매복이 시작되는 모습"><figcaption><h3>방에 들어갈 때의 매복</h3><p class="muted">몬스터가 갑자기 나타나 전투가 시작됐습니다.</p><p class="v">v0.2.4 기준 매복</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/ambush.webp" alt="궁수가 바로 앞에 나타난 매복 화면"><figcaption><h3>매복에서 만난 몬스터</h3><p class="muted">다음 화면으로 전투가 이어졌습니다.</p><p class="v">v0.2.4 기준 매복</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="glint">
+    <h2>반짝임</h2>
+    <p class="lead">v0.2.4 기준으로 일반 방마다 25% 확률로 반짝임이 나왔습니다. 회복약은 70%, 해독제는 30% 확률이었습니다.</p>
+    <div class="grid">
+      <figure><img src="images/v0.2.4/glint-room.webp" alt="반짝이는 소모품이 놓인 방"><figcaption><h3>반짝임이 있는 방</h3><p class="muted">바닥의 반짝임을 밟아 소모품을 줍습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/glint-zoom.webp" alt="바닥 반짝임 확대"><figcaption><h3>반짝임 확대</h3><p class="muted">바닥 아이템 위치를 크게 볼 수 있습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/glint-taken.webp" alt="소모품을 주운 뒤"><figcaption><h3>주운 뒤</h3><p class="muted">소모품이 가방으로 들어갔습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/glint-full.webp" alt="가방에 자리가 없어 아이템이 남은 화면"><figcaption><h3>자리가 없을 때</h3><p class="muted">가방을 정리한 뒤 다시 밟아 주울 수 있었습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="chest">
+    <h2>상자</h2>
+    <p class="lead">v0.2.4 기준으로 몬스터가 있는 일반 방에서 12.5% 확률로 상자가 나왔습니다. 내용은 고급 검 또는 고급 방패였습니다.</p>
+    <div class="grid">
+      <figure><img src="images/v0.2.4/chest-room.webp" alt="몬스터 옆 닫힌 상자"><figcaption><h3>방에서 본 상자</h3><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/chest-closed.webp" alt="닫힌 상자"><figcaption><h3>닫힌 상자</h3><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/chest-full.webp" alt="가방에 자리가 없어 물건이 남은 상자"><figcaption><h3>물건이 남은 상자</h3><p class="muted">가방에 자리가 없으면 물건이 상자 안에 남았습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/chest-got.webp" alt="상자에서 장비를 꺼낸 화면"><figcaption><h3>상자를 연 순간</h3><p class="muted">철 방패를 획득한 화면입니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/chest-empty.webp" alt="모든 물건을 꺼낸 빈 상자"><figcaption><h3>빈 상자</h3><p class="muted">물건을 모두 꺼낸 상자는 비어 있는 상태로 남았습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="drop">
+    <h2>몬스터의 무기 드롭</h2>
+    <p class="lead">v0.2.4 기준 일반 몬스터는 30% 확률로 무기를 드롭했고, 중간보스는 고급 무기를 확정 드롭했습니다.</p>
+    <div class="grid">
+      <figure><img src="images/v0.2.4/drop-battle.webp" alt="몬스터 처치 직후"><figcaption><h3>전투 승리</h3><p class="muted">고블린 투사를 쓰러뜨리고 녹슨 장검을 얻었습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/drop-room.webp" alt="드롭한 장비가 가방으로 들어간 화면"><figcaption><h3>방으로 돌아온 뒤</h3><p class="muted">얻은 무기는 가방으로 들어갔습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/drop-floor.webp" alt="가방이 가득 차 바닥에 남은 검"><figcaption><h3>바닥에 남은 검</h3><p class="muted">가방이 가득 차면 무기가 바닥에 남았습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="fallen">
+    <h2>쓰러진 자리의 장비</h2>
+    <p class="lead">v0.2.4 기준 사망한 자리에 착용했던 검과 방패가 남고 다음 회차에 되찾을 수 있었습니다. 내구도가 다한 장비는 조각으로 표시됐습니다.</p>
+    <div class="grid">
+      <figure><img src="images/v0.2.4/dead.webp" alt="재시작 전 사망 화면"><figcaption><h3>사망 화면</h3><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/fallen-room.webp" alt="다음 회차에 쓰러진 자리의 장비가 남은 방"><figcaption><h3>다음 회차의 방</h3><p class="muted">지난 회차의 검과 방패가 그 자리에 남았습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/fallen-both.webp" alt="검과 방패가 함께 남은 자리"><figcaption><h3>검과 방패 모두 남음</h3><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/fallen-broken.webp" alt="검과 방패가 모두 부서진 자리"><figcaption><h3>모두 부서짐</h3><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/fallen-shield.webp" alt="방패만 부서진 자리"><figcaption><h3>방패만 부서짐</h3><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/fallen-sword.webp" alt="검만 부서진 자리"><figcaption><h3>검만 부서짐</h3><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/recover.webp" alt="쓰러진 자리에서 검을 되찾은 화면"><figcaption><h3>검을 되찾음</h3><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/recover-bag.webp" alt="되찾은 검이 가방에 들어간 화면"><figcaption><h3>되찾은 장비의 상태</h3><p class="muted">다시 사망하면 장비가 부서질 수 있었습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="bag">
+    <h2>가방</h2>
+    <p class="lead">v0.2.4 기준 가방은 4x4칸이었습니다. 검은 세로 4칸, 방패는 2x2칸, 소모품은 1칸을 차지했습니다.</p>
+    <div class="grid">
+      <figure><img src="images/v0.2.4/bag-items.webp" alt="착용 장비와 가방 물건을 비교하는 화면"><figcaption><h3>착용 장비와 비교</h3><p class="muted">검을 고르면 현재 장비와 능력 차이를 확인할 수 있었습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/bag-turn.webp" alt="검을 눕혀 가방 칸을 옮기는 화면"><figcaption><h3>검을 눕혀 옮김</h3><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/bag-full.webp" alt="모든 칸이 찬 가방"><figcaption><h3>가득 찬 가방</h3><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/bag-swords.webp" alt="서로 다른 다섯 종류의 검"><figcaption><h3>서로 다른 검</h3><p class="muted">v0.2.4부터 검마다 모습이 달랐습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/bag-discard.webp" alt="가방에서 아이템을 버리는 화면"><figcaption><h3>버리기</h3><p class="v">v0.2.4 기준</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="gear">
+    <h2>검과 방패</h2>
+    <p class="lead">v0.2.4 기준 검 다섯 종류와 방패 두 종류가 서로 다른 모습으로 표시됐습니다.</p>
+    <div class="grid sw">
+      <figure><img src="images/v0.2.4/sword-old.webp" alt="낡은 검"><figcaption><h3>낡은 검</h3><p class="v">일반 · 공격 +0</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/sword-goblin.webp" alt="고블린 장검"><figcaption><h3>고블린 장검</h3><p class="v">일반 · 공격 +1</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/sword-rusty.webp" alt="녹슨 장검"><figcaption><h3>녹슨 장검</h3><p class="v">일반 · 공격 +2</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/sword-soldier.webp" alt="병사의 검"><figcaption><h3>병사의 검</h3><p class="v">고급 · 공격 +3</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/sword-steel.webp" alt="강철 검"><figcaption><h3>강철 검</h3><p class="v">고급 · 공격 +4</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/shield-wood.webp" alt="나무 방패"><figcaption><h3>나무 방패</h3><p class="v">일반 · 방어 +0</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/shield-iron.webp" alt="철 방패"><figcaption><h3>철 방패</h3><p class="v">고급 · 방어 +1</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="battle">
+    <h2>전투</h2>
+    <p class="lead">v0.2.4 기준 적의 다음 행동을 예고했고, 약점과 실드, 완전 방어, 강공격을 사용했습니다.</p>
+    <div class="grid">
+      <figure><img src="images/v0.2.4/fighter.webp" alt="고블린 투사 전투 화면"><figcaption><h3>고블린 투사</h3><p class="muted">HP 35 · 실드 2 · 약점 검</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/rogue.webp" alt="고블린 도적 전투 화면"><figcaption><h3>고블린 도적</h3><p class="muted">HP 28 · 실드 2 · 약점 방패 · 30% 독 단검</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/archer.webp" alt="고블린 궁수 전투 화면"><figcaption><h3>고블린 궁수</h3><p class="muted">HP 36 · 실드 2 · 약점 검 · 전투 시작 시 화살 1회</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/hobgoblin.webp" alt="홉 고블린 전투 화면"><figcaption><h3>홉 고블린 · 중간보스</h3><p class="muted">HP 100 · 실드 2 · 약점 방패 · 두 번 공격 후 휴식</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/rider.webp" alt="고블린 라이더 전투 화면"><figcaption><h3>고블린 라이더 · 중간보스</h3><p class="muted">HP 82 · 실드 2 · 약점 검 · 활과 근접 공격 교대</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/boss.webp" alt="낙오된 고블린 검사 전투 화면"><figcaption><h3>낙오된 고블린 검사 · 최종보스</h3><p class="muted">HP 160 · 실드 6 · 약점 검 · 힘 모은 후 강공격</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/guard.webp" alt="완전 방어 화면"><figcaption><h3>완전 방어</h3><p class="muted">회차당 3회 사용 가능했습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/charge.webp" alt="강공격을 준비하는 화면"><figcaption><h3>강공격 · 힘 모으기</h3><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/strong.webp" alt="강공격 내려치기 화면"><figcaption><h3>강공격 · 내려치기</h3><p class="muted">공격력의 3배로 타격했습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+      <figure><img src="images/v0.2.4/poison.webp" alt="독 피해 화면"><figcaption><h3>독 피해</h3><p class="muted">중독은 3턴 동안 턴마다 3 피해를 주고 해독제로 해제했습니다.</p><p class="v">v0.2.4 기준</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="changes">
+    <h2>업데이트</h2>
+    <table>
+      <tbody>
+        <tr><th>v0.2.4 · 2026-12-26</th><td>상자를 더 크게 바꾸고 닫힘, 남은 물건, 빈 상자 상태를 구분했습니다. 검 다섯 종류와 방패 두 종류의 그림도 나눴습니다.</td></tr>
+        <tr><th>v0.2.3 · 2026-12-26</th><td>전투 승리 후 회복량을 12에서 11로 조정했습니다. 화면은 v0.2.2와 같습니다.</td></tr>
+        <tr><th>v0.2.2 · 2026-12-26</th><td>4x4 가방과 반짝임·상자 줍기를 추가했습니다. 쓰러진 자리에 검과 방패를 남겼습니다.</td></tr>
+      </tbody>
+    </table>
+  </section>
+  </main>
+</body>
+</html>
