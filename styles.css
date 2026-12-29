@@ -172,8 +172,15 @@ figure {
   background: #1d1d20;
 }
 img { max-width: 100%; height: auto; }
-figure img { display: block; width: 100%; height: auto; }
-#rooms img, .scene-gallery img, .photo-grid img { aspect-ratio: 16 / 9; }
+figure img, figure video { display: block; width: 100%; height: auto; }
+#rooms img, .scene-gallery img, .photo-grid img, .compare-pair img, figure video { aspect-ratio: 16 / 9; }
+figure video { background: #101013; }
+.compare-list { display: flex; flex-direction: column; gap: 14px; }
+.compare-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
 .video-figure { position: relative; border-color: rgba(223, 180, 91, 0.55); }
 .video-figure figcaption {
   display: flex;
@@ -235,5 +242,7 @@ th { color: var(--gold); }
   main { padding: 10px; }
   section { padding: 14px; }
   .info-grid, .metric-grid, .map-grid, .room-grid, .photo-grid { grid-template-columns: 1fr; }
+  .compare-pair { gap: 8px; }
+  .compare-pair figcaption { padding: 8px; font-size: 13px; }
   .stage-map { grid-template-columns: repeat(4, 36px); grid-auto-rows: 36px; }
 }
