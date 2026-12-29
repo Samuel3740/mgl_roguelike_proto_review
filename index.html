@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>로그라이크 게임 review</title>
+  <title>로그라이크 게임 review v0.4.0</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,7 +16,8 @@
       </div>
       <label class="version-picker">버전
         <select id="version-select" aria-label="버전 선택">
-          <option value="v0.3.0" selected>v0.3.0</option>
+          <option value="v0.4.0" selected>v0.4.0</option>
+          <option value="v0.3.0">v0.3.0</option>
           <option value="v0.2.4">v0.2.4</option>
           <option value="v0.2.3">v0.2.3</option>
           <option value="v0.2.2">v0.2.2</option>
@@ -38,194 +39,181 @@
   <main>
     <div id="latest-panel">
       <section id="overview">
-        <h2>개요</h2>
-        <p class="lead">어두운 고블린 던전을 탐험하고, 몬스터와 맞서며, 최종보스를 쓰러뜨려 던전을 클리어하는 로그라이크입니다.</p>
+        <h2>v0.4.0 개요</h2>
+        <p class="lead">한 층의 고블린 소굴을 탐험합니다. 시작 방과 보스 방을 포함한 모든 방은 같은 돌과 조명을 쓰고, 방마다 기둥과 바위와 철창 같은 오브젝트 배치가 바뀝니다.</p>
         <div class="info-grid">
-          <article><h3>조작</h3><p>방향키 또는 WASD로 이동하고, B키로 가방을 엽니다. 전투에서는 1~5 또는 ←/→와 Enter로 행동을 선택하며, Esc로 뒤로 갑니다. 마우스 클릭도 사용할 수 있습니다.</p></article>
-          <article><h3>회차 흐름</h3><p>스폰 방에서 출발해 일반 방과 보스 방을 탐험하고, 최종보스를 쓰러뜨리면 클리어합니다. 사망하면 재시작합니다.</p></article>
-          <article><h3>첫 회차 클리어율</h3><p>일반 몬스터를 피하는 방식 약 <strong>78.2%</strong>, 모두 싸우는 방식 약 <strong>69.3%</strong>입니다.</p></article>
-        </div>
-        <h3>주요 변경</h3>
-        <ul class="patch-list">
-          <li>완전 방어, 아이템, 그 밖의 행동 순서로 처리하는 새 전투</li>
-          <li>약점 노리기와 브레이크가 성공률 중심으로 변경</li>
-          <li>몬스터 실시간 이동, 추적, 기습과 걸을 때 매복</li>
-          <li>가방을 2x4로 줄이고 포션과 장비를 직접 선택해 사용</li>
-          <li>중간보스 유물과 스탯 성장, 어둡고 괴물다운 화면</li>
-        </ul>
-      </section>
-
-      <section id="exploration">
-        <h2>탐색</h2>
-        <p class="lead">초당 4칸으로 이동합니다. 몬스터는 방 안을 돌아다니며, 추적형 약 10%만 플레이어가 4칸 이내에 있을 때 따라옵니다.</p>
-        <div class="photo-grid">
-          <figure><img src="images/v0.3.0/walk.webp" alt="방 안에서 이동하는 전사"><figcaption><h3>이동 모션</h3><p>걸음당 0.25초, 초당 4칸입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/roaming.webp" alt="이동 중인 일반 몬스터"><figcaption><h3>실시간 방황과 추적</h3><p>추적형 약 10%는 플레이어가 4칸 이내에 있을 때 따라오고, 나머지는 돌아다닙니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/spawn-room.webp" alt="어두운 스폰 방"><figcaption><h3>방 종류</h3><p>스폰과 중간보스, 최종보스 방은 전용 방입니다. 일반 방은 어두운 계열로 나뉩니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/room-moss.webp" alt="이끼 방"><figcaption><h3>일반 방 예시</h3><p>이끼 테마의 일반 방입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/room-purple.webp" alt="보라 방"><figcaption><h3>일반 방 예시</h3><p>보라 테마의 일반 방입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/room-ice.webp" alt="얼음 방"><figcaption><h3>일반 방 예시</h3><p>얼음 테마의 일반 방입니다.</p></figcaption></figure>
+          <article><h3>방 배치</h3><p>가로 4칸, 세로 3칸의 배치판에 방 7~9개가 놓입니다. 시작 방은 (0,0), 최종보스 방은 (3,2)입니다.</p></article>
+          <article><h3>방 구성</h3><p>시작 방 1개, 중간보스 방 1개, 최종보스 방 1개, 일반 방 17개로 모두 20가지입니다.</p></article>
+          <article><h3>이동과 조우</h3><p>초당 4칸으로 걷고 일반 방에서는 걸음마다 매복 2%로 발생할 수 있습니다. 스테이지당 최대 5번입니다.</p></article>
         </div>
       </section>
 
-      <section id="encounters">
-        <h2>조우</h2>
+      <section id="map">
+        <h2>4×3 배치와 지도</h2>
+        <p class="lead">회차마다 방 수와 모양이 바뀌고, 지도에는 최종보스 방과 중간보스 방만 처음부터 표시됩니다.</p>
+        <div class="map-grid">
+          <article>
+            <h3>예시 1</h3>
+            <div class="stage-map" aria-label="4x3 배치 예시 1">
+              <span class="spawn">시작</span><span></span><span></span><span></span>
+              <span></span><span class="mid">중간</span><span></span><span></span>
+              <span></span><span></span><span></span><span class="final">최종</span>
+            </div>
+            <p>중간보스 방이 시작 방과 붙지 않은 칸에 놓입니다.</p>
+          </article>
+          <article>
+            <h3>예시 2</h3>
+            <div class="stage-map" aria-label="4x3 배치 예시 2">
+              <span class="spawn">시작</span><span></span><span class="mid">중간</span><span></span>
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span class="final">최종</span>
+            </div>
+            <p>일반 방은 서로 붙은 배치 칸으로 연결됩니다.</p>
+          </article>
+          <article>
+            <h3>예시 3</h3>
+            <div class="stage-map" aria-label="4x3 배치 예시 3">
+              <span class="spawn">시작</span><span></span><span></span><span></span>
+              <span></span><span></span><span class="mid">중간</span><span></span>
+              <span></span><span></span><span></span><span class="final">최종</span>
+            </div>
+            <p>중간보스 방이 최종보스 방으로 가는 유일한 길을 막을 수도 있습니다.</p>
+          </article>
+        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>종류</th><th>발생 조건</th><th>확률</th><th>먼저 공격</th></tr></thead>
+            <thead><tr><th>항목</th><th>v0.4.0 값</th></tr></thead>
             <tbody>
-              <tr><td>접촉</td><td>플레이어와 몬스터가 닿음</td><td>닿으면 전투 시작</td><td>선제타격 없음. 기본 전투 순서 적용</td></tr>
-              <tr><td>기습</td><td>한쪽이 1초 이상 멈춘 상대에게 다가가 닿음. 보스에게는 발생하지 않음</td><td>조건을 만족하면 확정. 첫 타격의 20%가 약점 공격(피해 1.3배)</td><td>다가간 쪽이 먼저 1회 공격. 기습만으로는 어느 쪽도 쓰러뜨리거나 승리할 수 없고 HP가 1 남음</td></tr>
-              <tr><td>걷는 매복</td><td>일반 방을 걸을 때 발생. 입장 후와 전투 후 10걸음은 안전</td><td>걸음마다 1%, 방마다 최대 1회</td><td>선제타격 없이 기본 전투 시작</td></tr>
+              <tr><td>배치판</td><td>가로 4 × 세로 3</td></tr>
+              <tr><td>방 수</td><td>7~9개</td></tr>
+              <tr><td>중간보스 방 위치</td><td>시작 방과 붙지 않은 칸 8곳 중 같은 확률</td></tr>
+              <tr><td>유일한 길 차단 가능성</td><td>약 52%</td></tr>
+              <tr><td>죽은 방 위치 재배치</td><td>다음 회차에 반드시 나오고 일반 방은 약 11%로 같은 칸에 다시 나올 수 있음</td></tr>
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section id="rooms">
+        <h2>방 20가지</h2>
+        <p class="lead">방 번호는 방마다 고정됩니다. 같은 번호의 방은 같은 배치와 장애물 조합을 사용합니다.</p>
+        <div class="room-grid">
+          <figure><img src="images/v0.4.0/room-01.png" alt="1번 시작 방 배치"><figcaption><h3>1 · 시작 방</h3><p>소모품과 부서진 기둥을 둘러놓은 시작 방.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-02.png" alt="2번 중간보스 방 배치"><figcaption><h3>2 · 중간보스 방</h3><p>바위와 기둥을 둘러싼 투기장형 방.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-03.png" alt="3번 최종보스 방 배치"><figcaption><h3>3 · 최종보스 방</h3><p>양쪽과 중앙에 기둥을 두른 대형 전투 홀.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-04.png" alt="4번 기둥 회랑 배치"><figcaption><h3>4 · 기둥 회랑</h3><p>위아래로 두 줄의 기둥을 배치.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-05.png" alt="5번 바위 동굴 배치"><figcaption><h3>5 · 바위 동굴</h3><p>중앙에 빈 공간을 남긴 바위 덩어리.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-06.png" alt="6번 철창 울타리 배치"><figcaption><h3>6 · 철창 울타리</h3><p>두 줄의 철창에 우회 통로를 둠.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-07.png" alt="7번 앞 모서리 감옥 배치"><figcaption><h3>7 · 앞 모서리 감옥</h3><p>양쪽 앞 모서리에 철창 감옥을 만듦.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-08.png" alt="8번 부서진 벽 배치"><figcaption><h3>8 · 부서진 벽</h3><p>중앙을 둘러싼 부서진 벽과 틈.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-09.png" alt="9번 가로 좁은 길 배치"><figcaption><h3>9 · 가로 좁은 길</h3><p>벽 구간을 엇갈리게 둔 좌우 통로.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-10.png" alt="10번 함락된 모서리 배치"><figcaption><h3>10 · 함락된 모서리</h3><p>위쪽 오른쪽과 아래쪽 일부가 바위에 막힘.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-11.png" alt="11번 비스듬한 말뚝 배치"><figcaption><h3>11 · 비스듬한 말뚝</h3><p>왼쪽 아래에서 오른쪽 위로 기울어진 말뚝.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-12.png" alt="12번 짐 더미 배치"><figcaption><h3>12 · 짐 더미</h3><p>뒤쪽과 중앙에 상자와 통을 쌓음.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-13.png" alt="13번 꺾이는 벽 배치"><figcaption><h3>13 · 꺾이는 벽</h3><p>중앙 주변을 가로지르는 네 갈래 벽.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-14.png" alt="14번 종유석 방 배치"><figcaption><h3>14 · 종유석 방</h3><p>바닥 곳곳에 종유석을 흩어놓음.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-15.png" alt="15번 뒤쪽 감옥 배치"><figcaption><h3>15 · 뒤쪽 감옥</h3><p>뒤쪽 벽을 따라 작은 감옥을 연속 배치.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-16.png" alt="16번 양면 방책 배치"><figcaption><h3>16 · 양면 방책</h3><p>양쪽에서 들어오는 말뚝 방책 두 줄.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-17.png" alt="17번 쓰러진 기둥 배치"><figcaption><h3>17 · 쓰러진 기둥</h3><p>세로 기둥과 가로로 쓰러진 기둥을 혼합.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-18.png" alt="18번 야영지 배치"><figcaption><h3>18 · 야영지</h3><p>양쪽에 오두막 두 채와 중앙 화덕을 둠.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-19.png" alt="19번 오른쪽 초승달 바위 배치"><figcaption><h3>19 · 오른쪽 초승달 바위</h3><p>오른쪽 출구 앞에 초승달 모양 바위.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-20.png" alt="20번 위아래 벽 통로 배치"><figcaption><h3>20 · 위아래 벽 통로</h3><p>위쪽과 아래쪽 출구 뒤에 벽 통로를 둠.</p></figcaption></figure>
+        </div>
+      </section>
+
+      <section id="obstacles">
+        <h2>오브젝트와 장애물</h2>
         <div class="photo-grid">
-          <figure><img src="images/v0.3.0/raid-player.webp" alt="전사가 먼저 기습하는 모습"><figcaption><h3>전사의 기습</h3><p>멈춘 몬스터에게 다가가 기본 공격을 먼저 합니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/raid-monster.webp" alt="몬스터가 기습하는 모습"><figcaption><h3>몬스터 기습</h3><p>멈춘 전사에게 추적형 몬스터가 다가갑니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/walking-ambush.webp" alt="걷는 매복"><figcaption><h3>걷는 매복</h3><p>입장 직후와 전투 직후 10걸음 동안은 발생하지 않습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-04.png" alt="기둥이 길을 막는 방"><figcaption><h3>기둥과 바위</h3><p>기둥과 바위는 플레이어와 몬스터의 길을 막습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-06.png" alt="철창 울타리가 길을 나누는 방"><figcaption><h3>철창과 벽</h3><p>철창과 벽은 통로를 나누고 우회로를 따라 이동할 수 있습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.4.0/room-17.png" alt="쓰러진 기둥과 바닥 장식"><figcaption><h3>기둥과 바닥 장식</h3><p>쓰러진 기둥은 막고, 뼈와 잔해 같은 바닥 장식은 막지 않습니다.</p></figcaption></figure>
+        </div>
+        <p class="lead">막히지 않은 칸은 서로 이어집니다. 출구와 그 안쪽 칸, 방 중앙, 사망 위치 칸, 흔적 칸, 몬스터 시작 칸은 막히지 않습니다.</p>
+      </section>
+
+      <section id="encounters">
+        <h2>매복과 추적</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>항목</th><th>v0.4.0 규칙</th></tr></thead>
+            <tbody>
+              <tr><td>매복 확률</td><td>일반 방에서 걸음마다 2%</td></tr>
+              <tr><td>회차당 제한</td><td>최대 5번</td></tr>
+              <tr><td>입장 직후 안전</td><td>10걸음</td></tr>
+              <tr><td>전투 직후 안전</td><td>10걸음</td></tr>
+              <tr><td>추적 거리</td><td>가로와 세로 합이 4칸 이내</td></tr>
+              <tr><td>추적 속도</td><td>도적은 다른 몬스터보다 빠르고 추적은 플레이어보다 느림</td></tr>
+              <tr><td>기습 멈춤 기준</td><td>상대가 1초 이상 멈춘 경우에 다가간 쪽이 먼저 공격</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="movement">
+        <h2>탐색과 지도</h2>
+        <div class="info-grid">
+          <article><h3>이동 속도</h3><p>초당 4칸입니다. 걸음 하나는 0.25초입니다.</p></article>
+          <article><h3>몬스터 이동</h3><p>일반 몬스터는 무작위로 걷거나 멈추고, 약 10%가 추적형입니다. 추적형도 장애물을 돌아가는 가장 짧은 길로 옵니다.</p></article>
+          <article><h3>보스 방</h3><p>중간보스 방은 들어가면 문이 잠기고 처치해야 열립니다. 최종보스 방은 고정 위치를 지도에서 표시합니다.</p></article>
+          <article><h3>사망 위치</h3><p>착용 장비와 방패가 바닥에 떨어진 모습으로 표시됩니다. 부서진 장비는 조각으로 표시됩니다.</p></article>
+        </div>
+      </section>
+
+      <section id="difficulty">
+        <h2>난이도 측정</h2>
+        <p class="lead">새 시드 20,000회의 기준 첫 회차 클리어율입니다.</p>
+        <div class="metric-grid">
+          <article><strong>77.5%</strong><span>일반 몬스터를 피하는 방식</span></article>
+          <article><strong>69.0%</strong><span>모든 일반 몬스터를 싸우는 방식</span></article>
+          <article><strong>0.49 / 0.38</strong><span>회차당 매복 평균(피함 / 전투)</span></article>
         </div>
       </section>
 
       <section id="battle">
-        <h2>전투</h2>
-        <p class="lead">행동은 완전 방어, 아이템, 그 밖의 행동 순서로 처리합니다. 같은 우선순위에서는 민첩이 높은 쪽이 먼저이며, 민첩이 같으면 플레이어가 먼저 행동합니다.</p>
+        <h2>전투 유지 사항</h2>
+        <p class="lead">v0.4.0에서는 방 배치와 이동이 바뀌었지만 전투의 행동 방식은 v0.3.0을 유지합니다.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>행동</th><th>효과</th><th>순서·제한</th></tr></thead>
+            <thead><tr><th>시스템</th><th>효과</th></tr></thead>
             <tbody>
-              <tr><td>완전 방어</td><td>그 턴의 공격과 독 단검의 중독을 막음</td><td>회차당 3회, 항상 먼저</td></tr>
-              <tr><td>아이템</td><td>회복약 또는 해독제를 사용</td><td>포션 사용은 1턴 소비</td></tr>
-              <tr><td>검 공격</td><td>근접 타격, 약점 노리기 선택 가능</td><td>민첩 순서로 진행</td></tr>
-              <tr><td>방패 치기</td><td>공격력 절반 타격</td><td>받는 공격 피해도 절반으로 감소</td></tr>
-              <tr><td>강공격</td><td>공격력 2배로 즉시 타격</td><td>다음 턴에는 공격 계열 대신 숨 고르기</td></tr>
-              <tr><td>넘기기</td><td>아무 행동도 하지 않음</td><td>강공격 뒤에는 “숨 고르기”로 표시</td></tr>
+              <tr><td>행동 순서</td><td>완전 방어, 아이템, 공격 순서로 처리</td></tr>
+              <tr><td>약점 노리기</td><td>공격할 때 약점을 노릴지 선택하며 성공 시 피해 1.3배와 브레이크 수치 1 감소</td></tr>
+              <tr><td>강공격</td><td>즉시 공격력 2배로 타격하고 다음 턴 공격을 소모</td></tr>
+              <tr><td>방패 치기와 완전 방어</td><td>방패 치기는 받는 공격 피해를 절반으로 줄이고, 완전 방어는 회차당 3회</td></tr>
+              <tr><td>회복</td><td>승리해도 HP를 회복하지 않으며 포션과 재생 유물로만 회복</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="info-grid">
-          <article><h3>약점 성공률과 브레이크</h3><p>기본 성공률은 30%입니다. 적 HP가 절반 이하이면 25%p, 4분의 1 이하이면 35%p를 더하며 두 보너스는 중복되지 않습니다. 적이 직전 턴에 공격하지 않았다면 30%p를 더하고, 최종보스에게는 5%p를 뺍니다. 성공하면 피해가 1.3배(내림)가 되고 브레이크 수치가 1 줄며, 실패하면 빗나갑니다. 브레이크 상태에서는 성공률이 100%입니다.</p></article>
-          <article><h3>민첩과 2회 행동</h3><p>확률은 기본 15%에 민첩 차이당 2%p를 더하거나 빼며 5~30%로 제한합니다. 검 공격은 두 번 타격합니다. 강공격에 발동하면 한 번만 타격하고 다음 턴에도 공격할 수 있습니다. 방패 치기에는 발동하지 않습니다.</p></article>
-          <article><h3>독과 포션</h3><p>독은 전투 중 턴마다 2 피해, 탐색 중 5걸음마다 1 피해입니다. 전투가 끝나도 해독제로 풀 때까지 남습니다. 회복약은 HP를 30 회복합니다.</p></article>
-        </div>
-        <div class="photo-grid">
-          <figure><img src="images/v0.3.0/weakpoint-base.webp" alt="약점 노리기 기본 성공률"><figcaption><h3>약점 성공률</h3><p>현재 상태에 따라 성공률이 화면에 표시됩니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/weakpoint-state.webp" alt="상태에 따라 달라지는 약점 성공률"><figcaption><h3>상태 보너스</h3><p>적의 HP와 직전 행동에 따라 성공률이 달라집니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/weakpoint-hit.webp" alt="약점 적중"><figcaption><h3>약점 적중</h3><p>피해를 주고 브레이크 수치를 줄입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/weakpoint-miss.webp" alt="약점 공격 빗나감"><figcaption><h3>약점 빗나감</h3><p>실패하면 피해를 주지 않습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/weakpoint-break.webp" alt="브레이크 화면"><figcaption><h3>브레이크</h3><p>깨진 턴과 다음 턴을 쉬고, 받는 피해가 2배가 됩니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/strong-hit.webp" alt="강공격 화면"><figcaption><h3>강공격</h3><p>2배 피해를 즉시 줍니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/strong-recovery.webp" alt="강공격 뒤 숨 고르기 메뉴"><figcaption><h3>숨 고르기 선택</h3><p>강공격 다음 턴에는 공격 대신 숨을 고를 수 있습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/strong-breath.webp" alt="숨을 고르는 전투 턴"><figcaption><h3>숨 고르기</h3><p>공격을 쉬며 다음 행동을 준비합니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/double-player.webp" alt="전사의 2회 행동"><figcaption><h3>2회 행동</h3><p>플레이어와 몬스터 모두 발생할 수 있습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/double-second-hit.webp" alt="전사의 두 번째 타격"><figcaption><h3>두 번째 타격</h3><p>검 공격의 2회 행동은 두 번 타격합니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/double-enemy.webp" alt="몬스터의 2회 행동"><figcaption><h3>몬스터의 2회 행동</h3><p>적도 확률에 따라 두 번 행동합니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/potion-bag.webp" alt="전투 중 가방에서 포션 선택"><figcaption><h3>전투 중 가방</h3><p>가방을 열어 회복약을 선택합니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/potion-drink.webp" alt="전투 중 회복약 사용"><figcaption><h3>회복약 사용</h3><p>포션을 마시는 행동은 한 턴을 씁니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/potion-healed.webp" alt="회복약 사용"><figcaption><h3>회복약</h3><p>전투 중 사용하면 1턴을 소비합니다.</p></figcaption></figure>
-        </div>
-      </section>
-
-      <section id="monsters">
-        <h2>몬스터 도감</h2>
-        <div class="codex">
-          <article class="player-comparison"><div><h3>전사 · 플레이어 기준</h3><p><strong>HP 100 · 공격 10 · 방어 5 · 민첩 10</strong></p><p>몬스터 능력치를 비교할 때 참고하는 기본 전사 능력치입니다.</p></div></article>
-          <article><img src="images/v0.3.0/monster-fighter.webp" alt="고블린 투사"><div><h3>고블린 투사</h3><p><strong>HP 35 · 공격 14 · 방어 0 · 민첩 6 · 브레이크 1</strong></p><p>근접만 공격합니다.</p></div></article>
-          <article><img src="images/v0.3.0/monster-rogue.webp" alt="고블린 도적"><div><h3>고블린 도적</h3><p><strong>HP 28 · 공격 20 · 방어 0 · 민첩 9 · 브레이크 1</strong></p><p>공격마다 30%로 독 단검을 사용합니다.</p></div></article>
-          <article><img src="images/v0.3.0/monster-archer.webp" alt="고블린 궁수"><div><h3>고블린 궁수</h3><p><strong>HP 36 · 공격 18 · 방어 0 · 민첩 12 · 브레이크 1</strong></p><p>원거리 활 공격을 합니다.</p></div></article>
-          <article><img src="images/v0.3.0/monster-hobgoblin.webp" alt="홉 고블린"><div><h3>홉 고블린</h3><p><strong>HP 100 · 공격 22 · 방어 0 · 민첩 3 · 브레이크 2</strong></p><p>두 번 공격하고 두 번 쉽니다. 두 번째 공격은 강공격입니다.</p></div></article>
-          <article><img src="images/v0.3.0/monster-rider.webp" alt="고블린 라이더"><div><h3>고블린 라이더</h3><p><strong>HP 82 · 공격 18 · 방어 0 · 민첩 8 · 브레이크 2</strong></p><p>활 공격은 9입니다. 활과 근접 2회를 번갈아 쓰며 강공격과 넘기기를 섞습니다.</p></div></article>
-          <article><img src="images/v0.3.0/monster-swordsman.webp" alt="낙오된 고블린 검사"><div><h3>낙오된 고블린 검사</h3><p><strong>HP 280 · 공격 22 · 방어 2 · 민첩 7 · 브레이크 3</strong></p><p>보스 심리전으로 공격, 강공격, 넘기기를 섞습니다.</p></div></article>
-        </div>
-      </section>
-
-      <section id="bosses">
-        <h2>보스 방과 보상</h2>
-        <p class="lead">중간보스 방에 들어가면 문이 잠기며, 보스를 쓰러뜨려야 나갈 수 있습니다. 보스는 HP가 30% 이하일 때 전투 중 한 번 포션을 마셔 최대 HP의 15%를 회복하고, 그 턴에는 공격하지 않습니다.</p>
-        <div class="photo-grid">
-          <figure><img src="images/v0.3.0/midboss-locked.webp" alt="잠긴 중간보스 방"><figcaption><h3>문이 잠긴 방</h3><p>보스를 처치하기 전에는 나갈 수 없습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/midboss-try-exit.webp" alt="잠긴 문으로 나가려는 장면"><figcaption><h3>잠긴 문</h3><p>중간보스를 쓰러뜨리기 전에는 출구를 열 수 없습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/midboss-unlocked.webp" alt="중간보스 처치 뒤 열린 문"><figcaption><h3>열린 문</h3><p>중간보스를 처치하면 방을 나갈 수 있습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/rider-locked.webp" alt="라이더가 있는 잠긴 중간보스 방"><figcaption><h3>라이더 방</h3><p>고블린 라이더가 중간보스로 나온 경우입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/boss-trace.webp" alt="보스 흔적"><figcaption><h3>보스 힌트</h3><p>보스 방 주변에서는 행동 흔적을 일부 보여 줍니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/reward-hobgoblin.webp" alt="홉 고블린 보상"><figcaption><h3>중간보스 보상</h3><p>공격 +2, 방어 +1, 최대 HP +10, 민첩 +1과 유물 1개를 얻습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/relic-bag.webp" alt="보스 유물"><figcaption><h3>유물</h3><p>가방을 차지하지 않고 회차 중 적용됩니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/reward-rider.webp" alt="라이더 보상"><figcaption><h3>라이더 보상</h3><p>중간보스를 잡으면 성장과 유물을 얻습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/clear.webp" alt="클리어 화면"><figcaption><h3>최종보스 보상</h3><p>낙오된 검사의 검을 드롭하고 클리어 화면에 표시됩니다.</p></figcaption></figure>
         </div>
       </section>
 
       <section id="items">
-        <h2>아이템과 장비</h2>
-        <p class="lead">반짝임은 소모품, 상자는 장비를 줍습니다. 일반 몬스터 처치 시 65% 확률로 소모품을 떨어뜨립니다.</p>
+        <h2>아이템과 가방</h2>
         <div class="info-grid">
-          <article><h3>소모품 비율</h3><p>회복약 70%, 해독제 30%. 회복약은 HP 30, 해독제는 중독을 해제합니다.</p></article>
-          <article><h3>반짝임과 상자</h3><p>일반 방마다 반짝임이 40% 확률로 나타납니다. 보이는 몬스터가 있는 일반 방에는 35% 확률로 상자가 나옵니다. 상자는 싸우지 않고 열 수 있습니다.</p></article>
-          <article><h3>가방</h3><p>2x4 총 8칸. 검은 세로 4칸, 방패는 2x2입니다. 검과 방패는 착용 칸과 가방 칸을 분리합니다.</p></article>
-          <article><h3>유물</h3><ul><li>힘의 부적: 공격 +2</li><li>수호의 부적: 방어 +2</li><li>바람의 깃털: 민첩 +3</li><li>재생의 반지: 전투 4턴마다 HP 6 회복</li></ul></article>
-        </div>
-        <div class="photo-grid">
-          <figure><img src="images/v0.3.0/consumable-glint.webp" alt="소모품 반짝임"><figcaption><h3>소모품 반짝임</h3><p>밟으면 회복약 또는 해독제를 줍습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/chest-no-room.webp" alt="가방에 자리가 없어 열지 못한 상자"><figcaption><h3>가방에 자리가 없음</h3><p>가방이 가득 차면 상자 안의 물건을 꺼낼 수 없습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/chest-item-left.webp" alt="물건이 남아 있는 상자"><figcaption><h3>물건이 남은 상자</h3><p>자리가 없어 가져오지 못한 장비는 상자에 남습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/chest-taken.webp" alt="상자에서 장비를 가져가는 장면"><figcaption><h3>장비 획득</h3><p>가방에 자리를 만든 뒤 남은 장비를 가져옵니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/chest-closed.webp" alt="닫힌 상자"><figcaption><h3>상자</h3><p>검은 일반 60%, 고급 40%입니다. 방패는 고급으로 나옵니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/bag-start.webp" alt="시작 가방"><figcaption><h3>시작 소모품</h3><p>회복약 2개와 해독제 1개로 시작합니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/bag-gear.webp" alt="장비가 든 가방"><figcaption><h3>장비 정리</h3><p>탐색 중에만 장비 교체와 정리가 가능합니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/gear-glint.webp" alt="작은 장비 반짝임"><figcaption><h3>장비 반짝임</h3><p>바닥 장비는 주변보다 아주 작은 반짝임을 사용합니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/gear-no-glint.webp" alt="반짝임이 없는 바닥 장비"><figcaption><h3>반짝임이 꺼진 순간</h3><p>장비 반짝임은 짧게 나타났다가 사라집니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/gear-glint-zoom.webp" alt="바닥 장비 반짝임 확대"><figcaption><h3>반짝임 확대</h3><p>바닥 장비의 작은 효과를 확대한 모습입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/chest-empty.webp" alt="빈 상자"><figcaption><h3>빈 상자</h3><p>물건을 가져간 상자는 열린 채로 남습니다.</p></figcaption></figure>
-        </div>
-        <h3>내구도와 등급</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>등급</th><th>검 예시</th><th>방패 예시</th><th>내구도</th></tr></thead>
-            <tbody>
-              <tr><td>일반</td><td>고블린 장검 +1, 녹슨 장검 +2</td><td>나무 방패 +0</td><td>1회 사망</td></tr>
-              <tr><td>고급</td><td>병사의 검 +3, 강철 검 +4</td><td>철 방패 +1</td><td>2회 사망</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="death">
-        <h2>사망과 회수</h2>
-        <p class="lead">사망하면 착용 검과 방패가 바닥에 남습니다. 가방 속 물건은 사라집니다. 무기가 파괴되면 조각만 남고 회수할 것이 없습니다.</p>
-        <div class="photo-grid">
-          <figure><img src="images/v0.3.0/death.webp" alt="재시작만 있는 사망 화면"><figcaption><h3>사망 화면</h3><p>장비 설명이나 선택 없이 재시작만 표시됩니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/gear-recovered.webp" alt="검과 방패 회수"><figcaption><h3>장비 회수</h3><p>검을 먼저 가방에 넣고 방패는 자리에 남을 수 있습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/gear-shield-left.webp" alt="회수되지 못하고 바닥에 남은 방패"><figcaption><h3>남은 방패</h3><p>가방에 자리가 없으면 장비가 바닥에 남습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/gear-broken.webp" alt="부서진 장비"><figcaption><h3>부서진 장비</h3><p>내구도가 0이 되면 조각으로 표시합니다.</p></figcaption></figure>
-          <figure><img src="images/v0.3.0/gear-fragments.webp" alt="회수할 수 없는 조각"><figcaption><h3>조각 자리</h3><p>조각을 밟아도 회수할 장비가 없다고 알립니다.</p></figcaption></figure>
+          <article><h3>반짝임</h3><p>일반 방마다 40% 확률로 한 개 나타나며 회복약 70%, 해독제 30%입니다.</p></article>
+          <article><h3>상자</h3><p>몬스터가 보이는 일반 방마다 35% 확률로 하나 나타나며 싸우지 않고 열 수 있습니다.</p></article>
+          <article><h3>가방</h3><p>가로 2칸, 세로 4칸의 8칸입니다. 검은 세로 4칸, 방패는 2×2입니다.</p></article>
+          <article><h3>사망 위치</h3><p>착용 장비가 바닥에 떨어지고 부서진 장비는 조각으로 표시됩니다.</p></article>
         </div>
       </section>
 
       <section id="updates">
         <h2>업데이트</h2>
-        <p class="lead">v0.2.4와 v0.3.0의 주요 차이를 비교합니다.</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>항목</th><th>v0.2.4</th><th>v0.3.0</th></tr></thead>
-            <tbody>
-              <tr><td>매복</td><td>일반 방에 처음 들어갈 때 10% 확률</td><td>일반 방을 걸을 때마다 1%, 방마다 최대 1회</td></tr>
-              <tr><td>가방</td><td>검과 방패가 각기 자리를 차지하는 4x4 가방</td><td>검과 방패를 다르게 배치하는 2x4 가방</td></tr>
-              <tr><td>약점</td><td>몬스터별 고정 약점과 고정 실드 규칙</td><td>고정 약점 없이 공격 종류를 고르고 성공률로 약점 노리기</td></tr>
-              <tr><td>강공격</td><td>힘을 모은 뒤 다음 턴에 3배 피해</td><td>공격력 2배로 즉시 타격. 다음 턴은 숨 고르기</td></tr>
-              <tr><td>일반 몬스터 보상</td><td>30% 무기 드롭 중심</td><td>65%로 소모품 드롭, 무기 드롭은 최종보스만</td></tr>
-              <tr><td>고블린 검사</td><td>HP 160이며 힘을 모으고 예고한 강공격</td><td>HP 280이며 예고 없이 공격·강공격·넘기기를 심리전으로 사용</td></tr>
-              <tr><td>탐색 화면</td><td>몬스터가 고정된 방과 밝은 화면</td><td>몬스터의 방황·추적과 어두운 던전 연출</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <ul class="patch-list">
+          <li>방 배치판을 가로 4칸, 세로 3칸으로 구성하고 방 수가 7~9개로 유지됩니다.</li>
+          <li>시작 방과 보스 방을 포함한 방 20가지와 고블린 소굴의 단일 돌 조명을 추가했습니다.</li>
+          <li>기둥, 바위, 벽, 철창과 기타 장애물을 길을 막는 오브젝트로 구현했습니다.</li>
+          <li>몬스터 추적은 장애물을 돌아가는 가장 짧은 길로 이동합니다.</li>
+          <li>중간보스 방 위치 확률을 52% 경로 차단 가능성에 맞췄습니다.</li>
+          <li>일반 방 매복을 걸음당 2%로 변경했고 회차당 최대 5번입니다.</li>
+          <li>입장 직후와 전투 직후 10걸음은 매복에서 안전합니다.</li>
+          <li>새 난이도 측정값은 피함 77.5%, 전투 69.0%입니다.</li>
+        </ul>
       </section>
     </div>
 
     <div id="alternate-panel" hidden></div>
   </main>
 
-  <footer><p class="disclaimer">사진은 설명을 위해 연출한 장면이며 실제 플레이와 조금 다를 수 있습니다.</p></footer>
-
-  <script src="app.js" defer></script>
+  <script src="app.js"></script>
 </body>
 </html>
