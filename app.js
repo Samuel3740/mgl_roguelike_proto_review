@@ -293,7 +293,9 @@
 
   function updateTerminology(value) {
     return value
-      .replace(/방(?=$|[\s.,!?·:;()[\]{}]|은|이|을|에|에서|으로|과|마다|의|만|까지|도|부터|처럼|인|입|하고|보다|당|끼리|조차|뿐)/g, "맵")
+      .replace(/방(?=$|[\s.,!?·:;()[\]{}]|은|이|을|에|에서|으로|과|마다|의|만|까지|도|부터|처럼|인|입|하고|보다|당|끼리|조차|뿐)/g, function (match, offset, text) {
+        return offset > 0 && text.charAt(offset - 1) === "가" ? match : "맵";
+      })
       .replace(/한\s*층/g, "한 스테이지")
       .replace(/(\d+)\s*층/g, "$1스테이지")
       .replace(/층당/g, "스테이지당");
