@@ -34,7 +34,6 @@ body {
   justify-content: space-between;
   gap: 16px;
 }
-.eyebrow { margin: 0 0 2px; color: var(--gold); font-size: 12px; letter-spacing: .12em; }
 h1 { margin: 0; font-size: 24px; }
 h2 { margin: 0 0 12px; font-size: 28px; }
 h3 { margin: 0 0 8px; }
@@ -75,33 +74,65 @@ h3 { margin: 0 0 8px; }
   max-width: 1180px;
   margin: 0 auto;
   padding: 10px 18px 8px;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
-  overflow-x: auto;
   background: var(--bg);
-  scrollbar-width: thin;
 }
 .has-old-version .category-menu { top: calc(78px + var(--old-banner-height)); }
-.category-menu a {
-  flex: 0 0 auto;
+.menu-group {
+  position: relative;
+  min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--panel);
+}
+.menu-group summary {
+  overflow: hidden;
+  padding: 7px 9px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.menu-group[open], .menu-group.active-group { border-color: var(--gold); }
+.menu-group[open] summary, .menu-group.active-group summary { color: var(--gold); }
+.menu-links {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 21;
+  display: flex;
+  width: min(80vw, 280px);
+  flex-direction: column;
+  gap: 4px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px #0009;
+}
+.menu-group:nth-last-child(-n+2) .menu-links { right: 0; left: auto; }
+.category-menu a {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px;
   color: var(--text);
   text-decoration: none;
-  white-space: nowrap;
+  line-height: 1.35;
 }
 .category-menu a.active { border-color: var(--gold); color: var(--gold); }
 main { max-width: 1180px; margin: 0 auto; padding: 18px; }
 section {
-  scroll-margin-top: 136px;
+  scroll-margin-top: 208px;
   margin: 0 0 18px;
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 20px;
   background: var(--panel);
 }
-.has-old-version section { scroll-margin-top: 190px; }
+.has-old-version section { scroll-margin-top: calc(208px + var(--old-banner-height)); }
 .lead { max-width: 860px; color: #d4cfc4; line-height: 1.7; }
 .info-grid, .metric-grid, .map-grid {
   display: grid;
@@ -133,7 +164,9 @@ figure {
   border-radius: 10px;
   background: #1d1d20;
 }
+img { max-width: 100%; height: auto; }
 figure img { display: block; width: 100%; height: auto; }
+#rooms img, .scene-gallery img { aspect-ratio: 16 / 9; }
 figcaption { padding: 12px; line-height: 1.45; }
 figcaption p { margin: 0; color: var(--muted); }
 .table-wrap { width: 100%; overflow-x: auto; }
@@ -141,6 +174,7 @@ table { width: 100%; border-collapse: collapse; min-width: 520px; }
 th, td { border-bottom: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
 th { color: var(--gold); }
 .patch-list { margin: 0; padding-left: 20px; line-height: 1.75; }
+.no-photos { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
 .stage-map {
   display: grid;
   grid-template-columns: repeat(4, 42px);
@@ -162,18 +196,19 @@ th { color: var(--gold); }
 .stage-map .final { border-color: #b75b55; color: #efaaa2; background: #3b2424; }
 #alternate-panel { min-height: 70vh; }
 .alternate { max-width: 1180px; }
-.no-photos { color: var(--muted); }
-#old-frame { width: 100%; height: 80vh; min-height: 720px; border: 0; background: #fff; }
+.archive-error { padding: 20px; color: #ffb5a8; }
 @media (max-width: 760px) {
   .title-row { min-height: 68px; padding: 8px 12px; }
   h1 { font-size: 19px; }
   .old-banner { top: 68px; flex-wrap: wrap; }
-  .category-menu { top: 68px; padding: 8px 12px; }
+  .category-menu { top: 68px; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 12px; }
   .has-old-version .category-menu { top: calc(68px + var(--old-banner-height)); }
+  .menu-group summary { padding: 7px 5px; font-size: 11px; text-align: center; }
+  .menu-group:nth-child(4n+3) .menu-links,
+  .menu-group:nth-child(4n) .menu-links { right: 0; left: auto; }
   main { padding: 10px; }
-  section { scroll-margin-top: 122px; padding: 14px; }
-  .has-old-version section { scroll-margin-top: 176px; }
+  section { scroll-margin-top: 200px; padding: 14px; }
+  .has-old-version section { scroll-margin-top: calc(200px + var(--old-banner-height)); }
   .info-grid, .metric-grid, .map-grid, .room-grid, .photo-grid { grid-template-columns: 1fr; }
   .stage-map { grid-template-columns: repeat(4, 36px); grid-auto-rows: 36px; }
-  #old-frame { height: 75vh; min-height: 620px; }
 }
