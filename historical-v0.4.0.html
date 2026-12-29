@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <title>로그라이크 게임 review v0.4.0</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261229-2">
 </head>
 <body>
   <main>
@@ -91,7 +91,7 @@
         <h2>이동</h2>
         <p class="lead">방향키 또는 WASD로 한 칸씩 이동합니다. 이동 속도는 초당 4칸이며 한 걸음은 0.25초입니다. 맵을 옮기면 반대편 출구 칸에 나타납니다.</p>
         <div class="scene-gallery" data-scene="movement"><div class="photo-grid">
-          <figure><img src="videos/v0.4.0/clip-walk.webp" data-end-src="videos/v0.4.0/clip-walk-end.webp" data-duration-ms="7400" alt="7.40초 · 네 방향으로 걷고 출구를 지나 다음 맵으로 이동" loading="lazy" decoding="async"><figcaption><p>7.40초 · 네 방향으로 걷고 출구를 지나 다음 맵으로 이동</p></figcaption></figure>
+          <figure class="video-figure"><img src="videos/v0.4.0/clip-walk.webp?v=20261229-2" alt="7.40초 · 네 방향으로 걷고 출구를 지나 다음 맵으로 이동" loading="lazy" decoding="async"><figcaption><span class="video-badge">영상</span><p>7.40초 · 네 방향으로 걷고 출구를 지나 다음 맵으로 이동</p></figcaption></figure>
           <figure><img src="images/v0.4.0/walk-1.webp" alt="오른쪽으로 걷는 연속 프레임 1" loading="lazy" decoding="async"><figcaption><p>오른쪽으로 걷는 연속 프레임 1</p></figcaption></figure>
           <figure><img src="images/v0.4.0/walk-2.webp" alt="오른쪽으로 걷는 연속 프레임 2" loading="lazy" decoding="async"><figcaption><p>오른쪽으로 걷는 연속 프레임 2</p></figcaption></figure>
           <figure><img src="images/v0.4.0/walk-3.webp" alt="오른쪽으로 걷는 연속 프레임 3" loading="lazy" decoding="async"><figcaption><p>오른쪽으로 걷는 연속 프레임 3</p></figcaption></figure>
@@ -103,7 +103,7 @@
         <h2>몬스터의 방황과 추적</h2>
         <p class="lead">일반 몬스터는 무작위로 한 칸 걷거나 멈춥니다. 약 10%는 추적형이며, 플레이어와 맨해튼 거리 4칸 이내가 되면 따라옵니다. 추적 범위 판정은 장애물과 무관하고 실제 이동은 장애물을 도는 최단 경로를 택합니다. 추적 몬스터는 플레이어보다 느리며 도적은 다른 몬스터보다 빠릅니다.</p>
         <div class="scene-gallery" data-scene="pathing"><div class="photo-grid">
-          <figure><img src="videos/v0.4.0/clip-chase.webp" data-end-src="videos/v0.4.0/clip-chase-end.webp" data-duration-ms="5000" alt="5.00초 · 추적형 궁수가 철창을 돌아와 접촉하고 전투로 전환" loading="lazy" decoding="async"><figcaption><p>5.00초 · 추적형 궁수가 철창을 돌아와 접촉하고 전투로 전환</p></figcaption></figure>
+          <figure class="video-figure"><img src="videos/v0.4.0/clip-chase.webp?v=20261229-2" alt="5.00초 · 추적형 궁수가 철창을 돌아와 접촉하고 전투로 전환" loading="lazy" decoding="async"><figcaption><span class="video-badge">영상</span><p>5.00초 · 추적형 궁수가 철창을 돌아와 접촉하고 전투로 전환</p></figcaption></figure>
           <figure><img src="images/v0.4.0/chase-1.webp" alt="추적형 투사가 알아챈 순간" loading="lazy" decoding="async"><figcaption><p>추적형 투사가 알아챈 순간</p></figcaption></figure>
           <figure><img src="images/v0.4.0/chase-2.webp" alt="철창 앞에서 플레이어 쪽으로 다가옴" loading="lazy" decoding="async"><figcaption><p>철창 앞에서 플레이어 쪽으로 다가옴</p></figcaption></figure>
           <figure><img src="images/v0.4.0/chase-3.webp" alt="철창에 막혀 돌아가기 직전" loading="lazy" decoding="async"><figcaption><p>철창에 막혀 돌아가기 직전</p></figcaption></figure>
@@ -117,8 +117,8 @@
         <h2>양방향 기습</h2>
         <p class="lead">플레이어나 몬스터 중 한쪽이 1초 이상 제자리에 멈춰 있고 다른 쪽이 다가가 접촉하면, 다가간 쪽이 기본 공격 1회로 먼저 시작합니다. 공격은 20% 확률로 약점 공격이 됩니다. 기습으로 쓰러뜨리거나 승리하지 않으며, 보스에게는 기습할 수 없습니다.</p>
         <div class="scene-gallery" data-scene="raid"><div class="photo-grid">
-          <figure><img src="videos/v0.4.0/clip-raid-player.webp" data-end-src="videos/v0.4.0/clip-raid-player-end.webp" data-duration-ms="5600" alt="5.60초 · 멈춰 있던 궁수에게 다가가 전사가 먼저 기습" loading="lazy" decoding="async"><figcaption><p>5.60초 · 멈춰 있던 궁수에게 다가가 전사가 먼저 기습</p></figcaption></figure>
-          <figure><img src="videos/v0.4.0/clip-raid-monster.webp" data-end-src="videos/v0.4.0/clip-raid-monster-end.webp" data-duration-ms="5867" alt="5.87초 · 멈춰 있던 전사가 다가온 궁수에게 기습당함" loading="lazy" decoding="async"><figcaption><p>5.87초 · 멈춰 있던 전사가 다가온 궁수에게 기습당함</p></figcaption></figure>
+          <figure class="video-figure"><img src="videos/v0.4.0/clip-raid-player.webp?v=20261229-2" alt="5.60초 · 멈춰 있던 궁수에게 다가가 전사가 먼저 기습" loading="lazy" decoding="async"><figcaption><span class="video-badge">영상</span><p>5.60초 · 멈춰 있던 궁수에게 다가가 전사가 먼저 기습</p></figcaption></figure>
+          <figure class="video-figure"><img src="videos/v0.4.0/clip-raid-monster.webp?v=20261229-2" alt="5.87초 · 멈춰 있던 전사가 다가온 궁수에게 기습당함" loading="lazy" decoding="async"><figcaption><span class="video-badge">영상</span><p>5.87초 · 멈춰 있던 전사가 다가온 궁수에게 기습당함</p></figcaption></figure>
           <figure><img src="images/v0.4.0/action-20-raid-player.webp" alt="전사가 멈춰 있던 궁수에게 다가가 먼저 기습" loading="lazy" decoding="async"><figcaption><p>전사가 멈춰 있던 궁수에게 다가가 먼저 기습</p></figcaption></figure>
           <figure><img src="images/v0.4.0/action-21-raid-monster.webp" alt="가만히 있던 전사가 다가온 궁수에게 기습당함" loading="lazy" decoding="async"><figcaption><p>가만히 있던 전사가 다가온 궁수에게 기습당함</p></figcaption></figure>
         </div></div>
@@ -128,7 +128,7 @@
         <h2>걸을 때의 매복</h2>
         <p class="lead">일반 맵에서 한 걸음마다 2% 확률로 매복이 발생하며 스테이지 전체에서 최대 5번입니다. 맵 입장과 몬스터 접촉은 매복 판정 걸음에 포함되지 않습니다. 맵 입장 직후와 전투 직후 10걸음은 안전합니다.</p>
         <div class="scene-gallery" data-scene="ambush"><div class="photo-grid">
-          <figure><img src="videos/v0.4.0/clip-ambush.webp" data-end-src="videos/v0.4.0/clip-ambush-end.webp" data-duration-ms="5600" alt="5.60초 · 걷다가 매복을 만나 첫 공격을 주고받음" loading="lazy" decoding="async"><figcaption><p>5.60초 · 걷다가 매복을 만나 첫 공격을 주고받음</p></figcaption></figure>
+          <figure class="video-figure"><img src="videos/v0.4.0/clip-ambush.webp?v=20261229-2" alt="5.60초 · 걷다가 매복을 만나 첫 공격을 주고받음" loading="lazy" decoding="async"><figcaption><span class="video-badge">영상</span><p>5.60초 · 걷다가 매복을 만나 첫 공격을 주고받음</p></figcaption></figure>
           <figure><img src="images/v0.4.0/ambush-1.webp" alt="어둠 속에서 고블린 궁수가 나타남" loading="lazy" decoding="async"><figcaption><p>어둠 속에서 고블린 궁수가 나타남</p></figcaption></figure>
           <figure><img src="images/v0.4.0/ambush-2.webp" alt="매복 문구와 함께 덮쳐 오는 장면" loading="lazy" decoding="async"><figcaption><p>매복 문구와 함께 덮쳐 오는 장면</p></figcaption></figure>
           <figure><img src="images/v0.4.0/ambush-3.webp" alt="횃불이 다시 켜지고 전투 자세를 취함" loading="lazy" decoding="async"><figcaption><p>횃불이 다시 켜지고 전투 자세를 취함</p></figcaption></figure>
@@ -146,7 +146,7 @@
           <article><h3>완전 방어</h3><p>회차당 3회 사용할 수 있으며 공격 피해와 독 단검의 중독을 막습니다.</p></article>
         </div>
         <div class="scene-gallery" data-scene="battle"><div class="photo-grid">
-          <figure><img src="videos/v0.4.0/clip-battle.webp" data-end-src="videos/v0.4.0/clip-battle-end.webp" data-duration-ms="5533" alt="5.53초 · 도적과 행동을 주고받고 전사의 2회 행동으로 승리" loading="lazy" decoding="async"><figcaption><p>5.53초 · 도적과 행동을 주고받고 전사의 2회 행동으로 승리</p></figcaption></figure>
+          <figure class="video-figure"><img src="videos/v0.4.0/clip-battle.webp?v=20261229-2" alt="5.53초 · 도적과 행동을 주고받고 전사의 2회 행동으로 승리" loading="lazy" decoding="async"><figcaption><span class="video-badge">영상</span><p>5.53초 · 도적과 행동을 주고받고 전사의 2회 행동으로 승리</p></figcaption></figure>
           <figure><img src="images/v0.4.0/action-01-sword.webp" alt="검 공격" loading="lazy" decoding="async"><figcaption><p>검 공격</p></figcaption></figure>
           <figure><img src="images/v0.4.0/action-02-strong.webp" alt="강공격" loading="lazy" decoding="async"><figcaption><p>강공격</p></figcaption></figure>
           <figure><img src="images/v0.4.0/action-03-aim-menu.webp" alt="약점 노리기와 성공률 표시" loading="lazy" decoding="async"><figcaption><p>약점 노리기와 성공률 표시</p></figcaption></figure>

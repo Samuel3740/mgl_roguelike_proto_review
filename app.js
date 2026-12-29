@@ -2,6 +2,7 @@
   "use strict";
 
   var latest = "v0.5.0";
+  var assetVersion = "20261229-2";
   var menus = {
     "v0.5.0": [
       ["개요와 조작", [["overview", "개요와 조작"]]],
@@ -59,6 +60,7 @@
     "v0.1.0": "v0.1.0은 2.5D 탐색과 1인칭 전투를 갖춘 첫 버전입니다."
   };
 
+  var topbar = document.querySelector(".topbar");
   var select = document.getElementById("version-select");
   var menu = document.getElementById("category-menu");
   var latestPanel = document.getElementById("latest-panel");
@@ -311,30 +313,22 @@
     ]
   };
 
-  function createFigure(media, caption) {
+  function createFigure(media, caption, isVideo) {
     var figure = document.createElement("figure");
+    if (isVideo) figure.className = "video-figure";
     figure.appendChild(media);
     var figcaption = document.createElement("figcaption");
+    if (isVideo) {
+      var badge = document.createElement("span");
+      badge.className = "video-badge";
+      badge.textContent = "영상";
+      figcaption.appendChild(badge);
+    }
     var description = document.createElement("p");
     description.textContent = caption;
     figcaption.appendChild(description);
     figure.appendChild(figcaption);
     return figure;
-  }
-
-  function bindClipTimers(root) {
-    root.querySelectorAll("img[data-end-src][data-duration-ms]").forEach(function (image) {
-      var endSrc = image.getAttribute("data-end-src");
-      var durationMs = parseInt(image.getAttribute("data-duration-ms"), 10);
-      if (!endSrc || !(durationMs > 0)) return;
-      var scheduleEnd = function () {
-        window.setTimeout(function () {
-          image.src = endSrc;
-        }, durationMs);
-      };
-      if (image.complete && image.naturalWidth > 0) scheduleEnd();
-      else image.addEventListener("load", scheduleEnd, { once: true });
-    });
   }
 
   function renderSceneGalleries() {
@@ -356,15 +350,11 @@
 
       videos.forEach(function (clip) {
         var image = document.createElement("img");
-        image.src = "videos/v0.5.0/" + clip.file + ".webp";
-        if (clip.durationMs > 0) {
-          image.setAttribute("data-end-src", "videos/v0.5.0/" + clip.file + "-end.webp");
-          image.setAttribute("data-duration-ms", String(clip.durationMs));
-        }
+        image.src = "videos/v0.5.0/" + clip.file + ".webp?v=" + assetVersion;
         image.alt = clip.caption;
         image.loading = "lazy";
         image.decoding = "async";
-        grid.appendChild(createFigure(image, clip.caption));
+        grid.appendChild(createFigure(image, clip.caption, true));
       });
 
       captures.forEach(function (capture) {
@@ -373,13 +363,11 @@
         image.alt = capture[1];
         image.loading = "lazy";
         image.decoding = "async";
-        grid.appendChild(createFigure(image, capture[1]));
+        grid.appendChild(createFigure(image, capture[1], false));
       });
 
       gallery.replaceChildren(grid);
     });
-
-    bindClipTimers(latestPanel);
   }
 
   latestPanel.querySelectorAll("#rooms img").forEach(function (image) {
@@ -406,7 +394,7 @@
         var current = item[0] === category ? ' aria-current="location"' : "";
         return '<a' + active + current + ' href="#' + version + "/" + item[0] + '">' + item[1] + "</a>";
       }).join("");
-      return '<details class="menu-group' + (isActive ? " active-group" : "") + '"><summary>' +
+      return '<details class="menu-group' + (isActive ? " active-group" : "") + '" name="category-menu-group"><summary>' +
         group[0] + '</summary><div class="menu-links">' + links + "</div></details>";
     }).join("");
   }
@@ -443,7 +431,7 @@
   function loadArchive(version) {
     if (!archiveCache[version]) {
       var file = archiveFiles[version];
-      archiveCache[version] = fetch(file).then(function (response) {
+      archiveCache[version] = fetch(file + "?v=" + assetVersion).then(function (response) {
         if (!response.ok) throw new Error("Archive request failed: " + response.status);
         return response.text();
       }).then(function (markup) {
@@ -475,13 +463,40 @@
     return archiveCache[version].then(function (content) { return content.cloneNode(true); });
   }
 
-  function scrollToSection(container, category) {
-    if (!category || category === "overview") {
-      window.scrollTo(0, 0);
+  function closeAllMenus(except) {
+    menu.querySelectorAll("details[open]").forEach(function (details) {
+      if (details !== except) details.open = false;
+    });
+  }
+
+  function getStickyOffset() {
+    var topH = topbar ? topbar.offsetHeight : 78;
+    var banH = banner.hidden ? 0 : banner.offsetHeight;
+    var menuH = menu ? menu.offsetHeight : 0;
+    return Math.ceil(topH + banH + menuH);
+  }
+
+  function scrollToSection(container, category, instant) {
+    var currentVersion = select.value || latest;
+    if (!category || category === firstCategory(currentVersion)) {
+      window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
     var target = container.querySelector('[id="' + category + '"]');
-    if (target) requestAnimationFrame(function () { target.scrollIntoView(); });
+    if (!target) return;
+    var doScroll = function () {
+      updateBannerHeight();
+      var offset = getStickyOffset() + 12;
+      var y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - offset));
+      window.scrollTo({ top: y, behavior: instant ? "instant" : "smooth" });
+    };
+    requestAnimationFrame(function () {
+      doScroll();
+      if (instant) {
+        requestAnimationFrame(doScroll);
+        window.setTimeout(doScroll, 250);
+      }
+    });
   }
 
   function setLatestSectionsHidden(hidden) {
@@ -504,8 +519,7 @@
       loadArchive(version).then(function (content) {
         if (select.value !== version || parseHash().version !== version) return;
         alternate.replaceChildren(content);
-        bindClipTimers(alternate);
-        scrollToSection(alternate, category);
+        scrollToSection(alternate, category, true);
       }).catch(function (error) {
         if (select.value !== version || parseHash().version !== version) return;
         var message = document.createElement("p");
@@ -522,19 +536,20 @@
       (summaries[version] || "이전 버전 요약") +
       '</p><p class="no-photos">사진 없음. 이 버전은 사진이 제공되지 않았습니다.</p></section>' +
       '<section id="updates" class="alternate"><h2>업데이트</h2><p>이 버전의 주요 변경 사항입니다.</p></section>';
-    scrollToSection(alternate, category);
+    scrollToSection(alternate, category, true);
   }
 
   function showLatest(category) {
     setLatestSectionsHidden(false);
     latestPanel.hidden = false;
     alternate.hidden = true;
-    scrollToSection(latestPanel, category);
+    scrollToSection(latestPanel, category, false);
   }
 
   function updateBannerHeight() {
     var height = banner.hidden ? 0 : banner.getBoundingClientRect().height;
     document.documentElement.style.setProperty("--old-banner-height", height + "px");
+    document.documentElement.style.setProperty("--sticky-offset", getStickyOffset() + "px");
   }
 
   function render() {
@@ -563,10 +578,40 @@
     document.documentElement.dataset.overflow = String(document.documentElement.scrollWidth > innerWidth);
   }
 
+  menu.addEventListener("toggle", function (event) {
+    var target = event.target;
+    if (!target || target.tagName !== "DETAILS" || !target.open) return;
+    closeAllMenus(target);
+  }, true);
+  menu.addEventListener("click", function (event) {
+    var summary = event.target.closest("summary");
+    if (summary) {
+      var details = summary.closest("details");
+      if (details && !details.open) closeAllMenus(details);
+      return;
+    }
+    var link = event.target.closest("a");
+    if (!link) return;
+    closeAllMenus();
+    if (link.getAttribute("href") === location.hash) {
+      var state = parseHash();
+      if (state.version === latest) showLatest(state.category);
+      else scrollToSection(alternate, state.category, false);
+    }
+  });
+  document.addEventListener("click", function (event) {
+    if (!menu.contains(event.target)) closeAllMenus();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeAllMenus();
+  });
+
   select.addEventListener("change", function () {
+    closeAllMenus();
     location.hash = "#" + select.value + "/" + firstCategory(select.value);
   });
   latestButton.addEventListener("click", function () {
+    closeAllMenus();
     location.hash = "#" + latest + "/" + firstCategory(latest);
   });
   window.addEventListener("hashchange", render);
@@ -574,7 +619,12 @@
     updateBannerHeight();
     document.documentElement.dataset.overflow = String(document.documentElement.scrollWidth > innerWidth);
   });
-  if ("ResizeObserver" in window) new ResizeObserver(updateBannerHeight).observe(banner);
+  if ("ResizeObserver" in window) {
+    var ro = new ResizeObserver(updateBannerHeight);
+    ro.observe(banner);
+    if (topbar) ro.observe(topbar);
+    ro.observe(menu);
+  }
 
   renderSceneGalleries();
   if (!location.hash) location.replace("#" + latest + "/" + firstCategory(latest));
