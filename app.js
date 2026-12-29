@@ -8,8 +8,16 @@
       ["obstacles", "오브젝트"], ["encounters", "매복과 추적"], ["movement", "탐색"],
       ["difficulty", "난이도"], ["battle", "전투"], ["items", "아이템"], ["updates", "업데이트"]
     ],
-    "v0.3.0": [["overview", "개요"], ["updates", "업데이트"]],
-    "v0.2.4": [["overview", "개요"], ["updates", "업데이트"]]
+    "v0.3.0": [
+      ["overview", "개요"], ["exploration", "탐색"], ["encounters", "조우"],
+      ["battle", "전투"], ["monsters", "몬스터"], ["bosses", "보스"],
+      ["items", "아이템"], ["death", "사망"], ["updates", "업데이트"]
+    ],
+    "v0.2.4": [
+      ["move", "이동"], ["ambush", "매복"], ["glint", "반짝임"], ["chest", "상자"],
+      ["drop", "드롭"], ["fallen", "쓰러진 자리"], ["bag", "가방"], ["gear", "장비"],
+      ["battle", "전투"], ["changes", "업데이트"]
+    ]
   };
 
   var summaries = {
