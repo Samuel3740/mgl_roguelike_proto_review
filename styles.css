@@ -113,6 +113,8 @@ h3 { margin: 0 0 8px; }
   background: var(--panel);
   box-shadow: 0 8px 24px #0009;
 }
+.menu-group:nth-child(4n+3) .menu-links,
+.menu-group:nth-child(4n) .menu-links,
 .menu-group:nth-last-child(-n+2) .menu-links { right: 0; left: auto; }
 .category-menu a {
   border: 1px solid var(--line);

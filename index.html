@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>로그라이크 게임 review v0.4.0</title>
+  <title>로그라이크 게임 review v0.5.0</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -13,7 +13,8 @@
       <h1 id="page-title">로그라이크 게임 review</h1>
       <label class="version-picker">버전
         <select id="version-select" aria-label="버전 선택">
-          <option value="v0.4.0" selected>v0.4.0</option>
+          <option value="v0.5.0" selected>v0.5.0</option>
+          <option value="v0.4.0">v0.4.0</option>
           <option value="v0.3.0">v0.3.0</option>
           <option value="v0.2.4">v0.2.4</option>
           <option value="v0.2.3">v0.2.3</option>
@@ -36,89 +37,120 @@
   <main>
     <div id="latest-panel">
       <section id="overview">
-        <h2>v0.4.0 개요와 조작</h2>
-        <p class="lead">고블린 소굴 스테이지를 탐험합니다. 모든 맵은 같은 돌과 조명을 쓰고, 맵마다 기둥과 바위, 철창 같은 오브젝트 배치가 다릅니다.</p>
+        <h2>v0.5.0 개요와 조작</h2>
+        <p class="lead">고블린 소굴 스테이지를 탐험합니다. 맵 크기가 17×11칸으로 넓어졌고 캐릭터 크기는 유지한 채 화면이 플레이어를 따라갑니다. 일반 맵 17개 중 4개에는 계단으로 오르는 1.5층이 있고, 이어진 맵 사이의 길은 스테이지마다 최대 2개 막힙니다.</p>
         <div class="info-grid">
-          <article><h3>스테이지</h3><p>한 스테이지는 고블린 소굴 한 가지 컨셉입니다. 시작 맵과 보스 맵도 같은 돌과 조명을 씁니다.</p></article>
-          <article><h3>조작</h3><p>방향키 또는 WASD로 이동하고 B키로 가방을 엽니다. 전투 행동은 숫자 키나 화면의 선택으로 정합니다.</p></article>
-          <article><h3>걷기와 매복</h3><p>초당 4칸으로 이동합니다. 일반 맵에서는 걸음마다 매복이 발생할 수 있으며 스테이지당 최대 5번입니다.</p></article>
+          <article><h3>스테이지와 용어</h3><p>한 스테이지는 고블린 소굴 컨셉이며 용어는 맵과 스테이지로 통일했습니다. 같은 스테이지 안의 높은 곳은 1.5층으로 부릅니다.</p></article>
+          <article><h3>조작</h3><p>방향키 또는 WASD로 한 칸씩 이동하고 B키로 가방을 엽니다. 전투 행동은 숫자 키나 화면의 선택으로 정합니다.</p></article>
+          <article><h3>걷기와 매복</h3><p>초당 4칸으로 이동합니다. 일반 맵에서는 걸음마다 2% 확률로 매복이 발생하며 스테이지당 최대 5번입니다. 계단과 1.5층의 걸음도 셉니다.</p></article>
         </div>
         <div class="scene-gallery" data-scene="overview"></div>
       </section>
 
       <section id="map">
         <h2>스테이지 배치와 스테이지 지도</h2>
-        <p class="lead">스테이지는 가로 4칸, 세로 3칸이며 맵 7~9개가 놓입니다. 시작 맵은 (0,0), 최종보스 맵은 (3,2)로 고정됩니다. 중간보스 맵은 시작 맵과 붙지 않은 8곳 중 한 곳에 놓입니다.</p>
+        <p class="lead">스테이지는 가로 4칸, 세로 3칸이며 맵 7~9개가 놓입니다. 시작 맵은 왼쪽 아래 (0,2), 최종보스 맵은 오른쪽 위 (3,0)에 고정됩니다. 중간보스 맵은 시작 맵과 붙지 않은 8곳 중 같은 확률로 놓입니다.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>항목</th><th>v0.4.0 값</th></tr></thead>
+            <thead><tr><th>항목</th><th>v0.5.0 값</th></tr></thead>
             <tbody>
-              <tr><td>배치판</td><td>가로 4 × 세로 3</td></tr>
+              <tr><td>배치 칸</td><td>가로 4 × 세로 3</td></tr>
               <tr><td>맵 수</td><td>7~9개</td></tr>
+              <tr><td>고정 위치</td><td>시작 맵 왼쪽 아래 (0,2) · 최종보스 맵 오른쪽 위 (3,0)</td></tr>
               <tr><td>중간보스 맵 위치</td><td>시작 맵과 붙지 않은 칸 8곳 중 같은 확률</td></tr>
-              <tr><td>중간보스 맵을 꼭 지나야 최종보스로 갈 수 있는 비율</td><td>약 52%</td></tr>
-              <tr><td>사망 맵 재배치</td><td>다음 회차에 반드시 나오며, 일반 맵은 약 11%로 같은 칸에 다시 나올 수 있음</td></tr>
+              <tr><td>중간보스 맵을 꼭 지나야 하는 비율</td><td>약 52%</td></tr>
+              <tr><td>1.5층 맵 출현</td><td>일반 맵 17개 중 4개(6, 10, 14, 18), 스테이지마다 최소 1개</td></tr>
+              <tr><td>막힌 길</td><td>붙어 있는 맵 사이의 길을 스테이지마다 최대 2개 막음</td></tr>
+              <tr><td>사망 맵 재배치</td><td>다음 회차에 반드시 나오되 위치는 새로 뽑음(고정 맵·중간보스 맵은 그 맵 유지)</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="lead">스테이지 지도에는 최종보스 맵과 중간보스 맵을 처음부터 표시합니다. 나머지 맵 번호, 몬스터, 사망 위치는 표시하지 않습니다.</p>
+        <p class="lead">스테이지 지도에는 최종보스 맵과 중간보스 맵을 처음부터 표시하고, 다녀온 맵의 막힌 길은 끊긴 길로 표시합니다. 나머지 맵 번호, 몬스터, 사망 위치는 표시하지 않습니다.</p>
         <div class="scene-gallery" data-scene="map"></div>
+      </section>
+
+      <section id="blocked">
+        <h2>막힌 길</h2>
+        <p class="lead">붙어 있는 맵 사이의 길을 스테이지마다 최대 2개 막습니다. 무너진 돌이나 쇠사슬로 감긴 녹슨 철문이 같은 확률로 나타나며 열 수 없고, 양쪽 맵에서 같은 모습으로 보입니다.</p>
+        <div class="info-grid">
+          <article><h3>표시 구분</h3><p>옆 칸에 맵이 없는 쪽은 그냥 벽으로 둡니다. 무너진 돌과 쇠사슬로 감긴 녹슨 철문은 옆에 맵이 있지만 막힌 길에만 씁니다.</p></article>
+          <article><h3>연결 보장</h3><p>모든 맵에 갈 수 있도록 유지하며, 중간보스 맵을 지나지 않고 최종보스로 가는 길이 있었으면 막은 뒤에도 그 길을 남깁니다.</p></article>
+          <article><h3>보스 흔적과 지도</h3><p>막힌 길 너머의 보스 흔적은 남기지 않습니다. 스테이지 지도에는 다녀온 맵의 막힌 길을 끊긴 길로 표시합니다.</p></article>
+        </div>
+        <div class="scene-gallery" data-scene="blocked"></div>
       </section>
 
       <section id="rooms">
         <h2>맵 20가지</h2>
-        <p class="lead">시작 맵 1개, 중간보스 맵 1개, 최종보스 맵 1개와 일반 맵 17개입니다. 맵 번호와 배치는 고정되어 있습니다.</p>
+        <p class="lead">시작 맵 1개, 중간보스 맵 1개, 최종보스 맵 1개와 일반 맵 17개(번호 1~20)입니다. 모든 맵이 17×11칸으로 넓어졌으며 같은 배치(뒤집은 것 포함)는 없습니다. 일반 맵 6·10·14·18번에는 계단으로 오르는 1.5층이 있습니다.</p>
+        <h3>맵 전체 구도 (카메라 가운데·화면 글자와 지도 숨김)</h3>
+        <p class="lead">17×11칸 전체 배치를 보기 위해 화면 글자와 지도를 끄고 카메라를 맵 가운데로 맞춘 구도입니다. 몬스터, 물건, 1.5층의 가려진 상태는 실제 그대로입니다.</p>
         <div class="room-grid">
-          <figure><img src="images/v0.4.0/room-01.webp" alt="1번 시작 맵 배치"><figcaption><h3>1 · 시작 맵</h3><p>소모품과 부서진 기둥이 놓인 배치입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-02.webp" alt="2번 중간보스 맵 배치"><figcaption><h3>2 · 중간보스 맵</h3><p>가장자리에 말뚝을 둥글게 두른 투기장입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-03.webp" alt="3번 최종보스 맵 배치"><figcaption><h3>3 · 최종보스 맵</h3><p>양쪽과 중앙에 기둥을 둔 대형 전투 공간입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-04.webp" alt="4번 기둥 회랑 맵 배치"><figcaption><h3>4 · 기둥 회랑</h3><p>위아래로 두 줄의 기둥을 배치했습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-05.webp" alt="5번 바위 동굴 맵 배치"><figcaption><h3>5 · 바위 동굴</h3><p>중앙에 빈 공간을 남긴 바위 덩어리입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-06.webp" alt="6번 철창 울타리 맵 배치"><figcaption><h3>6 · 철창 울타리</h3><p>두 줄의 철창과 우회 통로가 있습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-07.webp" alt="7번 앞 모서리 감옥 맵 배치"><figcaption><h3>7 · 앞 모서리 감옥</h3><p>양쪽 앞 모서리에 철창 감옥을 만들었습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-08.webp" alt="8번 부서진 벽 맵 배치"><figcaption><h3>8 · 부서진 벽</h3><p>중앙을 둘러싼 부서진 벽과 틈이 있습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-09.webp" alt="9번 가로 좁은 길 맵 배치"><figcaption><h3>9 · 가로 좁은 길</h3><p>벽 구간을 엇갈리게 둔 좌우 통로입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-10.webp" alt="10번 무너진 모서리 맵 배치"><figcaption><h3>10 · 무너진 모서리</h3><p>위쪽 오른쪽과 아래쪽 일부가 바위에 막힙니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-11.webp" alt="11번 비스듬한 말뚝 맵 배치"><figcaption><h3>11 · 비스듬한 말뚝</h3><p>왼쪽 아래에서 오른쪽 위로 기울어진 말뚝입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-12.webp" alt="12번 짐 더미 맵 배치"><figcaption><h3>12 · 짐 더미</h3><p>뒤쪽과 중앙에 상자와 통을 쌓았습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-13.webp" alt="13번 꺾이는 벽 맵 배치"><figcaption><h3>13 · 꺾이는 벽</h3><p>중앙 주변을 가로지르는 네 갈래 벽입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-14.webp" alt="14번 석순 맵 배치"><figcaption><h3>14 · 석순 맵</h3><p>바닥 곳곳에 석순을 흩어놓았습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-15.webp" alt="15번 뒤쪽 감옥 맵 배치"><figcaption><h3>15 · 뒤쪽 감옥</h3><p>뒤쪽 벽을 따라 작은 감옥을 연속 배치했습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-16.webp" alt="16번 양면 방책 맵 배치"><figcaption><h3>16 · 양면 방책</h3><p>양쪽에서 들어오는 말뚝 방책 두 줄입니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-17.webp" alt="17번 쓰러진 기둥 맵 배치"><figcaption><h3>17 · 쓰러진 기둥</h3><p>세로 기둥과 가로로 쓰러진 기둥을 섞었습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-18.webp" alt="18번 야영지 맵 배치"><figcaption><h3>18 · 야영지</h3><p>양쪽에 오두막 두 채와 중앙 화덕이 있습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-19.webp" alt="19번 오른쪽 초승달 바위 맵 배치"><figcaption><h3>19 · 오른쪽 초승달 바위</h3><p>오른쪽 출구 앞에 초승달 모양 바위가 있습니다.</p></figcaption></figure>
-          <figure><img src="images/v0.4.0/room-20.webp" alt="20번 위아래 벽 통로 맵 배치"><figcaption><h3>20 · 위아래 벽 통로</h3><p>위쪽과 아래쪽 출구 앞에 벽과 기둥으로 된 좁은 통로가 있습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-01.webp" alt="1번 시작 맵 전체 구도"><figcaption><h3>1 · 시작 맵</h3><p>네 모서리의 보급품과 부서진 기둥 4개가 놓인 시작 공간입니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-02.webp" alt="2번 중간보스 맵 전체 구도"><figcaption><h3>2 · 중간보스 맵</h3><p>가장자리에 말뚝을 둥글게 두른 투기장입니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-03.webp" alt="3번 최종보스 맵 전체 구도"><figcaption><h3>3 · 최종보스 맵</h3><p>위쪽 양 끝 토템과 기둥 8개가 배치된 대형 전투 공간입니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-04.webp" alt="4번 기둥 회랑 맵 전체 구도"><figcaption><h3>4 · 기둥 회랑</h3><p>위아래 두 줄에 기둥과 부서진 기둥을 배치했습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-05.webp" alt="5번 바위 동굴 맵 전체 구도"><figcaption><h3>5 · 바위 동굴</h3><p>중앙 둘레에 바위를 흩어 둔 동굴 맵입니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-06.webp" alt="6번 철창 울타리 맵 전체 구도"><figcaption><h3>6 · 철창 울타리 (1.5층)</h3><p>오른쪽 두 줄의 철창과 위쪽 출구 왼쪽의 5×4 크기 1.5층 발판이 있습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-07.webp" alt="7번 앞 모서리 감옥 맵 전체 구도"><figcaption><h3>7 · 앞 모서리 감옥</h3><p>앞쪽 양 모서리에 철창 감옥을 배치했습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-08.webp" alt="8번 부서진 벽 맵 전체 구도"><figcaption><h3>8 · 부서진 벽</h3><p>중앙을 둘러싼 부서진 벽과 틈이 있습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-09.webp" alt="9번 가로 좁은 길 맵 전체 구도"><figcaption><h3>9 · 가로 좁은 길</h3><p>벽 구간을 엇갈리게 둔 좌우 통로입니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-10.webp" alt="10번 무너진 모서리 맵 전체 구도"><figcaption><h3>10 · 무너진 모서리 (1.5층)</h3><p>오른쪽 아래가 바위에 막히고, 오른쪽 위에 5×4 크기 1.5층 발판이 있습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-11.webp" alt="11번 비스듬한 말뚝 맵 전체 구도"><figcaption><h3>11 · 비스듬한 말뚝</h3><p>사선으로 기울어진 말뚝 줄을 네 곳에 두었습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-12.webp" alt="12번 짐 더미 맵 전체 구도"><figcaption><h3>12 · 짐 더미</h3><p>뒤쪽 양 모서리와 아래쪽에 상자와 통을 쌓았습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-13.webp" alt="13번 꺾이는 벽 맵 전체 구도"><figcaption><h3>13 · 꺾이는 벽</h3><p>중앙 주변을 가로지르는 네 갈래 벽입니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-14.webp" alt="14번 석순 맵 전체 구도"><figcaption><h3>14 · 석순 맵 (1.5층)</h3><p>바닥 곳곳에 석순이 솟아 있고, 왼쪽 아래에 5×4 크기 1.5층 발판이 있습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-15.webp" alt="15번 앞뒤 감옥 맵 전체 구도"><figcaption><h3>15 · 앞뒤 감옥</h3><p>왼쪽 뒤와 오른쪽 앞 모서리에 철창 감옥을 두었습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-16.webp" alt="16번 양면 방책 맵 전체 구도"><figcaption><h3>16 · 양면 방책</h3><p>양쪽에서 들어오는 말뚝 방책 두 줄입니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-17.webp" alt="17번 쓰러진 기둥 맵 전체 구도"><figcaption><h3>17 · 쓰러진 기둥</h3><p>부서진 기둥과 가로·세로로 쓰러진 기둥을 섞어 두었습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-18.webp" alt="18번 야영지 맵 전체 구도"><figcaption><h3>18 · 야영지 (1.5층)</h3><p>오두막 두 채와 화덕이 있고, 오른쪽 아래에 7×3 크기 1.5층 발판이 있습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-19.webp" alt="19번 오른쪽 초승달 바위 맵 전체 구도"><figcaption><h3>19 · 오른쪽 초승달 바위</h3><p>오른쪽 출구 앞에 초승달 모양 바위가 있습니다.</p></figcaption></figure>
+          <figure><img src="images/v0.5.0/map-whole-20.webp" alt="20번 위아래 벽 통로 맵 전체 구도"><figcaption><h3>20 · 위아래 벽 통로</h3><p>위쪽과 아래쪽 출구 앞에 벽과 기둥으로 된 좁은 통로가 있습니다.</p></figcaption></figure>
         </div>
+        <h3>실제 게임 화면 시점 (따라가는 카메라)</h3>
+        <p class="lead">맵에 들어간 직후의 실제 게임 화면입니다. 17×11칸 맵을 전사를 따라가며 비추며, 1.5층은 1층에서 윤곽만 보입니다.</p>
+        <div class="scene-gallery" data-scene="rooms"></div>
       </section>
 
       <section id="objects">
         <h2>길을 막는 오브젝트와 바닥 장식</h2>
-        <p class="lead">기둥, 바위, 철창 등은 플레이어와 몬스터의 이동을 막습니다. 뼈와 잔해 같은 바닥 장식은 막지 않습니다. 막히지 않은 칸은 서로 이어지며 출구와 그 안쪽, 중앙, 사망 위치, 흔적, 몬스터 시작 칸은 막히지 않습니다.</p>
+        <p class="lead">일반 맵에서 길을 막는 칸은 계단을 포함해 8~12개로 줄였습니다(보스 맵과 시작 맵은 더 적을 수 있음). 기둥, 바위, 철창 등은 플레이어와 몬스터의 이동을 막고, 뼈와 잔해 같은 바닥 장식은 막지 않습니다. 막히지 않은 칸은 서로 이어지며 출구와 그 안쪽, 중앙, 사망 위치, 흔적, 몬스터 시작 칸은 막지 않습니다.</p>
         <div class="scene-gallery" data-scene="objects"></div>
       </section>
 
+      <section id="floor-15">
+        <h2>1.5층</h2>
+        <p class="lead">일반 맵 17개 중 4개(6, 10, 14, 18번)에는 계단으로 오르는 1.5층이 있습니다. 스테이지마다 적어도 1개가 나오며 사망한 맵이 자리를 차지해도 이 규칙을 지킵니다.</p>
+        <div class="info-grid">
+          <article><h3>모양과 계단</h3><p>1층보다 작은 발판(6·10·14번 맵은 5×4, 18번 맵은 7×3)과 계단 3칸으로 이루어집니다. 계단으로만 오르내리며 계단 끝 첫 칸에는 아무것도 놓지 않습니다. 발판 아래로 지나갈 수 있는 칸이 있습니다.</p></article>
+          <article><h3>시야 변화</h3><p>1층에 있으면 발판의 윤곽만 보이고 위의 몬스터·상자·물건은 보이지 않습니다. 계단을 한 칸 오를 때마다 가까운 곳부터 보이고 다 오르면 모두 보입니다. 내려오면 다시 가려지며, 발판 아래를 지날 때는 위쪽이 흐려져 플레이어와 아래 몬스터가 보입니다.</p></article>
+          <article><h3>몬스터와 상자</h3><p>1.5층에는 몬스터 1~2마리(같은 확률)와 상자 1개가 항상 있습니다. 이 맵의 상자는 1.5층에만 두고 1층에는 두지 않으며, 반짝임은 1층에서 발판에 가려지지 않는 칸에만 둡니다. 맵 전체 몬스터 수는 1.5층을 포함해 최대 5마리입니다.</p></article>
+          <article><h3>이동·전투·사망</h3><p>1.5층 몬스터는 1.5층 안에서만 산책·추적하며 계단과 1층으로 내려오지 않고, 1층 몬스터도 올라가지 않습니다. 접촉·추적·기습은 같은 층끼리만 일어나며 계단에 있는 동안에는 일어나지 않습니다. 1.5층에서 죽어도 장비는 1층 사망 위치 칸 (9,6)에 놓입니다.</p></article>
+        </div>
+        <div class="scene-gallery" data-scene="floor15"></div>
+      </section>
+
       <section id="movement">
-        <h2>이동</h2>
-        <p class="lead">방향키 또는 WASD로 한 칸씩 이동합니다. 이동 속도는 초당 4칸이며 한 걸음은 0.25초입니다. 맵을 옮기면 반대편 출구 칸에 나타납니다.</p>
+        <h2>이동과 따라가는 화면</h2>
+        <p class="lead">17×11칸 맵을 방향키 또는 WASD로 한 칸씩 이동합니다. 이동 속도는 초당 4칸(걸음당 0.25초)이며, 캐릭터 크기는 그대로 두고 화면이 플레이어를 따라갑니다. 화면은 맵 밖을 되도록 보여 주지 않으며 맵을 옮기면 반대편 출구 칸에 나타납니다.</p>
         <div class="scene-gallery" data-scene="movement"></div>
       </section>
 
       <section id="pathing">
         <h2>몬스터의 방황과 추적</h2>
-        <p class="lead">일반 몬스터는 무작위로 한 칸 걷거나 멈춥니다. 약 10%는 추적형이며, 플레이어와 맨해튼 거리 4칸 이내가 되면 따라옵니다. 추적 범위 판정은 장애물과 무관하고 실제 이동은 장애물을 도는 최단 경로를 택합니다. 추적 몬스터는 플레이어보다 느리며 도적은 다른 몬스터보다 빠릅니다.</p>
+        <p class="lead">일반 몬스터는 무작위로 한 칸 걷거나 멈춥니다. 약 10%는 추적형이며, 같은 층에서 플레이어와 맨해튼 거리 4칸 이내가 되면 장애물을 돌아가는 최단 경로로 따라옵니다. 1.5층 몬스터와 1층 몬스터는 서로 층을 넘지 않으며, 플레이어가 계단에 있는 동안에는 추적하지 않습니다. 추적 몬스터는 플레이어보다 느리며 도적은 다른 몬스터보다 빠릅니다.</p>
         <div class="scene-gallery" data-scene="pathing"></div>
       </section>
 
       <section id="raid">
         <h2>양방향 기습</h2>
-        <p class="lead">플레이어나 몬스터 중 한쪽이 1초 이상 제자리에 멈춰 있고 다른 쪽이 다가가 접촉하면, 다가간 쪽이 기본 공격 1회로 먼저 시작합니다. 공격은 20% 확률로 약점 공격이 됩니다. 기습으로 쓰러뜨리거나 승리하지 않으며, 보스에게는 기습할 수 없습니다.</p>
+        <p class="lead">같은 층에서 플레이어나 몬스터 중 한쪽이 1초 이상 제자리에 멈춰 있고 다른 쪽이 다가가 접촉하면, 다가간 쪽이 기본 공격 1회로 먼저 시작합니다. 공격은 20% 확률로 약점 공격(피해 1.3배)이 됩니다. 기습으로 쓰러뜨리거나 승리하지 않으며, 보스에게나 계단에 있는 동안에는 기습이 일어나지 않습니다.</p>
         <div class="scene-gallery" data-scene="raid"></div>
       </section>
 
       <section id="ambush">
         <h2>걸을 때의 매복</h2>
-        <p class="lead">일반 맵에서 한 걸음마다 2% 확률로 매복이 발생하며 스테이지 전체에서 최대 5번입니다. 맵 입장과 몬스터 접촉은 매복 판정 걸음에 포함되지 않습니다. 맵 입장 직후와 전투 직후 10걸음은 안전합니다.</p>
+        <p class="lead">일반 맵에서 한 걸음마다 2% 확률로 매복이 발생하며 스테이지 전체에서 최대 5번입니다. 계단과 1.5층의 걸음도 셉니다. 맵 입장과 몬스터 접촉은 매복 판정 걸음에 포함되지 않으며, 맵 입장 직후와 전투 직후 10걸음은 안전합니다.</p>
         <div class="scene-gallery" data-scene="ambush"></div>
       </section>
 
@@ -150,7 +182,7 @@
           <article><h3>고블린 라이더 · 중간보스</h3><p>HP 82 · 공격 18 · 방어 0 · 민첩 8. 활 공격과 근접 공격을 번갈아 사용합니다.</p></article>
           <article><h3>낙오된 고블린 검사 · 최종보스</h3><p>HP 280 · 공격 22 · 방어 2 · 민첩 7. 공격, 강공격, 넘기기를 섞습니다.</p></article>
         </div>
-        <p class="lead">중간보스 맵에 들어가면 문이 잠기고 보스를 쓰러뜨려야 열립니다. 보스 맵과 붙은 맵에는 기술 일부를 알려 주는 흔적이 놓입니다.</p>
+        <p class="lead">중간보스 맵에 들어가면 문이 잠기고 보스를 쓰러뜨려야 열립니다. 보스 맵과 이어진 맵에는 기술 일부를 알려 주는 흔적이 놓이며, 막힌 길 너머에는 흔적을 남기지 않습니다.</p>
         <div class="scene-gallery" data-scene="bosses"></div>
       </section>
 
@@ -162,13 +194,13 @@
 
       <section id="chest">
         <h2>상자</h2>
-        <p class="lead">보이는 몬스터가 있는 일반 맵에서 35% 확률로 나타납니다. 상자는 싸우지 않고 열 수 있습니다. 검은 일반 60%, 고급 40%이며 방패는 고급만 나옵니다.</p>
+        <p class="lead">일반 맵에서는 보이는 몬스터가 있을 때 35% 확률로 나타나며, 1.5층 맵(6·10·14·18번)에는 1.5층에 상자 1개가 항상 놓이고 1층에는 두지 않습니다. 상자는 싸우지 않고 열 수 있습니다. 검은 일반 60%, 고급 40%이며 방패는 고급만 나옵니다.</p>
         <div class="scene-gallery" data-scene="chest"></div>
       </section>
 
       <section id="glint">
         <h2>바닥 반짝임</h2>
-        <p class="lead">일반 맵마다 40% 확률로 하나 나타납니다. 회복약이 70%, 해독제가 30%이며 가방에 자리가 없으면 바닥에 남습니다.</p>
+        <p class="lead">일반 맵마다 40% 확률로 하나 나타납니다. 1.5층 맵에서는 1층의 발판에 가려지지 않는 칸에만 놓입니다. 회복약이 70%, 해독제가 30%이며 가방에 자리가 없으면 바닥에 남습니다.</p>
         <div class="scene-gallery" data-scene="glint"></div>
       </section>
 
@@ -182,7 +214,6 @@
         <h2>가방</h2>
         <p class="lead">가방은 가로 2칸, 세로 4칸의 8칸입니다. 검은 세로 4칸, 방패는 2×2칸을 차지합니다. 장비 교체와 정리는 탐색 중에만 할 수 있습니다.</p>
         <div class="scene-gallery" data-scene="bag"></div>
-        <p class="no-photos">빈 가방 사진 준비 중</p>
       </section>
 
       <section id="gear">
@@ -204,38 +235,39 @@
 
       <section id="death">
         <h2>사망, 떨어진 장비와 재시작</h2>
-        <p class="lead">사망하면 가방 안의 물건은 사라지고 착용 중인 검과 방패가 바닥에 떨어집니다. 부서진 장비는 조각으로 표시되어 회수할 수 없습니다. 사망 화면에는 재시작 버튼만 표시됩니다.</p>
+        <p class="lead">사망하면 가방 안의 물건은 사라지고 착용 중인 검과 방패가 그 맵의 사망 위치 칸(1층 (9,6))에 떨어집니다. 1.5층에서 죽어도 장비는 1층 사망 위치 칸에 놓입니다. 부서진 장비는 조각으로 표시되어 회수할 수 없으며, 사망 화면에는 재시작 버튼만 표시됩니다.</p>
         <div class="scene-gallery" data-scene="death"></div>
       </section>
 
       <section id="clear">
         <h2>최종보스 처치와 클리어</h2>
-        <p class="lead">최종보스 낙오된 고블린 검사를 처치하면 스테이지를 클리어합니다. 최종보스 보상은 클리어 화면에 표시됩니다.</p>
+        <p class="lead">오른쪽 위 (3,0)에 위치한 최종보스 낙오된 고블린 검사를 처치하면 스테이지를 클리어합니다. 최종보스 보상은 클리어 화면에 표시됩니다.</p>
         <div class="scene-gallery" data-scene="clear"></div>
       </section>
 
       <section id="difficulty">
         <h2>난이도 측정</h2>
-        <p class="lead">새 시드 20,000회의 기준 첫 회차 결과입니다.</p>
+        <p class="lead">몬스터 수치 변경 없이 새 시드 20,000회에서 측정한 첫 회차 기준 결과입니다(오차 0.6).</p>
         <div class="metric-grid">
-          <article><strong>77.5%</strong><span>일반 몬스터를 피하는 방식</span></article>
-          <article><strong>69.0%</strong><span>모든 일반 몬스터와 싸우는 방식</span></article>
-          <article><strong>0.49 / 0.38</strong><span>회차당 매복 평균(피함 / 전투)</span></article>
+          <article><strong>80.1%</strong><span>일반 몬스터를 피하는 방식</span></article>
+          <article><strong>70.9%</strong><span>모든 일반 몬스터와 싸우는 방식</span></article>
+          <article><strong>1.29 / 1.21</strong><span>회차당 매복 평균(피함 / 전투)</span></article>
+          <article><strong>198 / 277</strong><span>회차당 걸음 수 평균(피함 / 전투)</span></article>
+          <article><strong>2.64개</strong><span>회차당 연 상자 평균</span></article>
+          <article><strong>약 52%</strong><span>중간보스를 꼭 지나야 하는 비율</span></article>
         </div>
-        <p class="no-photos">사진 준비 중</p>
       </section>
 
       <section id="updates">
         <h2>업데이트</h2>
         <ul class="patch-list">
-          <li>스테이지 배치판을 가로 4칸, 세로 3칸으로 구성하고 맵 7~9개를 배치합니다.</li>
-          <li>시작, 중간보스, 최종보스를 포함한 맵 20가지와 고블린 소굴의 단일 돌 조명을 적용했습니다.</li>
-          <li>기둥, 바위, 벽, 철창과 기타 장애물이 길을 막도록 했습니다.</li>
-          <li>추적 몬스터는 장애물을 돌아가는 최단 경로로 이동합니다.</li>
-          <li>스테이지 지도에 중간보스 맵도 처음부터 표시합니다.</li>
-          <li>일반 맵 매복을 걸음당 2%로 변경하고 스테이지당 최대 5번으로 제한했습니다.</li>
-          <li>맵 입장 직후와 전투 직후 10걸음은 매복에서 안전합니다.</li>
-          <li>새 난이도 측정값은 회피 77.5%, 전투 69.0%입니다.</li>
+          <li>맵 크기를 17×11칸으로 넓히고 캐릭터 크기는 유지한 채 화면이 플레이어를 따라가도록 바꿨습니다.</li>
+          <li>일반 맵에서 길을 막는 오브젝트 칸을 계단을 포함해 8~12개로 줄였습니다.</li>
+          <li>일반 맵 17개 중 4개(6, 10, 14, 18번)에 계단으로 오르는 1.5층을 추가했습니다. 스테이지마다 최소 1개 나오며 상자 1개와 몬스터 1~2마리가 항상 있고, 오르기 전에는 안이 보이지 않으며 발판 아래를 지날 때는 위쪽이 흐려집니다.</li>
+          <li>붙어 있는 맵 사이의 길을 스테이지마다 최대 2개까지 무너진 돌이나 쇠사슬로 감긴 녹슨 철문으로 막습니다. 다녀온 맵의 막힌 길은 스테이지 지도에 끊긴 길로 표시됩니다.</li>
+          <li>시작 맵을 왼쪽 아래 (0,2), 최종보스 맵을 오른쪽 위 (3,0)에 고정했습니다.</li>
+          <li>게임 화면과 문서의 용어를 맵과 스테이지로 통일했습니다.</li>
+          <li>새 난이도 측정값(20,000회, 오차 0.6)은 일반 몬스터를 피하면 80.1%, 모두 싸우면 70.9%입니다.</li>
         </ul>
       </section>
     </div>
