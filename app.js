@@ -2,7 +2,7 @@
   "use strict";
 
   var latest = "v0.7.0";
-  var assetVersion = "20261230-1";
+  var assetVersion = "20261230-2";
   var EN = window.REVIEW_I18N_EN || null;
 
   var koMenus = {
@@ -727,7 +727,7 @@
     video.playsInline = true;
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
-    video.preload = "metadata";
+    video.preload = "none";
     video.poster = "videos/" + latest + "/" + clip.file + "-poster.webp?v=" + assetVersion;
     video.setAttribute("aria-label", clip.caption);
 
@@ -772,6 +772,7 @@
       v.muted = true;
       v.defaultMuted = true;
       v.playsInline = true;
+      if (v.readyState === 0) v.preload = "none";
       var fb = v.querySelector("img");
       var src = v.querySelector("source");
       if (fb) {
@@ -801,6 +802,7 @@
         var v = entry.target;
         if (entry.isIntersecting && !container.hidden) {
           v.muted = true;
+          if (v.readyState === 0) v.preload = "auto";
           var p = v.play();
           if (p && typeof p.catch === "function") p.catch(function () {});
         } else {
