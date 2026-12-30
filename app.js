@@ -2,7 +2,7 @@
   "use strict";
 
   var latest = "v0.7.0";
-  var assetVersion = "20261230-6";
+  var assetVersion = "20261230-7";
   var videoAssetVersion = "20261230-3";
   var EN = window.REVIEW_I18N_EN || null;
 
@@ -804,6 +804,8 @@
   var attachQueue = [];
   var attachBusy = false;
   var attachTimer = null;
+  var attachingVideo = null;
+  var finishCurrentAttach = null;
 
   function removeFromAttachQueue(v) {
     var idx = attachQueue.indexOf(v);
@@ -823,6 +825,7 @@
       return;
     }
     attachBusy = true;
+    attachingVideo = v;
     var done = false;
     var finish = function () {
       if (done) return;
@@ -831,12 +834,15 @@
         window.clearTimeout(attachTimer);
         attachTimer = null;
       }
+      attachingVideo = null;
+      finishCurrentAttach = null;
       attachBusy = false;
       flushAttachQueue();
     };
+    finishCurrentAttach = finish;
     v.addEventListener("loadeddata", finish, { once: true });
     v.addEventListener("error", finish, { once: true });
-    attachTimer = window.setTimeout(finish, 650);
+    attachTimer = window.setTimeout(finish, 2500);
     attachAndPlayVideo(v);
   }
 
@@ -854,13 +860,17 @@
     delete v.dataset.wantPlay;
     removeFromAttachQueue(v);
     v.pause();
-    if (!v.querySelector("source") && !v.getAttribute("src")) return;
-    if (isVideoFullyBuffered(v) && v.networkState !== 2) return;
-    v.dataset.detaching = "1";
-    v.querySelectorAll("source").forEach(function (s) { s.remove(); });
-    v.removeAttribute("src");
-    v.preload = "none";
-    try { v.load(); } catch (e) {}
+    var wasAttaching = v === attachingVideo;
+    if (v.querySelector("source") || v.getAttribute("src")) {
+      if (!(isVideoFullyBuffered(v) && v.networkState !== 2)) {
+        v.dataset.detaching = "1";
+        v.querySelectorAll("source").forEach(function (s) { s.remove(); });
+        v.removeAttribute("src");
+        v.preload = "none";
+        try { v.load(); } catch (e) {}
+      }
+    }
+    if (wasAttaching && finishCurrentAttach) finishCurrentAttach();
   }
 
   var videoObservers = { latest: null, archive: null };
