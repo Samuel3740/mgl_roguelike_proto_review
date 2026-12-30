@@ -2,7 +2,8 @@
   "use strict";
 
   var latest = "v0.7.0";
-  var assetVersion = "20261230-4";
+  var assetVersion = "20261230-5";
+  var videoAssetVersion = "20261230-3";
   var EN = window.REVIEW_I18N_EN || null;
 
   var koMenus = {
@@ -693,10 +694,16 @@
     figure.setAttribute("data-photo-id", capKey);
     figure.setAttribute("data-ko-caption", captionText);
     var image = document.createElement("img");
-    image.src = "images/" + latest + "/" + fileId + ".webp";
     image.alt = captionText;
     image.loading = "lazy";
     image.decoding = "async";
+    image.fetchPriority = "low";
+    var imgUrl = "images/" + latest + "/" + fileId + ".webp";
+    if ("IntersectionObserver" in window) {
+      image.dataset.lazySrc = imgUrl;
+    } else {
+      image.src = imgUrl;
+    }
     figure.appendChild(image);
     var figcaption = document.createElement("figcaption");
     var description = document.createElement("p");
@@ -713,8 +720,8 @@
     figure.setAttribute("data-ko-caption", clip.caption);
     figure.setAttribute("data-ko-duration", clip.duration);
 
-    var mp4Url = "videos/" + latest + "/" + clip.file + ".mp4?v=" + assetVersion;
-    var webpUrl = "videos/" + latest + "/" + clip.file + ".webp?v=" + assetVersion;
+    var mp4Url = "videos/" + latest + "/" + clip.file + ".mp4?v=" + videoAssetVersion;
+    var webpUrl = "videos/" + latest + "/" + clip.file + ".webp?v=" + videoAssetVersion;
 
     var video = document.createElement("video");
     video.controls = true;
@@ -725,7 +732,7 @@
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
     video.preload = "none";
-    video.poster = "videos/" + latest + "/" + clip.file + "-poster.webp?v=" + assetVersion;
+    video.poster = "videos/" + latest + "/" + clip.file + "-poster.webp?v=" + videoAssetVersion;
     video.setAttribute("aria-label", clip.caption);
     video.dataset.mp4Src = mp4Url;
     video.dataset.webpSrc = webpUrl;
@@ -871,6 +878,35 @@
     container.querySelectorAll("video").forEach(function (v) { detachVideo(v); });
   }
 
+  var lazyImgObservers = { latest: null, archive: null };
+  function setupLazyImages(container, key) {
+    if (lazyImgObservers[key]) {
+      lazyImgObservers[key].disconnect();
+      lazyImgObservers[key] = null;
+    }
+    var imgs = container.querySelectorAll("img[data-lazy-src]");
+    if (!imgs.length) return;
+    if (!("IntersectionObserver" in window)) {
+      imgs.forEach(function (img) {
+        img.src = img.dataset.lazySrc;
+        delete img.dataset.lazySrc;
+      });
+      return;
+    }
+    lazyImgObservers[key] = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || container.hidden) return;
+        var img = entry.target;
+        if (img.dataset.lazySrc) {
+          img.src = img.dataset.lazySrc;
+          delete img.dataset.lazySrc;
+        }
+        obs.unobserve(img);
+      });
+    }, { rootMargin: "250px 0px" });
+    imgs.forEach(function (img) { lazyImgObservers[key].observe(img); });
+  }
+
   function renderSceneGalleries() {
     latestPanel.querySelectorAll(".scene-gallery[data-scene]").forEach(function (gallery) {
       var category = gallery.getAttribute("data-scene");
@@ -884,12 +920,14 @@
       captures.forEach(function (capture) { grid.appendChild(createPhotoFigure(capture)); });
       gallery.replaceChildren(grid);
     });
+    setupLazyImages(latestPanel, "latest");
     setupVideoPlayback(latestPanel, "latest");
   }
 
   latestPanel.querySelectorAll("#rooms img").forEach(function (image) {
     image.loading = "lazy";
     image.decoding = "async";
+    image.fetchPriority = "low";
   });
 
   function groupsFor(version) {
@@ -1012,6 +1050,15 @@
           if (img) img.remove();
           v.preload = "none";
         });
+        if ("IntersectionObserver" in window) {
+          content.querySelectorAll("img[src]").forEach(function (img) {
+            img.dataset.lazySrc = img.getAttribute("src") || "";
+            img.removeAttribute("src");
+            img.loading = "lazy";
+            img.decoding = "async";
+            img.fetchPriority = "low";
+          });
+        }
         normalizeArchive(content);
         return content;
       });
@@ -1111,6 +1158,7 @@
         if (select.value !== version || parseHash().version !== version) return;
         alternate.replaceChildren(content);
         updateArchiveLangNote();
+        setupLazyImages(alternate, "archive");
         setupVideoPlayback(alternate, "archive");
         scrollToSection(alternate, category, true);
       }).catch(function (error) {
