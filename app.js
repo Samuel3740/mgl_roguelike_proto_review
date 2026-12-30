@@ -2,7 +2,7 @@
   "use strict";
 
   var latest = "v0.7.0";
-  var assetVersion = "20261230-7";
+  var assetVersion = "20261230-8";
   var videoAssetVersion = "20261230-3";
   var EN = window.REVIEW_I18N_EN || null;
 
@@ -842,7 +842,7 @@
     finishCurrentAttach = finish;
     v.addEventListener("loadeddata", finish, { once: true });
     v.addEventListener("error", finish, { once: true });
-    attachTimer = window.setTimeout(finish, 2500);
+    attachTimer = window.setTimeout(finish, 350);
     attachAndPlayVideo(v);
   }
 
