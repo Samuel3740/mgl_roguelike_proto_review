@@ -2,7 +2,7 @@
   "use strict";
 
   var latest = "v0.7.0";
-  var assetVersion = "20261230-3";
+  var assetVersion = "20261230-4";
   var EN = window.REVIEW_I18N_EN || null;
 
   var koMenus = {
@@ -713,11 +713,8 @@
     figure.setAttribute("data-ko-caption", clip.caption);
     figure.setAttribute("data-ko-duration", clip.duration);
 
-    var fallback = document.createElement("img");
-    fallback.src = "videos/" + latest + "/" + clip.file + ".webp?v=" + assetVersion;
-    fallback.alt = clip.caption;
-    fallback.loading = "lazy";
-    fallback.decoding = "async";
+    var mp4Url = "videos/" + latest + "/" + clip.file + ".mp4?v=" + assetVersion;
+    var webpUrl = "videos/" + latest + "/" + clip.file + ".webp?v=" + assetVersion;
 
     var video = document.createElement("video");
     video.controls = true;
@@ -730,12 +727,11 @@
     video.preload = "none";
     video.poster = "videos/" + latest + "/" + clip.file + "-poster.webp?v=" + assetVersion;
     video.setAttribute("aria-label", clip.caption);
-    video.dataset.mp4Src = "videos/" + latest + "/" + clip.file + ".mp4?v=" + assetVersion;
-    video._fallbackImg = fallback;
-    video.appendChild(fallback);
+    video.dataset.mp4Src = mp4Url;
+    video.dataset.webpSrc = webpUrl;
 
     if (typeof video.canPlayType === "function" && video.canPlayType("video/mp4") === "") {
-      figure.appendChild(fallback);
+      figure.appendChild(createFallbackImg(webpUrl, clip.caption));
     } else {
       figure.appendChild(video);
     }
@@ -752,6 +748,15 @@
     return figure;
   }
 
+  function createFallbackImg(webpUrl, altText) {
+    var img = document.createElement("img");
+    img.src = webpUrl;
+    img.alt = altText || "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    return img;
+  }
+
   function isVideoFullyBuffered(v) {
     if (!v.duration || !isFinite(v.duration) || v.readyState < 4 || !v.buffered || !v.buffered.length) return false;
     return v.buffered.end(v.buffered.length - 1) >= v.duration - 0.25;
@@ -759,8 +764,10 @@
 
   function swapVideoToFallback(v) {
     if (v.dataset.detaching === "1" || !v.querySelector("source")) return;
-    var fb = v._fallbackImg || v.querySelector("img");
-    if (fb && v.parentNode) v.parentNode.replaceChild(fb, v);
+    var webpUrl = v.dataset.webpSrc || "";
+    if (webpUrl && v.parentNode) {
+      v.parentNode.replaceChild(createFallbackImg(webpUrl, v.getAttribute("aria-label") || ""), v);
+    }
   }
 
   function attachAndPlayVideo(v) {
@@ -779,8 +786,7 @@
         if (v.dataset.detaching === "1" || !v.contains(src)) return;
         swapVideoToFallback(v);
       }, { once: true });
-      if (v.firstChild) v.insertBefore(src, v.firstChild);
-      else v.appendChild(src);
+      v.appendChild(src);
       v.preload = "auto";
       try { v.load(); } catch (e) {}
     }
@@ -792,7 +798,7 @@
     delete v.dataset.wantPlay;
     v.pause();
     if (!v.querySelector("source") && !v.getAttribute("src")) return;
-    if (isVideoFullyBuffered(v)) return;
+    if (isVideoFullyBuffered(v) && v.networkState !== 2) return;
     v.dataset.detaching = "1";
     v.querySelectorAll("source").forEach(function (s) { s.remove(); });
     v.removeAttribute("src");
@@ -812,14 +818,17 @@
       v.muted = true;
       v.defaultMuted = true;
       v.playsInline = true;
-      var fb = v._fallbackImg || v.querySelector("img");
-      if (fb) v._fallbackImg = fb;
+      var fbImg = v.querySelector("img");
+      if (fbImg) {
+        if (!v.dataset.webpSrc && fbImg.getAttribute("src")) v.dataset.webpSrc = fbImg.getAttribute("src");
+        fbImg.remove();
+      }
       var srcEl = v.querySelector("source");
       if (!v.dataset.mp4Src) {
         v.dataset.mp4Src = (srcEl && srcEl.getAttribute("src")) || v.getAttribute("src") || "";
       }
-      if (fb && typeof v.canPlayType === "function" && v.canPlayType("video/mp4") === "") {
-        if (v.parentNode) v.parentNode.replaceChild(fb, v);
+      if (v.dataset.webpSrc && typeof v.canPlayType === "function" && v.canPlayType("video/mp4") === "") {
+        if (v.parentNode) v.parentNode.replaceChild(createFallbackImg(v.dataset.webpSrc, v.getAttribute("aria-label") || ""), v);
         return;
       }
       if (!v._videoListenersBound) {
@@ -993,6 +1002,15 @@
         content.className = "archive-content archive-" + version.replace(/\./g, "-");
         Array.from(source.children).forEach(function (child) {
           if (child.tagName === "SECTION") content.appendChild(child.cloneNode(true));
+        });
+        content.querySelectorAll("video").forEach(function (v) {
+          var s = v.querySelector("source");
+          if (s && !v.dataset.mp4Src) v.dataset.mp4Src = s.getAttribute("src") || "";
+          if (s) s.remove();
+          var img = v.querySelector("img");
+          if (img && !v.dataset.webpSrc) v.dataset.webpSrc = img.getAttribute("src") || "";
+          if (img) img.remove();
+          v.preload = "none";
         });
         normalizeArchive(content);
         return content;
