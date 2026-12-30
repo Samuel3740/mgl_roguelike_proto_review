@@ -2,7 +2,7 @@
   "use strict";
 
   var latest = "v0.7.0";
-  var assetVersion = "20261230-5";
+  var assetVersion = "20261230-6";
   var videoAssetVersion = "20261230-3";
   var EN = window.REVIEW_I18N_EN || null;
 
@@ -801,8 +801,58 @@
     if (p && typeof p.catch === "function") p.catch(function () {});
   }
 
+  var attachQueue = [];
+  var attachBusy = false;
+  var attachTimer = null;
+
+  function removeFromAttachQueue(v) {
+    var idx = attachQueue.indexOf(v);
+    if (idx !== -1) attachQueue.splice(idx, 1);
+  }
+
+  function flushAttachQueue() {
+    if (attachBusy || !attachQueue.length) return;
+    var v = attachQueue.shift();
+    if (!v || v.dataset.wantPlay !== "1") {
+      flushAttachQueue();
+      return;
+    }
+    if (v.querySelector("source")) {
+      attachAndPlayVideo(v);
+      flushAttachQueue();
+      return;
+    }
+    attachBusy = true;
+    var done = false;
+    var finish = function () {
+      if (done) return;
+      done = true;
+      if (attachTimer) {
+        window.clearTimeout(attachTimer);
+        attachTimer = null;
+      }
+      attachBusy = false;
+      flushAttachQueue();
+    };
+    v.addEventListener("loadeddata", finish, { once: true });
+    v.addEventListener("error", finish, { once: true });
+    attachTimer = window.setTimeout(finish, 650);
+    attachAndPlayVideo(v);
+  }
+
+  function enqueueVideoPlay(v) {
+    v.dataset.wantPlay = "1";
+    if (v.querySelector("source")) {
+      attachAndPlayVideo(v);
+      return;
+    }
+    if (attachQueue.indexOf(v) === -1) attachQueue.push(v);
+    flushAttachQueue();
+  }
+
   function detachVideo(v) {
     delete v.dataset.wantPlay;
+    removeFromAttachQueue(v);
     v.pause();
     if (!v.querySelector("source") && !v.getAttribute("src")) return;
     if (isVideoFullyBuffered(v) && v.networkState !== 2) return;
@@ -862,13 +912,25 @@
       return;
     }
     videoObservers[key] = new IntersectionObserver(function (entries) {
+      var entering = [];
       entries.forEach(function (entry) {
         var v = entry.target;
         if (entry.isIntersecting && !container.hidden) {
-          attachAndPlayVideo(v);
+          entering.push(entry);
         } else {
           detachVideo(v);
         }
+      });
+      if (entering.length > 1) {
+        var mid = window.innerHeight / 2;
+        entering.sort(function (a, b) {
+          var da = Math.abs(a.boundingClientRect.top + a.boundingClientRect.height / 2 - mid);
+          var db = Math.abs(b.boundingClientRect.top + b.boundingClientRect.height / 2 - mid);
+          return da - db;
+        });
+      }
+      entering.forEach(function (entry) {
+        enqueueVideoPlay(entry.target);
       });
     }, { threshold: 0.15 });
     activeVideos.forEach(function (v) { videoObservers[key].observe(v); });
