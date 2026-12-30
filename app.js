@@ -2,49 +2,51 @@
   "use strict";
 
   var latest = "v0.6.0";
-  var assetVersion = "20261229-3";
-  var menus = {
+  var assetVersion = "20261229-4";
+  var EN = window.REVIEW_I18N_EN || null;
+
+  var koMenus = {
     "v0.6.0": [
       ["개요와 조작", [["overview", "개요와 조작"]]],
-      ["스테이지", [["map", "배치·스테이지 지도"]]],
+      ["스테이지", [["map", "스테이지 배치와 지도"]]],
       ["막힌 길", [["blocked", "막힌 길"]]],
-      ["맵", [["rooms", "맵 20가지"], ["objects", "오브젝트와 바닥 장식"]]],
-      ["1.5층", [["floor-15", "1.5층 (40칸·시야·규칙)"]]],
-      ["전사", [["warrior", "전사 전과 후 비교"]]],
-      ["안내 글자", [["notices", "짧은 안내 글자"]]],
-      ["줍기", [["pickup", "버튼 안내·주변 물건"], ["pickup-room", "자리 만들기·놓을 수 없음"], ["pickup-putdown", "내려놓기·시체 장비"]]],
-      ["탐색", [["movement", "이동과 따라가는 화면"]]],
-      ["매복과 추적", [["pathing", "몬스터 추적"], ["raid", "양방향 기습"], ["ambush", "걸음 매복"]]],
-      ["전투", [["battle", "전투와 행동"], ["monsters", "일반 몬스터 3종"], ["bosses", "보스·흔적·잠긴 문"], ["poison", "독과 상태 이상"]]],
-      ["아이템", [["chest", "상자 (3×4·맡기기)"], ["glint", "반짝임"], ["drops", "몬스터 드롭"], ["gear", "장비·내구도·유물"], ["potion", "회복약·해독제"]]],
+      ["맵", [["rooms", "맵 20가지"], ["objects", "장애물과 바닥 장식"]]],
+      ["1.5층", [["floor-15", "1.5층 구조와 시야"]]],
+      ["전사", [["warrior", "전사 전·후 비교"]]],
+      ["상태 안내", [["notices", "짧은 상태 안내"]]],
+      ["줍기", [["pickup", "상호작용과 주변 물건"], ["pickup-room", "자리 만들기와 배치 제한"], ["pickup-putdown", "내려놓기와 시체 회수"]]],
+      ["탐색", [["movement", "이동과 카메라"]]],
+      ["매복과 추적", [["pathing", "배회와 추적"], ["raid", "기습"], ["ambush", "이동 중 매복"]]],
+      ["전투", [["battle", "전투 규칙과 행동"], ["monsters", "일반 몬스터 3종"], ["bosses", "보스와 흔적·잠긴 문"], ["poison", "중독"]]],
+      ["아이템", [["chest", "상자 열기와 맡기기"], ["glint", "반짝임"], ["drops", "몬스터 드롭"], ["gear", "장비·내구도·유물"], ["potion", "회복약·해독제"]]],
       ["가방", [["bag", "가방"]]],
-      ["진행", [["death", "사망·장비·재시작"], ["clear", "클리어"], ["difficulty", "난이도"]]],
+      ["진행", [["death", "사망과 장비 회수"], ["clear", "클리어"], ["difficulty", "난이도"]]],
       ["업데이트", [["updates", "업데이트"]]]
     ],
     "v0.5.0": [
       ["개요와 조작", [["overview", "개요와 조작"]]],
-      ["스테이지", [["map", "배치·스테이지 지도"]]],
+      ["스테이지", [["map", "스테이지 배치와 지도"]]],
       ["막힌 길", [["blocked", "막힌 길"]]],
-      ["맵", [["rooms", "맵 20가지"], ["objects", "오브젝트와 바닥 장식"]]],
-      ["1.5층", [["floor-15", "1.5층 구조·시야·규칙"]]],
-      ["탐색", [["movement", "이동과 따라가는 화면"]]],
-      ["매복과 추적", [["pathing", "몬스터 추적"], ["raid", "양방향 기습"], ["ambush", "걸음 매복"]]],
-      ["전투", [["battle", "전투와 행동"], ["monsters", "일반 몬스터 3종"], ["bosses", "보스·흔적·잠긴 문"], ["poison", "독과 상태 이상"]]],
+      ["맵", [["rooms", "맵 20가지"], ["objects", "장애물과 바닥 장식"]]],
+      ["1.5층", [["floor-15", "1.5층 구조와 시야"]]],
+      ["탐색", [["movement", "이동과 카메라"]]],
+      ["매복과 추적", [["pathing", "배회와 추적"], ["raid", "기습"], ["ambush", "이동 중 매복"]]],
+      ["전투", [["battle", "전투 규칙과 행동"], ["monsters", "일반 몬스터 3종"], ["bosses", "보스와 흔적·잠긴 문"], ["poison", "중독"]]],
       ["아이템", [["chest", "상자"], ["glint", "반짝임"], ["drops", "몬스터 드롭"], ["gear", "장비·내구도·유물"], ["potion", "회복약·해독제"]]],
       ["가방", [["bag", "가방"]]],
-      ["진행", [["death", "사망·장비·재시작"], ["clear", "클리어"], ["difficulty", "난이도"]]],
+      ["진행", [["death", "사망과 장비 회수"], ["clear", "클리어"], ["difficulty", "난이도"]]],
       ["업데이트", [["updates", "업데이트"]]]
     ],
     "v0.4.0": [
       ["개요·조작", [["overview", "개요와 조작"]]],
-      ["스테이지", [["map", "배치·스테이지 지도"]]],
-      ["맵", [["rooms", "맵 20가지"], ["objects", "오브젝트와 바닥 장식"]]],
+      ["스테이지", [["map", "스테이지 배치와 지도"]]],
+      ["맵", [["rooms", "맵 20가지"], ["objects", "장애물과 바닥 장식"]]],
       ["탐색", [["movement", "이동"]]],
-      ["매복과 추적", [["pathing", "몬스터 추적"], ["raid", "양방향 기습"], ["ambush", "걸음 매복"]]],
-      ["전투", [["battle", "전투와 행동"], ["monsters", "일반 몬스터 3종"], ["bosses", "보스·흔적·잠긴 문"], ["poison", "독과 상태 이상"]]],
+      ["매복과 추적", [["pathing", "배회와 추적"], ["raid", "기습"], ["ambush", "이동 중 매복"]]],
+      ["전투", [["battle", "전투 규칙과 행동"], ["monsters", "일반 몬스터 3종"], ["bosses", "보스와 흔적·잠긴 문"], ["poison", "중독"]]],
       ["아이템", [["chest", "상자"], ["glint", "반짝임"], ["drops", "몬스터 드롭"], ["gear", "장비·내구도·유물"], ["potion", "회복약·해독제"]]],
       ["가방", [["bag", "가방"]]],
-      ["진행", [["death", "사망·장비·재시작"], ["clear", "클리어"], ["difficulty", "난이도"]]],
+      ["진행", [["death", "사망과 장비 회수"], ["clear", "클리어"], ["difficulty", "난이도"]]],
       ["업데이트", [["updates", "업데이트"]]]
     ],
     "v0.3.0": [
@@ -70,22 +72,13 @@
     "v0.2.4": "historical-v0.2.4.html"
   };
 
-  var summaries = {
+  var koSummaries = {
     "v0.2.3": "v0.2.3에서는 전투 승리 후 회복량을 12에서 11로 낮췄습니다.",
     "v0.2.2": "v0.2.2에서는 4×4 가방과 바닥 반짝임·상자 줍기, 드롭 가방 입장과 사망 장비를 추가했습니다.",
     "v0.2.1": "v0.2.1에서는 고블린 6종의 행동과 예고, 독, 완전 방어와 강공격을 추가했습니다.",
     "v0.2.0": "v0.2.0에서는 고블린 6종의 그림과 움직임, 고블린 소굴을 추가했습니다.",
     "v0.1.0": "v0.1.0은 2.5D 탐색과 1인칭 전투를 갖춘 첫 버전입니다."
   };
-
-  var topbar = document.querySelector(".topbar");
-  var select = document.getElementById("version-select");
-  var menu = document.getElementById("category-menu");
-  var latestPanel = document.getElementById("latest-panel");
-  var alternate = document.getElementById("alternate-panel");
-  var banner = document.getElementById("old-banner");
-  var latestButton = document.getElementById("latest-button");
-  var archiveCache = {};
 
   var sceneCaptures = {
     overview: [
@@ -117,7 +110,7 @@
     ],
     rooms: [
       ["map-01", "1 · 시작 맵: 보급품과 부서진 기둥"],
-      ["map-02", "2 · 중간보스 맵: 들어온 직후 잠긴 문과 짧은 안내 글자"],
+      ["map-02", "2 · 중간보스 맵: 입장 직후 잠긴 문과 짧은 안내 글자"],
       ["map-03", "3 · 최종보스 맵: 기둥 홀"],
       ["map-04", "4 · 기둥 두 줄과 부러진 밑동"],
       ["map-05", "5 · 흩어진 바위"],
@@ -146,36 +139,36 @@
       ["map-18", "오두막 야영지와 40칸 1.5층 다리 발판"]
     ],
     floor15: [
-      ["upper-06-1-floor", "맵 6 · 1층: 1.5층 바닥과 오브젝트만 희미하고 몬스터와 상자는 안 보임"],
+      ["upper-06-1-floor", "맵 6 · 1층: 1.5층 바닥과 장애물만 희미하고 몬스터와 상자는 보이지 않음"],
       ["upper-06-2-stair1", "맵 6 · 계단 첫 칸"],
       ["upper-06-3-stair2", "맵 6 · 계단 둘째 칸"],
       ["upper-06-4-stair3", "맵 6 · 계단 셋째 칸"],
-      ["upper-06-5-top", "맵 6 · 1.5층 도착: 몬스터·상자가 모두 보이고 1층은 어두워짐"],
-      ["upper-06-6-below", "맵 6 · 발판 아래를 지남: 위쪽이 흐려져 전사가 보임"],
+      ["upper-06-5-top", "맵 6 · 1.5층 도착: 몬스터와 상자가 모두 보이고 1층은 어두워짐"],
+      ["upper-06-6-below", "맵 6 · 발판 아래 통과: 위쪽이 흐려져 전사가 보임"],
       ["upper-06-whole", "맵 6 · 1.5층 전체(40칸, 8×5) (꾸밈: 카메라만 옮김)"],
-      ["upper-10-1-floor", "맵 10 · 1층: 1.5층 바닥과 오브젝트만 희미하게 보임"],
+      ["upper-10-1-floor", "맵 10 · 1층: 1.5층 바닥과 장애물만 희미하게 보임"],
       ["upper-10-2-stair1", "맵 10 · 계단 첫 칸"],
       ["upper-10-3-stair2", "맵 10 · 계단 둘째 칸"],
       ["upper-10-4-stair3", "맵 10 · 계단 셋째 칸"],
-      ["upper-10-5-top", "맵 10 · 1.5층 도착: 몬스터·상자가 모두 보이고 1층은 어두워짐"],
-      ["upper-10-6-below", "맵 10 · 발판 아래를 지남: 위쪽이 흐려져 전사가 보임"],
+      ["upper-10-5-top", "맵 10 · 1.5층 도착: 몬스터와 상자가 모두 보이고 1층은 어두워짐"],
+      ["upper-10-6-below", "맵 10 · 발판 아래 통과: 위쪽이 흐려져 전사가 보임"],
       ["upper-10-whole", "맵 10 · 1.5층 전체(40칸, 8×5) (꾸밈: 카메라만 옮김)"],
-      ["upper-14-1-floor", "맵 14 · 1층: 1.5층 바닥과 오브젝트만 희미하게 보임"],
+      ["upper-14-1-floor", "맵 14 · 1층: 1.5층 바닥과 장애물만 희미하게 보임"],
       ["upper-14-2-stair1", "맵 14 · 계단 첫 칸"],
       ["upper-14-3-stair2", "맵 14 · 계단 둘째 칸"],
       ["upper-14-4-stair3", "맵 14 · 계단 셋째 칸"],
-      ["upper-14-5-top", "맵 14 · 1.5층 도착: 몬스터·상자가 모두 보이고 1층은 어두워짐"],
-      ["upper-14-6-below", "맵 14 · 발판 아래를 지남: 위쪽이 흐려져 전사가 보임"],
+      ["upper-14-5-top", "맵 14 · 1.5층 도착: 몬스터와 상자가 모두 보이고 1층은 어두워짐"],
+      ["upper-14-6-below", "맵 14 · 발판 아래 통과: 위쪽이 흐려져 전사가 보임"],
       ["upper-14-whole", "맵 14 · 1.5층 전체(40칸, 4×10) (꾸밈: 카메라만 옮김)"],
-      ["upper-18-1-floor", "맵 18 · 1층: 1.5층 바닥과 오브젝트만 희미하게 보임"],
+      ["upper-18-1-floor", "맵 18 · 1층: 1.5층 바닥과 장애물만 희미하게 보임"],
       ["upper-18-2-stair1", "맵 18 · 계단 첫 칸"],
       ["upper-18-3-stair2", "맵 18 · 계단 둘째 칸"],
       ["upper-18-4-stair3", "맵 18 · 계단 셋째 칸"],
-      ["upper-18-5-top", "맵 18 · 1.5층 도착: 몬스터·상자가 모두 보이고 1층은 어두워짐"],
-      ["upper-18-6-below", "맵 18 · 발판 아래를 지남: 위쪽이 흐려져 전사가 보임"],
+      ["upper-18-5-top", "맵 18 · 1.5층 도착: 몬스터와 상자가 모두 보이고 1층은 어두워짐"],
+      ["upper-18-6-below", "맵 18 · 발판 아래 통과: 위쪽이 흐려져 전사가 보임"],
       ["upper-18-whole", "맵 18 · 1.5층 전체(40칸, 4×10) (꾸밈: 카메라만 옮김)"],
       ["upper-chest-1-closed", "1.5층(맵 6)의 닫힌 상자와 버튼 안내"],
-      ["upper-chest-2-open", "1.5층 상자를 열면 상자 안(3×4)과 가방이 나란히 나옴"],
+      ["upper-chest-2-open", "1.5층 상자를 열면 상자 안(3×4)과 가방이 나란히 열림"],
       ["upper-battle-1-approach", "1.5층(맵 14)에서 몬스터에게 닿기 직전"],
       ["upper-battle-2-menu", "1.5층에서 이어진 전투, 행동 고르기"],
       ["upper-battle-3-hit", "1.5층 전투에서 검 공격"]
@@ -187,13 +180,13 @@
       ["blocked-gate-down", "아래쪽 쇠사슬 철문을 밀 때도 전사와 철문을 가리지 않음"],
       ["gate-1-locked", "중간보스 맵 입장 시 잠긴 문 짧은 안내 글자"],
       ["gate-2-open", "중간보스 처치 후 문이 열렸다는 짧은 안내 글자"],
-      ["notice-trace-again", "같은 보스 흔적에 다시 다가가면 힌트가 짧은 글자로만 잠깐 표시됨"],
+      ["notice-trace-again", "같은 보스 흔적에 다시 다가가면 힌트가 짧은 글자로 잠깐 표시됨"],
       ["death-5-nothing-left", "부서진 조각에서 버튼을 누르면 회수할 것이 없다는 짧은 안내가 나오고 사라짐"]
     ],
     pickup: [
-      ["pick-prompt-1-before", "버튼을 누르기 전: 가까이 서면 반짝임 옆에 '살펴보기 (E)' 안내만 나옴"],
+      ["pick-prompt-1-before", "버튼을 누르기 전: 가까이 서면 반짝임 옆에 '살펴보기 (E)' 안내만 표시됨"],
       ["pick-prompt-2-after", "바로 다음 장면: 버튼을 누르면 주변 물건과 가방이 나란히 열림"],
-      ["pick-near-bag", "주변 물건 칸과 가방(2×4)이 나란히 나온 화면"]
+      ["pick-near-bag", "주변 물건 칸과 가방(2×4)이 나란히 열린 화면"]
     ],
     "pickup-room": [
       ["pick-room-1-before", "자리 만들기 1: 포션이 두 줄에 걸쳐 있어 세로 4칸 검이 들어갈 자리가 없음 (꾸밈: 커서를 그려 넣음)"],
@@ -201,7 +194,7 @@
       ["pick-room-3-made", "자리 만들기 3: 오른쪽 줄 4칸이 비었음 (꾸밈: 커서를 그려 넣음)"],
       ["pick-room-4-sword", "자리 만들기 4: 검을 끌어 놓을 수 있는 칸이 초록색으로 표시됨 (꾸밈: 커서를 그려 넣음)"],
       ["pick-room-5-done", "자리 만들기 5: 검이 가방에 들어감 (꾸밈: 커서를 그려 넣음)"],
-      ["pick-no-fit", "놓을 수 없음: 검을 포션이 있는 줄에 대면 빨간 칸으로 표시됨 (꾸밈: 커서를 그려 넣음)"],
+      ["pick-no-fit", "배치 불가: 검을 포션이 있는 줄에 대면 빨간 칸으로 표시됨 (꾸밈: 커서를 그려 넣음)"],
       ["pick-no-fit-2-back", "맞지 않는 곳에 놓으면 원래 자리로 돌아감 (꾸밈: 커서를 그려 넣음)"],
       ["pick-full", "가방 가득 참(8/8): 놓을 수 있는 칸이 없음 (꾸밈: 커서를 그려 넣음)"]
     ],
@@ -209,9 +202,9 @@
       ["pick-putdown-1-drag", "내려놓기: 가방의 해독제를 주변 물건 칸으로 끌어 옮김 (꾸밈: 커서를 그려 넣음)"],
       ["pick-putdown-2-done", "내려놓은 해독제가 주변 물건 칸에 놓이며 다시 주울 수 있음 (꾸밈: 커서를 그려 넣음)"],
       ["pick-putdown-3-floor", "내려놓은 해독제가 전사가 서 있던 칸에서 반짝임"],
-      ["pick-corpse-1-open", "시체 장비 줍기: 버튼을 눌러야 떨어진 장비가 주변 물건에 나옴"],
+      ["pick-corpse-1-open", "시체 장비 회수: 버튼을 눌러야 떨어진 장비가 주변 물건에 나타남"],
       ["pick-corpse-2-drag", "떨어진 병사의 검을 가방으로 끌어 옮김 (꾸밈: 커서를 그려 넣음)"],
-      ["pick-corpse-both-1-open", "검과 방패가 모두 남은 시체도 버튼을 눌러 주변 물건으로 열음"],
+      ["pick-corpse-both-1-open", "검과 방패가 모두 남은 시체도 버튼을 눌러 주변 물건 화면을 엶"],
       ["pick-corpse-both-2-drag", "시체에서 강철 검을 가방으로 끌어 옮김 (꾸밈: 커서를 그려 넣음)"]
     ],
     movement: [
@@ -221,7 +214,7 @@
       ["walk-4", "오른쪽으로 걷는 연속 프레임 4"]
     ],
     pathing: [
-      ["chase-1", "추적형 몬스터가 아직 알아채지 못함"],
+      ["chase-1", "추적형 몬스터가 아직 플레이어를 알아채지 못함"],
       ["chase-2", "플레이어를 알아채고 '!' 표시"],
       ["chase-3", "장애물에 막혀 돌아가기 시작"],
       ["chase-4", "장애물 옆을 돌아오는 길"],
@@ -293,27 +286,27 @@
       ["battle-normal-6-poison", "고블린 도적의 독 단검에 중독"]
     ],
     chest: [
-      ["chest-1-closed", "닫힌 상자 옆에 서면 버튼 안내만 나옴"],
+      ["chest-1-closed", "닫힌 상자 옆에 서면 버튼 안내만 표시됨"],
       ["pick-chest-bag", "버튼을 누르면 상자 안(3×4)과 가방(2×4)이 나란히 열림"],
       ["chest-2-open-taken", "상자의 강철 검을 가방으로 끌어 옮긴 뒤 (꾸밈: 커서를 그려 넣음)"],
-      ["chest-3-empty", "비운 상자는 열린 채 남으며, 물건을 맡길 수 있어 안내가 나옴"],
+      ["chest-3-empty", "비운 상자는 열린 채 남으며, 물건을 맡길 수 있어 안내가 표시됨"],
       ["chest-4-open-shield-left", "넣지 않은 철 방패가 열린 상자에 남음"],
       ["chest-5-open-sword-left", "넣지 않은 검이 열린 상자에 남음"],
       ["pick-store-1-drag", "상자에 맡기기: 가방의 회복약을 상자 칸(3×4)으로 끌어 옮김 (꾸밈: 커서를 그려 넣음)"],
       ["pick-store-2-done", "상자에 맡긴 회복약은 이 회차 동안 상자에 남음 (꾸밈: 커서를 그려 넣음)"],
       ["upper-chest-1-closed", "1.5층(맵 6)의 닫힌 상자와 버튼 안내"],
-      ["upper-chest-2-open", "1.5층 상자를 열면 상자 안(3×4)과 가방이 나란히 나옴"]
+      ["upper-chest-2-open", "1.5층 상자를 열면 상자 안(3×4)과 가방이 나란히 열림"]
     ],
     glint: [
-      ["glint-1-before", "반짝임 옆에 서면 버튼 안내가 나오며 저절로 줍지 않음"],
+      ["glint-1-before", "반짝임 옆에 서면 버튼 안내만 뜨며 자동으로 줍지 않음"],
       ["glint-2a-drag", "회복약을 가방 칸으로 끌어 옮기는 중 (꾸밈: 커서를 그려 넣음)"],
       ["glint-2-picked", "끌어 놓은 뒤 가방에 들어감 (꾸밈: 커서를 그려 넣음)"],
       ["glint-3-bag-full", "가방이 가득 차면 물건은 그 자리에 남음 (꾸밈: 커서를 그려 넣음)"]
     ],
     drops: [
-      ["drop-1-battle", "승리 뒤 전리품이 바닥에 떨어졌다고 알림(저절로 줍지 않음)"],
-      ["drop-2-explore", "탐색으로 돌아오면 싸운 칸에 전리품이 반짝이고 버튼 안내 표시"],
-      ["drop-3-near", "버튼을 누르면 전리품이 주변 물건에 나옴"]
+      ["drop-1-battle", "승리 뒤 전리품이 바닥에 떨어졌다고 알림(자동으로 줍지 않음)"],
+      ["drop-2-explore", "탐색으로 돌아오면 싸운 칸에 전리품이 반짝이고 버튼 안내가 뜸"],
+      ["drop-3-near", "버튼을 누르면 전리품이 주변 물건에 나타남"]
     ],
     bag: [
       ["bag-1-start", "시작 가방: 회복약 2개와 해독제 1개"],
@@ -364,7 +357,7 @@
       { file: "clip-chest-room", duration: "8.67초", caption: "상자를 열고 해독제를 옮겨 자리를 만든 뒤 강철 검을 끌어 넣음 (꾸밈: 커서를 그려 넣음)" }
     ],
     movement: [
-      { file: "clip-walk", duration: "11.80초", caption: "시작 맵을 걷다가 위쪽 출구로 다음 맵에 들어가는 이동과 따라가는 화면" }
+      { file: "clip-walk", duration: "11.80초", caption: "시작 맵을 걷다가 위쪽 출구로 다음 맵에 들어가는 이동과 카메라 추적" }
     ],
     pathing: [
       { file: "clip-chase", duration: "6.60초", caption: "추적형 고블린 투사가 장애물을 돌아 다가와 전투가 시작됨" }
@@ -381,8 +374,237 @@
     ]
   };
 
+  var topbar = document.querySelector(".topbar");
+  var pageTitleEl = document.getElementById("page-title");
+  var versionLabelEl = document.getElementById("version-label");
+  var select = document.getElementById("version-select");
+  var langPicker = document.getElementById("lang-picker");
+  var langButton = document.getElementById("lang-button");
+  var langMenu = document.getElementById("lang-menu");
+  var menu = document.getElementById("category-menu");
+  var latestPanel = document.getElementById("latest-panel");
+  var alternate = document.getElementById("alternate-panel");
+  var banner = document.getElementById("old-banner");
+  var bannerText = document.getElementById("old-banner-text");
+  var latestButton = document.getElementById("latest-button");
+
+  var archiveCache = {};
+  var highlightedCategory = null;
+  var programmaticScroll = false;
+  var programmaticTimer = null;
+
+  function loadSavedLang() {
+    try {
+      var saved = window.localStorage.getItem("mgl-review-lang");
+      return saved === "en" ? "en" : "ko";
+    } catch (e) {
+      return "ko";
+    }
+  }
+
+  function saveLang(lang) {
+    try {
+      window.localStorage.setItem("mgl-review-lang", lang);
+    } catch (e) {}
+  }
+
+  var currentLang = loadSavedLang();
+  var koSnapshots = {};
+
+  function snapshotKoreanPanel() {
+    koSnapshots.title = document.title;
+    koSnapshots.pageTitle = pageTitleEl ? pageTitleEl.textContent : "";
+    koSnapshots.versionLabel = versionLabelEl ? versionLabelEl.textContent : "";
+    koSnapshots.versionAria = select.getAttribute("aria-label") || "";
+    koSnapshots.categoryAria = menu.getAttribute("aria-label") || "";
+    koSnapshots.oldBannerText = bannerText ? bannerText.textContent : "";
+    koSnapshots.latestButton = latestButton ? latestButton.textContent : "";
+    koSnapshots.sections = {};
+
+    latestPanel.querySelectorAll("section[id]").forEach(function (sec) {
+      var id = sec.id;
+      var h2 = sec.querySelector("h2");
+      var leads = Array.from(sec.querySelectorAll(":scope > p.lead")).map(function (p) { return p.textContent; });
+      var h3s = Array.from(sec.querySelectorAll(":scope > h3")).map(function (h) { return h.textContent; });
+      var cards = Array.from(sec.querySelectorAll(".info-grid article")).map(function (art) {
+        return Array.from(art.children).map(function (ch) { return ch.textContent; });
+      });
+      var tableHead = Array.from(sec.querySelectorAll("thead th")).map(function (th) { return th.textContent; });
+      var tableRows = Array.from(sec.querySelectorAll("tbody tr")).map(function (tr) {
+        return Array.from(tr.querySelectorAll("td")).map(function (td) { return td.textContent; });
+      });
+      var metrics = Array.from(sec.querySelectorAll(".metric-grid article")).map(function (art) {
+        return Array.from(art.children).map(function (ch) { return ch.textContent; });
+      });
+      var bullets = Array.from(sec.querySelectorAll(".patch-list li")).map(function (li) { return li.textContent; });
+      var rooms = Array.from(sec.querySelectorAll(".room-grid figure")).map(function (fig) {
+        var img = fig.querySelector("img");
+        var h3 = fig.querySelector("figcaption h3");
+        var p = fig.querySelector("figcaption p");
+        return [h3 ? h3.textContent : "", p ? p.textContent : "", img ? img.alt : ""];
+      });
+      var pairs = Array.from(sec.querySelectorAll(".compare-pair")).map(function (pair) {
+        var figs = pair.querySelectorAll("figure");
+        return [
+          figs[0] && figs[0].querySelector("p") ? figs[0].querySelector("p").textContent : "",
+          figs[0] && figs[0].querySelector("img") ? figs[0].querySelector("img").alt : "",
+          figs[1] && figs[1].querySelector("p") ? figs[1].querySelector("p").textContent : "",
+          figs[1] && figs[1].querySelector("img") ? figs[1].querySelector("img").alt : ""
+        ];
+      });
+      koSnapshots.sections[id] = {
+        h2: h2 ? h2.textContent : "",
+        leads: leads,
+        h3s: h3s,
+        cards: cards,
+        tableHead: tableHead,
+        tableRows: tableRows,
+        metrics: metrics,
+        bullets: bullets,
+        rooms: rooms,
+        pairs: pairs
+      };
+    });
+  }
+
+  function applyLatestLanguage() {
+    var useEn = currentLang === "en" && EN;
+    document.documentElement.lang = useEn ? "en" : "ko";
+    document.title = useEn ? EN.title : koSnapshots.title;
+    if (pageTitleEl) pageTitleEl.textContent = useEn ? EN.pageTitle : koSnapshots.pageTitle;
+    if (versionLabelEl) versionLabelEl.textContent = useEn ? EN.versionLabel : koSnapshots.versionLabel;
+    select.setAttribute("aria-label", useEn ? EN.versionAria : koSnapshots.versionAria);
+    menu.setAttribute("aria-label", useEn ? EN.categoryAria : koSnapshots.categoryAria);
+    if (bannerText) bannerText.textContent = useEn ? EN.oldBannerText : koSnapshots.oldBannerText;
+    if (latestButton) latestButton.textContent = useEn ? EN.latestButton : koSnapshots.latestButton;
+
+    if (langMenu) {
+      langMenu.querySelectorAll("button[data-lang]").forEach(function (btn) {
+        btn.setAttribute("aria-checked", String(btn.getAttribute("data-lang") === currentLang));
+      });
+    }
+
+    latestPanel.querySelectorAll("section[id]").forEach(function (sec) {
+      var rawId = sec.id.startsWith("current-") ? sec.id.slice(8) : sec.id;
+      var data = useEn ? (EN.sections[rawId] || null) : koSnapshots.sections[rawId];
+      if (!data) return;
+      var h2 = sec.querySelector("h2");
+      if (h2 && data.h2) h2.textContent = data.h2;
+
+      if (data.leads && data.leads.length) {
+        sec.querySelectorAll(":scope > p.lead").forEach(function (p, i) {
+          if (data.leads[i] !== undefined) p.textContent = data.leads[i];
+        });
+      }
+      if (data.h3s && data.h3s.length) {
+        sec.querySelectorAll(":scope > h3").forEach(function (h, i) {
+          if (data.h3s[i] !== undefined) h.textContent = data.h3s[i];
+        });
+      }
+      if (data.cards && data.cards.length) {
+        sec.querySelectorAll(".info-grid article").forEach(function (art, i) {
+          var row = data.cards[i];
+          if (!row) return;
+          Array.from(art.children).forEach(function (ch, j) {
+            if (row[j] !== undefined) ch.textContent = row[j];
+          });
+        });
+      }
+      if (data.tableHead && data.tableHead.length) {
+        sec.querySelectorAll("thead th").forEach(function (th, i) {
+          if (data.tableHead[i] !== undefined) th.textContent = data.tableHead[i];
+        });
+      }
+      if (data.tableRows && data.tableRows.length) {
+        sec.querySelectorAll("tbody tr").forEach(function (tr, i) {
+          var row = data.tableRows[i];
+          if (!row) return;
+          tr.querySelectorAll("td").forEach(function (td, j) {
+            if (row[j] !== undefined) td.textContent = row[j];
+          });
+        });
+      }
+      if (data.metrics && data.metrics.length) {
+        sec.querySelectorAll(".metric-grid article").forEach(function (art, i) {
+          var row = data.metrics[i];
+          if (!row) return;
+          Array.from(art.children).forEach(function (ch, j) {
+            if (row[j] !== undefined) ch.textContent = row[j];
+          });
+        });
+      }
+      if (data.bullets && data.bullets.length) {
+        sec.querySelectorAll(".patch-list li").forEach(function (li, i) {
+          if (data.bullets[i] !== undefined) li.textContent = data.bullets[i];
+        });
+      }
+      if (data.rooms && data.rooms.length) {
+        sec.querySelectorAll(".room-grid figure").forEach(function (fig, i) {
+          var row = data.rooms[i];
+          if (!row) return;
+          var h3 = fig.querySelector("figcaption h3");
+          var p = fig.querySelector("figcaption p");
+          var img = fig.querySelector("img");
+          if (h3) h3.textContent = row[0];
+          if (p) p.textContent = row[1];
+          if (img) img.alt = row[2];
+        });
+      }
+      if (data.pairs && data.pairs.length) {
+        sec.querySelectorAll(".compare-pair").forEach(function (pair, i) {
+          var row = data.pairs[i];
+          if (!row) return;
+          var figs = pair.querySelectorAll("figure");
+          if (figs[0]) {
+            var p0 = figs[0].querySelector("p");
+            var i0 = figs[0].querySelector("img");
+            if (p0) p0.textContent = row[0];
+            if (i0) i0.alt = row[1];
+          }
+          if (figs[1]) {
+            var p1 = figs[1].querySelector("p");
+            var i1 = figs[1].querySelector("img");
+            if (p1) p1.textContent = row[2];
+            if (i1) i1.alt = row[3];
+          }
+        });
+      }
+    });
+
+    // Update dynamic gallery captions, alts, and video badges
+    latestPanel.querySelectorAll("figure[data-photo-id]").forEach(function (fig) {
+      var id = fig.getAttribute("data-photo-id");
+      var koText = fig.getAttribute("data-ko-caption") || "";
+      var text = useEn && EN.captions[id] ? EN.captions[id] : koText;
+      var img = fig.querySelector("img");
+      var p = fig.querySelector("figcaption p");
+      if (img) img.alt = text;
+      if (p) p.textContent = text;
+    });
+
+    latestPanel.querySelectorAll("figure[data-video-id]").forEach(function (fig) {
+      var id = fig.getAttribute("data-video-id");
+      var koCap = fig.getAttribute("data-ko-caption") || "";
+      var koDur = fig.getAttribute("data-ko-duration") || "";
+      var enVid = useEn && EN.videos[id] ? EN.videos[id] : null;
+      var cap = enVid ? enVid.caption : koCap;
+      var dur = enVid ? enVid.duration : koDur;
+      var prefix = useEn ? EN.videoBadgePrefix : "영상 · ";
+      var badge = fig.querySelector(".video-badge");
+      var p = fig.querySelector("figcaption p");
+      var vid = fig.querySelector("video");
+      var img = fig.querySelector("img");
+      if (badge) badge.textContent = prefix + dur;
+      if (p) p.textContent = cap;
+      if (vid) vid.setAttribute("aria-label", cap);
+      if (img) img.alt = cap;
+    });
+  }
+
   function createPhotoFigure(capture) {
     var figure = document.createElement("figure");
+    figure.setAttribute("data-photo-id", capture[0]);
+    figure.setAttribute("data-ko-caption", capture[1]);
     var image = document.createElement("img");
     image.src = "images/v0.6.0/" + capture[0] + ".webp";
     image.alt = capture[1];
@@ -400,6 +622,9 @@
   function createVideoFigure(clip) {
     var figure = document.createElement("figure");
     figure.className = "video-figure";
+    figure.setAttribute("data-video-id", clip.file);
+    figure.setAttribute("data-ko-caption", clip.caption);
+    figure.setAttribute("data-ko-duration", clip.duration);
 
     var fallback = document.createElement("img");
     fallback.src = "videos/v0.6.0/" + clip.file + ".webp?v=" + assetVersion;
@@ -485,26 +710,12 @@
       var category = gallery.getAttribute("data-scene");
       var videos = sceneVideos[category] || [];
       var captures = sceneCaptures[category] || [];
-
-      if (videos.length === 0 && captures.length === 0) {
-        var note = document.createElement("p");
-        note.className = "no-photos";
-        note.textContent = "사진·영상 준비 중";
-        gallery.replaceChildren(note);
-        return;
-      }
+      if (videos.length === 0 && captures.length === 0) return;
 
       var grid = document.createElement("div");
       grid.className = "photo-grid";
-
-      videos.forEach(function (clip) {
-        grid.appendChild(createVideoFigure(clip));
-      });
-
-      captures.forEach(function (capture) {
-        grid.appendChild(createPhotoFigure(capture));
-      });
-
+      videos.forEach(function (clip) { grid.appendChild(createVideoFigure(clip)); });
+      captures.forEach(function (capture) { grid.appendChild(createPhotoFigure(capture)); });
       gallery.replaceChildren(grid);
     });
     setupVideoPlayback();
@@ -516,22 +727,52 @@
   });
 
   function groupsFor(version) {
-    return menus[version] || [
-      ["개요", [["overview", "개요"]]],
-      ["업데이트", [["updates", "업데이트"]]]
-    ];
+    var table = currentLang === "en" && EN ? EN.menus : koMenus;
+    if (table[version]) return table[version];
+    return currentLang === "en" && EN
+      ? [["Overview", [["overview", "Overview"]]], ["Updates", [["updates", "Updates"]]]]
+      : [["개요", [["overview", "개요"]]], ["업데이트", [["updates", "업데이트"]]]];
   }
 
   function firstCategory(version) {
     return groupsFor(version)[0][1][0][0];
   }
 
-  function setMenu(version, category) {
+  function closeAllMenus(except) {
+    menu.querySelectorAll("details[open]").forEach(function (details) {
+      if (details !== except) details.open = false;
+    });
+  }
+
+  function clearMenuHighlight() {
+    highlightedCategory = null;
+    menu.querySelectorAll("details.active-group").forEach(function (d) {
+      d.classList.remove("active-group");
+    });
+    menu.querySelectorAll("a.active, a[aria-current]").forEach(function (a) {
+      a.classList.remove("active");
+      a.removeAttribute("aria-current");
+    });
+  }
+
+  function applyMenuHighlight(category) {
+    clearMenuHighlight();
+    if (!category) return;
+    highlightedCategory = category;
+    var link = menu.querySelector('a[href$="/' + category + '"]');
+    if (!link) return;
+    link.classList.add("active");
+    link.setAttribute("aria-current", "location");
+    var group = link.closest("details.menu-group");
+    if (group) group.classList.add("active-group");
+  }
+
+  function setMenu(version, highlightCat) {
     menu.innerHTML = groupsFor(version).map(function (group) {
-      var isActive = group[1].some(function (item) { return item[0] === category; });
+      var isActive = Boolean(highlightCat) && group[1].some(function (item) { return item[0] === highlightCat; });
       var links = group[1].map(function (item) {
-        var active = item[0] === category ? ' class="active"' : "";
-        var current = item[0] === category ? ' aria-current="location"' : "";
+        var active = Boolean(highlightCat) && item[0] === highlightCat ? ' class="active"' : "";
+        var current = Boolean(highlightCat) && item[0] === highlightCat ? ' aria-current="location"' : "";
         return '<a' + active + current + ' href="#' + version + "/" + item[0] + '">' + item[1] + "</a>";
       }).join("");
       return '<details class="menu-group' + (isActive ? " active-group" : "") + '" name="category-menu-group"><summary>' +
@@ -603,10 +844,17 @@
     return archiveCache[version].then(function (content) { return content.cloneNode(true); });
   }
 
-  function closeAllMenus(except) {
-    menu.querySelectorAll("details[open]").forEach(function (details) {
-      if (details !== except) details.open = false;
-    });
+  function updateArchiveLangNote() {
+    var existing = alternate.querySelector(".lang-archive-note");
+    var needsNote = !alternate.hidden && currentLang === "en" && EN && Boolean(archiveFiles[select.value]);
+    if (needsNote && !existing) {
+      var note = document.createElement("p");
+      note.className = "lang-archive-note";
+      note.textContent = EN.archiveKoreanOnly;
+      alternate.insertBefore(note, alternate.firstChild);
+    } else if (!needsNote && existing) {
+      existing.remove();
+    }
   }
 
   function getStickyOffset() {
@@ -616,8 +864,18 @@
     return Math.ceil(topH + banH + menuH);
   }
 
+  function beginProgrammaticScroll(durationMs) {
+    programmaticScroll = true;
+    if (programmaticTimer) window.clearTimeout(programmaticTimer);
+    programmaticTimer = window.setTimeout(function () {
+      programmaticScroll = false;
+      programmaticTimer = null;
+    }, durationMs || 850);
+  }
+
   function scrollToSection(container, category, instant) {
     var currentVersion = select.value || latest;
+    beginProgrammaticScroll(instant ? 450 : 900);
     if (!category || category === firstCategory(currentVersion)) {
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
@@ -660,23 +918,30 @@
       loadArchive(version).then(function (content) {
         if (select.value !== version || parseHash().version !== version) return;
         alternate.replaceChildren(content);
+        updateArchiveLangNote();
         scrollToSection(alternate, category, true);
       }).catch(function (error) {
         if (select.value !== version || parseHash().version !== version) return;
         var message = document.createElement("p");
         message.className = "archive-error";
-        message.textContent = "이전 버전을 불러오지 못했습니다.";
+        message.textContent = currentLang === "en" && EN ? EN.archiveError : "이전 버전을 불러오지 못했습니다.";
         alternate.replaceChildren(message);
         console.error(error);
       });
       return;
     }
 
+    var useEn = currentLang === "en" && EN;
+    var summaryText = useEn ? (EN.summaries[version] || "Archived version summary.") : (koSummaries[version] || "이전 버전 요약");
+    var headingText = version + (useEn ? EN.summaryHeadingSuffix : " 요약");
+    var noPhotoText = useEn ? EN.noPhotos : "사진 없음. 이 버전은 사진이 제공되지 않았습니다.";
+    var updatesTitle = useEn ? EN.updatesHeading : "업데이트";
+    var updatesLead = useEn ? EN.updatesSummaryLead : "이 버전의 주요 변경 사항입니다.";
     alternate.innerHTML =
-      '<section id="overview" class="alternate"><h2>' + version + ' 요약</h2><p class="lead">' +
-      (summaries[version] || "이전 버전 요약") +
-      '</p><p class="no-photos">사진 없음. 이 버전은 사진이 제공되지 않았습니다.</p></section>' +
-      '<section id="updates" class="alternate"><h2>업데이트</h2><p>이 버전의 주요 변경 사항입니다.</p></section>';
+      '<section id="overview" class="alternate"><h2>' + headingText + '</h2><p class="lead">' +
+      summaryText +
+      '</p><p class="no-photos">' + noPhotoText + '</p></section>' +
+      '<section id="updates" class="alternate"><h2>' + updatesTitle + '</h2><p>' + updatesLead + '</p></section>';
     scrollToSection(alternate, category, true);
   }
 
@@ -692,6 +957,8 @@
     document.documentElement.style.setProperty("--old-banner-height", height + "px");
     document.documentElement.style.setProperty("--sticky-offset", getStickyOffset() + "px");
   }
+
+  var pendingMenuHighlight = null;
 
   function render() {
     var state = parseHash();
@@ -713,46 +980,151 @@
     banner.hidden = version === latest;
     document.body.classList.toggle("has-old-version", version !== latest);
     updateBannerHeight();
-    setMenu(version, category);
+
+    highlightedCategory = pendingMenuHighlight;
+    pendingMenuHighlight = null;
+    setMenu(version, highlightedCategory);
+
     if (version === latest) showLatest(category);
     else showArchive(version, category);
     document.documentElement.dataset.overflow = String(document.documentElement.scrollWidth > innerWidth);
   }
 
+  function closeLangMenu() {
+    if (!langMenu || !langButton) return;
+    langMenu.hidden = true;
+    langButton.setAttribute("aria-expanded", "false");
+  }
+
+  function handleUserScroll(explicitInput) {
+    if (explicitInput) {
+      programmaticScroll = false;
+      if (programmaticTimer) {
+        window.clearTimeout(programmaticTimer);
+        programmaticTimer = null;
+      }
+    }
+    if (programmaticScroll) return;
+    clearMenuHighlight();
+    closeAllMenus();
+    closeLangMenu();
+    if (document.activeElement && menu.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+  }
+
+  window.addEventListener("wheel", function () { handleUserScroll(true); }, { passive: true });
+  window.addEventListener("touchmove", function () { handleUserScroll(true); }, { passive: true });
+  window.addEventListener("scroll", function () { handleUserScroll(false); }, { passive: true });
+  window.addEventListener("scrollend", function () {
+    programmaticScroll = false;
+    if (programmaticTimer) {
+      window.clearTimeout(programmaticTimer);
+      programmaticTimer = null;
+    }
+  });
+  window.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeAllMenus();
+      closeLangMenu();
+      return;
+    }
+    var tag = event.target && event.target.tagName;
+    if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA") return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "PageDown" || event.key === "PageUp" || event.key === "Home" || event.key === "End" || event.key === " ") {
+      handleUserScroll(true);
+    }
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && menu.querySelector("details[open]")) {
+      clearMenuHighlight();
+    }
+  });
+
   menu.addEventListener("toggle", function (event) {
     var target = event.target;
-    if (!target || target.tagName !== "DETAILS" || !target.open) return;
-    closeAllMenus(target);
+    if (!target || target.tagName !== "DETAILS") return;
+    if (target.open) {
+      closeLangMenu();
+      clearMenuHighlight();
+      closeAllMenus(target);
+    }
   }, true);
+
   menu.addEventListener("click", function (event) {
     var summary = event.target.closest("summary");
     if (summary) {
       var details = summary.closest("details");
-      if (details && !details.open) closeAllMenus(details);
+      closeLangMenu();
+      if (details && !details.open) {
+        clearMenuHighlight();
+        closeAllMenus(details);
+      }
       return;
     }
     var link = event.target.closest("a");
     if (!link) return;
+    var href = link.getAttribute("href") || "";
+    var parts = href.split("/");
+    var clickedCat = parts.length > 1 ? parts[1] : null;
     closeAllMenus();
-    if (link.getAttribute("href") === location.hash) {
+    closeLangMenu();
+    if (href === location.hash) {
+      applyMenuHighlight(clickedCat);
       var state = parseHash();
       if (state.version === latest) showLatest(state.category);
       else scrollToSection(alternate, state.category, false);
+    } else {
+      pendingMenuHighlight = clickedCat;
     }
   });
+
+  if (langButton && langMenu) {
+    langButton.addEventListener("click", function () {
+      var nextOpen = langMenu.hidden;
+      closeAllMenus();
+      langMenu.hidden = !nextOpen;
+      langButton.setAttribute("aria-expanded", String(nextOpen));
+    });
+    langMenu.addEventListener("click", function (event) {
+      var btn = event.target.closest("button[data-lang]");
+      if (!btn) return;
+      var nextLang = btn.getAttribute("data-lang") === "en" ? "en" : "ko";
+      closeLangMenu();
+      if (nextLang === currentLang) return;
+      currentLang = nextLang;
+      saveLang(currentLang);
+      applyLatestLanguage();
+      var state = parseHash();
+      var version = document.querySelector('option[value="' + state.version + '"]') ? state.version : latest;
+      setMenu(version, highlightedCategory);
+      updateBannerHeight();
+      if (version !== latest) {
+        if (archiveFiles[version]) updateArchiveLangNote();
+        else showArchive(version, state.category);
+      }
+      document.documentElement.dataset.overflow = String(document.documentElement.scrollWidth > innerWidth);
+    });
+  }
+
   document.addEventListener("click", function (event) {
     if (!menu.contains(event.target)) closeAllMenus();
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeAllMenus();
+    if (langPicker && !langPicker.contains(event.target)) closeLangMenu();
   });
 
   select.addEventListener("change", function () {
     closeAllMenus();
+    closeLangMenu();
+    pendingMenuHighlight = null;
+    clearMenuHighlight();
     location.hash = "#" + select.value + "/" + firstCategory(select.value);
   });
   latestButton.addEventListener("click", function () {
     closeAllMenus();
+    closeLangMenu();
+    pendingMenuHighlight = null;
+    clearMenuHighlight();
     location.hash = "#" + latest + "/" + firstCategory(latest);
   });
   window.addEventListener("hashchange", render);
@@ -768,6 +1140,8 @@
   }
 
   renderSceneGalleries();
+  snapshotKoreanPanel();
+  applyLatestLanguage();
   if (!location.hash) location.replace("#" + latest + "/" + firstCategory(latest));
   else render();
 })();

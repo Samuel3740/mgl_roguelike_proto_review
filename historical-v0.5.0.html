@@ -25,7 +25,7 @@
       </section>
 
       <section id="map">
-        <h2>스테이지 배치와 스테이지 지도</h2>
+        <h2>스테이지 배치와 지도</h2>
         <p class="lead">스테이지는 가로 4칸, 세로 3칸이며 맵 7~9개가 놓입니다. 시작 맵은 왼쪽 아래 (0,2), 최종보스 맵은 오른쪽 위 (3,0)에 고정됩니다. 중간보스 맵은 시작 맵과 붙지 않은 8곳 중 같은 확률로 놓입니다.</p>
         <div class="table-wrap">
           <table>
@@ -132,7 +132,7 @@
       </section>
 
       <section id="objects">
-        <h2>길을 막는 오브젝트와 바닥 장식</h2>
+        <h2>장애물과 바닥 장식</h2>
         <p class="lead">일반 맵에서 길을 막는 칸은 계단을 포함해 8~12개로 줄였습니다(보스 맵과 시작 맵은 더 적을 수 있음). 기둥, 바위, 철창 등은 플레이어와 몬스터의 이동을 막고, 뼈와 잔해 같은 바닥 장식은 막지 않습니다. 막히지 않은 칸은 서로 이어지며 출구와 그 안쪽, 중앙, 사망 위치, 흔적, 몬스터 시작 칸은 막지 않습니다.</p>
         <div class="scene-gallery" data-scene="objects"><div class="photo-grid">
           <figure><img src="images/v0.5.0/map-04.webp" alt="기둥 두 줄과 부러진 밑동" loading="lazy" decoding="async"><figcaption><p>기둥 두 줄과 부러진 밑동</p></figcaption></figure>
@@ -190,7 +190,7 @@
       </section>
 
       <section id="movement">
-        <h2>이동과 따라가는 화면</h2>
+        <h2>이동과 카메라</h2>
         <p class="lead">17×11칸 맵을 방향키 또는 WASD로 한 칸씩 이동합니다. 이동 속도는 초당 4칸(걸음당 0.25초)이며, 캐릭터 크기는 그대로 두고 화면이 플레이어를 따라갑니다. 화면은 맵 밖을 되도록 보여 주지 않으며 맵을 옮기면 반대편 출구 칸에 나타납니다.</p>
         <div class="scene-gallery" data-scene="movement"><div class="photo-grid">
           <figure class="video-figure"><img src="videos/v0.5.0/clip-walk.webp?v=20261229-3" alt="10.33초 · 시작 맵을 걷다가 위쪽 출구로 맵 14에 들어가는 이동과 따라가는 화면" loading="lazy" decoding="async"><figcaption><span class="video-badge">영상</span><p>10.33초 · 시작 맵을 걷다가 위쪽 출구로 맵 14에 들어가는 이동과 따라가는 화면</p></figcaption></figure>
@@ -202,7 +202,7 @@
       </section>
 
       <section id="pathing">
-        <h2>몬스터의 방황과 추적</h2>
+        <h2>몬스터 배회와 추적</h2>
         <p class="lead">일반 몬스터는 무작위로 한 칸 걷거나 멈춥니다. 약 10%는 추적형이며, 같은 층에서 플레이어와 맨해튼 거리 4칸 이내가 되면 장애물을 돌아가는 최단 경로로 따라옵니다. 1.5층 몬스터와 1층 몬스터는 서로 층을 넘지 않으며, 플레이어가 계단에 있는 동안에는 추적하지 않습니다. 추적 몬스터는 플레이어보다 느리며 도적은 다른 몬스터보다 빠릅니다.</p>
         <div class="scene-gallery" data-scene="pathing"><div class="photo-grid">
           <figure class="video-figure"><img src="videos/v0.5.0/clip-chase.webp?v=20261229-3" alt="6.53초 · 추적형 궁수가 말뚝을 돌아 다가와 전사를 기습함" loading="lazy" decoding="async"><figcaption><span class="video-badge">영상</span><p>6.53초 · 추적형 궁수가 말뚝을 돌아 다가와 전사를 기습함</p></figcaption></figure>
@@ -216,7 +216,7 @@
       </section>
 
       <section id="raid">
-        <h2>양방향 기습</h2>
+        <h2>기습</h2>
         <p class="lead">같은 층에서 플레이어나 몬스터 중 한쪽이 1초 이상 제자리에 멈춰 있고 다른 쪽이 다가가 접촉하면, 다가간 쪽이 기본 공격 1회로 먼저 시작합니다. 공격은 20% 확률로 약점 공격(피해 1.3배)이 됩니다. 기습으로 쓰러뜨리거나 승리하지 않으며, 보스에게나 계단에 있는 동안에는 기습이 일어나지 않습니다.</p>
         <div class="scene-gallery" data-scene="raid"><div class="photo-grid">
           <figure class="video-figure"><img src="videos/v0.5.0/clip-raid-player.webp?v=20261229-3" alt="6.73초 · 멈춰 있던 궁수에게 다가가 전사가 먼저 기습" loading="lazy" decoding="async"><figcaption><span class="video-badge">영상</span><p>6.73초 · 멈춰 있던 궁수에게 다가가 전사가 먼저 기습</p></figcaption></figure>
@@ -227,7 +227,7 @@
       </section>
 
       <section id="ambush">
-        <h2>걸을 때의 매복</h2>
+        <h2>이동 중 매복</h2>
         <p class="lead">일반 맵에서 한 걸음마다 2% 확률로 매복이 발생하며 스테이지 전체에서 최대 5번입니다. 계단과 1.5층의 걸음도 셉니다. 맵 입장과 몬스터 접촉은 매복 판정 걸음에 포함되지 않으며, 맵 입장 직후와 전투 직후 10걸음은 안전합니다.</p>
         <div class="scene-gallery" data-scene="ambush"><div class="photo-grid">
           <figure class="video-figure"><img src="videos/v0.5.0/clip-ambush.webp?v=20261229-3" alt="6.73초 · 반짝임을 줍고 걷다가 매복한 고블린 투사를 만남" loading="lazy" decoding="async"><figcaption><span class="video-badge">영상</span><p>6.73초 · 반짝임을 줍고 걷다가 매복한 고블린 투사를 만남</p></figcaption></figure>
