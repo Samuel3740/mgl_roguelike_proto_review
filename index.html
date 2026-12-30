@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>로그라이크 게임 review v0.6.0</title>
-  <link rel="stylesheet" href="styles.css?v=20261229-4">
+  <title>로그라이크 게임 review v0.7.0</title>
+  <link rel="stylesheet" href="styles.css?v=20261230-1">
 </head>
 <body>
   <header class="topbar">
@@ -21,7 +21,8 @@
         </div>
         <label class="version-picker"><span id="version-label">버전</span>
           <select id="version-select" aria-label="버전 선택">
-            <option value="v0.6.0" selected>v0.6.0</option>
+            <option value="v0.7.0" selected>v0.7.0</option>
+            <option value="v0.6.0">v0.6.0</option>
             <option value="v0.5.0">v0.5.0</option>
             <option value="v0.4.0">v0.4.0</option>
             <option value="v0.3.0">v0.3.0</option>
@@ -47,12 +48,13 @@
   <main>
     <div id="latest-panel">
       <section id="overview">
-        <h2>v0.6.0 개요와 조작</h2>
-        <p class="lead">고블린 소굴 스테이지를 탐험하는 로그라이크입니다. v0.6.0에서는 물건을 자동으로 줍지 않고, 가까이 다가가 상호작용 버튼을 눌러 주변 물건이나 상자 안(3×4칸)과 가방(2×4칸)을 나란히 열어 직접 끌어다 넣습니다. 1.5층은 40칸으로 두 배 넓어졌고, 다른 층은 어둡고 흐리게 보이며 층 글자 표시를 없앴습니다. 상태 안내는 상자 없이 작은 글자로 잠깐 떴다 사라지며, 전사와 장비는 채도를 낮춰 어둡고 현실적인 톤으로 바뀌었습니다.</p>
+        <h2>v0.7.0 개요와 조작</h2>
+        <p class="lead">고블린 소굴 스테이지를 탐험하는 로그라이크입니다. v0.7.0에서는 일반 맵 바닥에 처음부터 보이는 함정(밟으면 3초 동안 묶이고 피해 10)을 더했고, 바닥의 소모품·장비·시체 장비는 4칸 이내로 다가가야 반짝이기 시작합니다. 프로토타입 확인용으로 맵 중앙 바닥에 맵 번호(1~20)를 적었으며, 몬스터 공격력 상향과 회복약 회복량 조정(25)으로 로그라이크다운 난이도로 끌어올렸습니다.</p>
         <div class="info-grid">
           <article><h3>조작</h3><p>방향키 또는 WASD로 이동하고, E키로 주변 물건·상자·시체를 살펴봅니다. B키로 가방을 열고, 마우스 드래그 앤 드롭이나 키보드로 물건을 옮깁니다. 전투 행동은 숫자 키나 화면 클릭으로 고릅니다.</p></article>
-          <article><h3>줍기와 정리</h3><p>반짝임, 상자, 드롭, 시체 장비 모두 가까이에서 버튼을 눌러 줍기 화면을 엽니다. 가방 안의 물건은 자동으로 비켜나지 않으므로 직접 옮겨 크기에 맞게 자리를 만들어야 합니다.</p></article>
-          <article><h3>이동과 매복</h3><p>초당 4칸 속도로 이동합니다. 일반 맵에서는 한 걸음마다 2% 확률로 매복이 발생하며 스테이지당 최대 5번입니다. 계단과 1.5층에서의 걸음도 함께 셉니다.</p></article>
+          <article><h3>함정과 반짝임 거리</h3><p>바닥의 녹슨 쇠 덫은 처음부터 보이며, 밟으면 3초 동안 묶이고 방어를 무시한 피해 10을 입습니다(HP 1은 남음). 바닥에 떨어진 물건과 장비는 같은 층에서 4칸 이내로 다가가야 서서히 반짝이기 시작합니다.</p></article>
+          <article><h3>난이도와 회복약</h3><p>홉 고블린(34), 고블린 라이더 근접(28), 고블린 궁수(24)의 공격력을 높였습니다. 회복약 회복량은 25로 줄이고, 일반 몬스터 드롭 확률은 90%(회복약 80%·해독제 20%)로 높였습니다.</p></article>
+          <article><h3>줍기와 이동·매복</h3><p>반짝임·상자·드롭·시체 장비는 가까이에서 버튼을 눌러 줍기 화면을 열어 직접 끌어 넣습니다. 초당 4칸 속도로 이동하며 일반 맵에서는 걸음마다 2% 확률로 매복이 발생합니다(스테이지당 최대 5번).</p></article>
         </div>
         <div class="scene-gallery" data-scene="overview"></div>
       </section>
@@ -62,7 +64,7 @@
         <p class="lead">스테이지는 가로 4칸, 세로 3칸이며 맵 7~9개가 배치됩니다. 시작 맵은 왼쪽 아래 (0,2), 최종보스 맵은 오른쪽 위 (3,0)에 고정됩니다. 중간보스 맵은 시작 맵과 맞닿지 않은 8곳 중 같은 확률로 놓입니다.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>항목</th><th>v0.6.0 기준</th></tr></thead>
+            <thead><tr><th>항목</th><th>v0.7.0 기준</th></tr></thead>
             <tbody>
               <tr><td>배치 칸</td><td>가로 4 × 세로 3</td></tr>
               <tr><td>맵 수</td><td>7~9개</td></tr>
@@ -70,12 +72,13 @@
               <tr><td>중간보스 맵 위치</td><td>시작 맵과 맞닿지 않은 칸 8곳 중 같은 확률</td></tr>
               <tr><td>중간보스 맵을 꼭 지나야 하는 비율</td><td>약 52%</td></tr>
               <tr><td>1.5층 맵 출현</td><td>일반 맵 17개 중 4개(6, 10, 14, 18), 모두 40칸, 스테이지마다 최소 1개</td></tr>
+              <tr><td>함정 배치</td><td>일반 맵마다 0개 25% · 1개 45% · 2개 30% (시작·보스 맵에는 없음)</td></tr>
               <tr><td>막힌 길</td><td>인접한 맵 사이의 길을 스테이지마다 최대 2곳 막음</td></tr>
               <tr><td>사망 맵 재배치</td><td>다음 회차에 반드시 등장하되 위치는 새로 뽑음(고정 맵·중간보스 맵은 그대로 유지)</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="lead">스테이지 지도에는 최종보스 맵과 중간보스 맵이 처음부터 표시되며, 다녀온 맵의 막힌 길은 끊긴 길로 나타납니다. 나머지 맵 번호, 몬스터, 사망 위치는 표시하지 않습니다.</p>
+        <p class="lead">스테이지 지도에는 최종보스 맵과 중간보스 맵이 처음부터 표시되며, 다녀온 맵의 막힌 길은 끊긴 길로 나타납니다. 맵 번호는 프로토타입 확인용으로 맵 바닥에만 표시하며 지도에는 표시하지 않습니다.</p>
         <div class="scene-gallery" data-scene="map"></div>
       </section>
 
@@ -92,30 +95,30 @@
 
       <section id="rooms">
         <h2>맵 20가지</h2>
-        <p class="lead">시작 맵 1개, 중간보스 맵 1개, 최종보스 맵 1개와 일반 맵 17개(번호 1~20)입니다. 모든 맵은 17×11칸이며 중복되거나 좌우가 뒤집힌 배치는 없습니다. 일반 맵 6·10·14·18번에는 40칸 크기의 1.5층이 있습니다.</p>
+        <p class="lead">시작 맵 1개, 중간보스 맵 1개, 최종보스 맵 1개와 일반 맵 17개(번호 1~20)입니다. 모든 맵은 17×11칸이며 중복되거나 좌우가 뒤집힌 배치는 없습니다. 일반 맵 6·10·14·18번에는 40칸 크기의 1.5층이 있고, 일반 맵 바닥에는 함정이 0~2개 놓입니다.</p>
         <h3>맵 전체 구도 (꾸밈: 카메라만 옮김, HUD 없음)</h3>
-        <p class="lead">17×11칸 전체 배치를 한눈에 보기 위해 카메라만 맵 가운데로 옮기고 HUD를 숨긴 구도입니다. 몬스터, 물건, 1.5층의 가려진 상태는 실제 그대로입니다.</p>
+        <p class="lead">17×11칸 전체 배치를 한눈에 보기 위해 카메라만 맵 가운데로 옮기고 HUD를 숨긴 구도입니다. 몬스터, 물건, 함정, 바닥의 맵 번호와 1.5층의 가려진 상태는 실제 그대로입니다.</p>
         <div class="room-grid">
-          <figure><img src="images/v0.6.0/map-whole-01.webp" alt="1번 시작 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>1 · 시작 맵</h3><p>네 모서리의 보급품과 부서진 기둥 4개가 놓인 시작 공간입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-02.webp" alt="2번 중간보스 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>2 · 중간보스 맵</h3><p>가장자리에 말뚝을 둥글게 두른 투기장입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-03.webp" alt="3번 최종보스 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>3 · 최종보스 맵</h3><p>위쪽 양 끝 토템과 기둥 8개가 배치된 대형 전투 공간입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-04.webp" alt="4번 기둥 회랑 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>4 · 기둥 회랑</h3><p>위아래 두 줄에 기둥과 부서진 기둥을 배치했습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-05.webp" alt="5번 바위 동굴 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>5 · 바위 동굴</h3><p>중앙 둘레에 바위를 흩어 둔 동굴 맵입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-06.webp" alt="6번 철창 울타리 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>6 · 철창 울타리 (1.5층 8×5)</h3><p>오른쪽 두 줄의 철창과 왼쪽 위의 40칸(8×5) 1.5층 발판이 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-07.webp" alt="7번 앞 모서리 감옥 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>7 · 앞 모서리 감옥</h3><p>앞쪽 양 모서리에 철창 감옥을 배치했습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-08.webp" alt="8번 부서진 벽 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>8 · 부서진 벽</h3><p>중앙을 둘러싼 부서진 벽과 통로 틈이 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-09.webp" alt="9번 가로 좁은 길 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>9 · 가로 통로</h3><p>벽 구간을 엇갈리게 둔 좌우 통로입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-10.webp" alt="10번 무너진 모서리 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>10 · 무너진 모서리 (1.5층 8×5)</h3><p>오른쪽 아래가 바위에 막히고, 오른쪽 위에 40칸(8×5) 1.5층 발판이 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-11.webp" alt="11번 비스듬한 말뚝 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>11 · 비스듬한 말뚝</h3><p>사선으로 기울어진 말뚝 줄을 네 곳에 두었습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-12.webp" alt="12번 짐 더미 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>12 · 짐 더미</h3><p>뒤쪽 양 모서리와 아래쪽에 상자와 통을 쌓았습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-13.webp" alt="13번 꺾이는 벽 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>13 · 꺾이는 벽</h3><p>중앙 주변을 가로지르는 네 갈래 벽입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-14.webp" alt="14번 석순 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>14 · 석순 밭 (1.5층 4×10)</h3><p>바닥 곳곳에 석순이 솟아 있고, 왼쪽 출구 길 위로 40칸(4×10) 1.5층 발판이 놓여 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-15.webp" alt="15번 앞뒤 감옥 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>15 · 앞뒤 감옥</h3><p>왼쪽 뒤와 오른쪽 앞 모서리에 철창 감옥을 두었습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-16.webp" alt="16번 양면 방책 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>16 · 양면 방책</h3><p>양쪽에서 들어오는 말뚝 방책 두 줄입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-17.webp" alt="17번 쓰러진 기둥 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>17 · 쓰러진 기둥</h3><p>부서진 기둥과 가로·세로로 쓰러진 기둥을 섞어 두었습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-18.webp" alt="18번 야영지 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>18 · 야영지 (1.5층 4×10)</h3><p>오두막 두 채와 화덕이 있고, 오른쪽 출구 길 위로 40칸(4×10) 1.5층 발판이 놓여 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-19.webp" alt="19번 오른쪽 초승달 바위 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>19 · 오른쪽 초승달 바위</h3><p>오른쪽 출구 앞에 초승달 모양 바위가 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
-          <figure><img src="images/v0.6.0/map-whole-20.webp" alt="20번 위아래 벽 통로 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>20 · 위아래 벽 통로</h3><p>위쪽과 아래쪽 출구 앞에 벽과 기둥으로 된 좁은 통로가 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-01.webp" alt="1번 시작 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>1 · 시작 맵</h3><p>네 모서리의 보급품과 부서진 기둥 4개가 놓인 시작 공간입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-02.webp" alt="2번 중간보스 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>2 · 중간보스 맵</h3><p>가장자리에 말뚝을 둥글게 두른 투기장입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-03.webp" alt="3번 최종보스 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>3 · 최종보스 맵</h3><p>위쪽 양 끝 토템과 기둥 8개가 배치된 대형 전투 공간입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-04.webp" alt="4번 기둥 회랑 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>4 · 기둥 회랑</h3><p>위아래 두 줄에 기둥과 부서진 기둥을 배치했습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-05.webp" alt="5번 바위 동굴 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>5 · 바위 동굴</h3><p>중앙 둘레에 바위를 흩어 둔 동굴 맵입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-06.webp" alt="6번 철창 울타리 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>6 · 철창 울타리 (1.5층 8×5)</h3><p>오른쪽 두 줄의 철창과 왼쪽 위의 40칸(8×5) 1.5층 발판이 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-07.webp" alt="7번 앞 모서리 감옥 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>7 · 앞 모서리 감옥</h3><p>앞쪽 양 모서리에 철창 감옥을 배치했습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-08.webp" alt="8번 부서진 벽 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>8 · 부서진 벽</h3><p>중앙을 둘러싼 부서진 벽과 통로 틈이 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-09.webp" alt="9번 가로 통로 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>9 · 가로 통로</h3><p>벽 구간을 엇갈리게 둔 좌우 통로입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-10.webp" alt="10번 무너진 모서리 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>10 · 무너진 모서리 (1.5층 8×5)</h3><p>오른쪽 아래가 바위에 막히고, 오른쪽 위에 40칸(8×5) 1.5층 발판이 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-11.webp" alt="11번 비스듬한 말뚝 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>11 · 비스듬한 말뚝</h3><p>사선으로 기울어진 말뚝 줄을 네 곳에 두었습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-12.webp" alt="12번 짐 더미 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>12 · 짐 더미</h3><p>뒤쪽 양 모서리와 아래쪽에 상자와 통을 쌓았습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-13.webp" alt="13번 꺾이는 벽 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>13 · 꺾이는 벽</h3><p>중앙 주변을 가로지르는 네 갈래 벽입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-14.webp" alt="14번 석순 밭 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>14 · 석순 밭 (1.5층 4×10)</h3><p>바닥 곳곳에 석순이 솟아 있고, 왼쪽 출구 길 위로 40칸(4×10) 1.5층 발판이 놓여 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-15.webp" alt="15번 앞뒤 감옥 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>15 · 앞뒤 감옥</h3><p>왼쪽 뒤와 오른쪽 앞 모서리에 철창 감옥을 두었습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-16.webp" alt="16번 양면 방책 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>16 · 양면 방책</h3><p>양쪽에서 들어오는 말뚝 방책 두 줄입니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-17.webp" alt="17번 쓰러진 기둥 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>17 · 쓰러진 기둥</h3><p>부서진 기둥과 가로·세로로 쓰러진 기둥을 섞어 두었습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-18.webp" alt="18번 야영지 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>18 · 야영지 (1.5층 4×10)</h3><p>오두막 두 채와 화덕이 있고, 오른쪽 출구 길 위로 40칸(4×10) 1.5층 발판이 놓여 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-19.webp" alt="19번 오른쪽 초승달 바위 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>19 · 오른쪽 초승달 바위</h3><p>오른쪽 출구 앞에 초승달 모양 바위가 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/map-whole-20.webp" alt="20번 위아래 벽 통로 맵 전체 구도" loading="lazy" decoding="async"><figcaption><h3>20 · 위아래 벽 통로</h3><p>위쪽과 아래쪽 출구 앞에 벽과 기둥으로 된 좁은 통로가 있습니다. (꾸밈: 카메라만 옮김)</p></figcaption></figure>
         </div>
         <h3>실제 게임 화면 (입장 직후)</h3>
         <p class="lead">맵에 들어선 직후의 실제 게임 화면입니다. 17×11칸 맵을 전사 중심으로 비추며, 1층에서는 1.5층 바닥과 장애물만 희미하게 보입니다.</p>
@@ -124,42 +127,78 @@
 
       <section id="objects">
         <h2>장애물과 바닥 장식</h2>
-        <p class="lead">일반 맵의 1층에서 이동을 막는 칸은 계단을 포함해 8~12개이며, 1.5층에는 장애물 1~2개를 따로 둡니다. 기둥, 바위, 철창 등은 플레이어와 몬스터의 길을 막고 뼈와 잔해 같은 바닥 장식은 막지 않습니다. 몬스터는 바닥 물건 위를 지나다닐 수 있고 상자 칸에만 서지 않습니다.</p>
+        <p class="lead">일반 맵의 1층에서 이동을 막는 칸은 계단을 포함해 8~12개이며, 1.5층에는 장애물 1~2개를 따로 둡니다. 기둥, 바위, 철창 등은 플레이어와 몬스터의 길을 막고 뼈와 잔해 같은 바닥 장식은 막지 않습니다. 몬스터는 바닥 물건과 함정 위를 지나다닐 수 있고 상자 칸에만 서지 않습니다.</p>
         <div class="scene-gallery" data-scene="objects"></div>
+      </section>
+
+      <section id="map-numbers">
+        <h2>맵 번호와 재시작</h2>
+        <p class="lead">프로토타입에서만 보이는 확인용 표시입니다. 회차마다 맵의 종류와 위치가 바뀌는 것을 확인할 수 있도록 각 맵(1~20)의 중앙 바닥에 큰 숫자를 그렸습니다. 전사나 보스가 중앙에 서 있어도 읽을 수 있으며 길을 막지 않습니다. 스테이지 지도에는 번호를 표시하지 않습니다.</p>
+        <h3 class="subhead">재시작 전·후 비교 (같은 시드 1, 지도의 같은 칸)</h3>
+        <p class="lead">같은 시드에서 사망한 뒤 재시작하면 지도의 같은 칸(가로 2번째, 세로 3번째)에 놓이는 맵이 바뀝니다. 아래 예에서는 1회차에 맵 6이었던 칸이 2회차에 맵 12로 바뀌었습니다.</p>
+        <div class="compare-pair">
+          <figure><img src="images/v0.7.0/restart-number-1-before.webp" alt="재시작 전 1회차: 지도의 가로 2번째, 세로 3번째 칸이 맵 6" loading="lazy" decoding="async"><figcaption><p>1회차 (사망 전) · 시드 1, 지도 가로 2번째·세로 3번째 칸이 맵 6 (HP 7/110)</p></figcaption></figure>
+          <figure><img src="images/v0.7.0/restart-number-2-after.webp" alt="재시작 후 2회차: 지도의 같은 칸이 맵 12로 바뀜" loading="lazy" decoding="async"><figcaption><p>2회차 (재시작 후) · 같은 시드, 지도의 같은 칸이 맵 12로 바뀜 (HP 100/100)</p></figcaption></figure>
+        </div>
+        <div class="scene-gallery" data-scene="map-numbers"></div>
       </section>
 
       <section id="floor-15">
         <h2>1.5층</h2>
-        <p class="lead">일반 맵 17개 중 4개(6, 10, 14, 18번)에는 계단으로 오르는 40칸 크기의 1.5층이 있습니다. 스테이지마다 적어도 1개가 나오며 사망한 맵이 자리를 차지해도 이 규칙을 지킵니다. 화면에 띄우던 층 표시 글자는 없앴습니다.</p>
+        <p class="lead">일반 맵 17개 중 4개(6, 10, 14, 18번)에는 계단으로 오르는 40칸 크기의 1.5층이 있습니다. 스테이지마다 적어도 1개가 나오며 사망한 맵이 자리를 차지해도 이 규칙을 지킵니다. 화면에 띄우던 층 표시 글자는 없습니다.</p>
         <div class="info-grid">
           <article><h3>구조와 장애물</h3><p>네 맵 모두 40칸입니다(맵 6·10은 8×5, 맵 14·18은 4×10). 위에는 길을 막는 장애물이 1~2개 놓이며, 계단 3칸으로만 오르내립니다. 발판 아래로 지나갈 수 있는 칸이 있습니다.</p></article>
           <article><h3>층에 따른 시야 변화</h3><p>1층에서는 1.5층의 바닥과 장애물만 희미하게 보이고 몬스터·상자·물건은 보이지 않습니다. 1.5층에 오르면 1층이 크게 어두워지며 1층 몬스터와 물건은 희미한 윤곽만 남습니다. 계단을 오르내리는 만큼 부드럽게 바뀌고, 발판 아래를 지날 때는 위쪽이 흐려집니다.</p></article>
           <article><h3>몬스터와 상자</h3><p>1.5층에는 몬스터 1~2마리(같은 확률)와 상자 1개가 항상 있습니다. 이 맵의 상자는 1.5층에만 두고, 반짝임은 1층에서 발판에 가려지지 않는 칸에만 둡니다. 전체 몬스터 수는 1.5층을 포함해 최대 5마리입니다.</p></article>
-          <article><h3>이동·전투·사망</h3><p>1.5층 몬스터와 1층 몬스터는 서로 층을 넘지 않으며 접촉·추적·기습은 같은 층끼리만 일어납니다. 계단에 있는 동안에는 접촉·추적·기습·줍기가 일어나지 않습니다. 1.5층에서 사망해도 장비는 1층 사망 위치 칸 (9,6)에 놓입니다.</p></article>
+          <article><h3>이동·전투·사망</h3><p>1.5층 몬스터와 1층 몬스터는 서로 층을 넘지 않으며 접촉·추적·기습은 같은 층끼리만 일어납니다. 계단에 있는 동안에는 접촉·추적·기습·줍기가 일어나지 않고 바닥 물건도 반짝이지 않습니다. 1.5층에서 사망해도 장비는 1층 사망 위치 칸 (9,6)에 놓입니다.</p></article>
         </div>
         <div class="scene-gallery" data-scene="floor15"></div>
       </section>
 
-      <section id="warrior">
-        <h2>전사 그래픽 전·후 비교</h2>
-        <p class="lead">전사와 장비 그림의 채도를 크게 낮추고 색 수를 줄여 때 묻은 쇠, 낡은 가죽, 바랜 천 느낌으로 바꿨습니다. 탐색, 전투의 손과 장비, 바닥에 떨어진 장비, 클리어 화면까지 같은 톤으로 맞추되 어두운 맵에서도 전사가 잘 보이게 했습니다.</p>
-        <div class="compare-list">
-          <div class="compare-pair">
-            <figure><img src="images/v0.6.0/warrior-1-explore-before.webp" alt="전: v0.5.0 탐색 화면의 전사" loading="lazy" decoding="async"><figcaption><p>전 · v0.5.0 탐색 (꾸밈: v0.5.0 사진)</p></figcaption></figure>
-            <figure><img src="images/v0.6.0/warrior-1-explore-after.webp" alt="후: v0.6.0 탐색 화면의 전사" loading="lazy" decoding="async"><figcaption><p>후 · v0.6.0 탐색</p></figcaption></figure>
-          </div>
-          <div class="compare-pair">
-            <figure><img src="images/v0.6.0/warrior-2-battle-before.webp" alt="전: v0.5.0 전투의 손과 장비" loading="lazy" decoding="async"><figcaption><p>전 · v0.5.0 전투의 손과 장비 (꾸밈: v0.5.0 사진)</p></figcaption></figure>
-            <figure><img src="images/v0.6.0/warrior-2-battle-after.webp" alt="후: v0.6.0 전투의 손과 장비" loading="lazy" decoding="async"><figcaption><p>후 · v0.6.0 전투의 손과 장비</p></figcaption></figure>
-          </div>
-          <div class="compare-pair">
-            <figure><img src="images/v0.6.0/warrior-3-fallen-before.webp" alt="전: v0.5.0 바닥에 떨어진 장비" loading="lazy" decoding="async"><figcaption><p>전 · v0.5.0 떨어진 장비 (꾸밈: v0.5.0 사진)</p></figcaption></figure>
-            <figure><img src="images/v0.6.0/warrior-3-fallen-after.webp" alt="후: v0.6.0 바닥에 떨어진 장비" loading="lazy" decoding="async"><figcaption><p>후 · v0.6.0 떨어진 장비</p></figcaption></figure>
-          </div>
-          <div class="compare-pair">
-            <figure><img src="images/v0.6.0/warrior-4-clear-before.webp" alt="전: v0.5.0 클리어 화면의 전사" loading="lazy" decoding="async"><figcaption><p>전 · v0.5.0 클리어 화면 (꾸밈: v0.5.0 사진)</p></figcaption></figure>
-            <figure><img src="images/v0.6.0/warrior-4-clear-after.webp" alt="후: v0.6.0 클리어 화면의 전사" loading="lazy" decoding="async"><figcaption><p>후 · v0.6.0 클리어 화면</p></figcaption></figure>
-          </div>
+      <section id="traps">
+        <h2>함정</h2>
+        <p class="lead">바닥에 놓인 녹슨 쇠 덫은 처음부터 보입니다. 걷다가 밟으면 그 칸에 3초 동안 묶이고 방어력과 방패를 무시한 피해 10을 입습니다(독처럼 HP 1은 남겨 함정만으로는 죽지 않음). 한 번 밟은 함정은 닫힌 채 그 회차 동안 남으며 다시 작동하지 않습니다.</p>
+        <div class="info-grid">
+          <article><h3>배치 규칙</h3><p>일반 맵마다 0개 25%, 1개 45%, 2개 30% 확률로 1층에만 놓이며 시작 맵과 보스 맵에는 없습니다. 출구·중앙·사망 위치·흔적·계단·몬스터 시작 칸·상자·반짝임·발판 아래에는 두지 않으며, 함정을 모두 피해도 다른 모든 칸으로 이동할 수 있습니다.</p></article>
+          <article><h3>묶임과 기습</h3><p>3초 동안 이동할 수 없지만 시간은 계속 흘러 몬스터가 다가옵니다. 1초 이상 멈춘 상태가 되므로 몬스터가 닿으면 기습당하며, 전투가 시작되면 묶임은 풀립니다. 묶인 중에도 가방과 줍기 화면을 열 수 있으며 그 동안 시간은 멈춥니다.</p></article>
+          <article><h3>밟은 뒤와 몬스터</h3><p>닫힌 함정 위를 걷는 것은 보통 걸음과 같습니다. 함정을 밟은 걸음에서는 매복이 일어나지 않으며, 독과 함정 피해가 같은 걸음에 겹치면 독이 먼저 적용됩니다. 몬스터는 함정에 걸리지 않고 지나다닙니다.</p></article>
+        </div>
+        <div class="scene-gallery" data-scene="traps"></div>
+      </section>
+
+      <section id="shine-range">
+        <h2>반짝임 거리</h2>
+        <p class="lead">바닥에 떨어진 소모품, 내려놓은 장비, 시체의 장비는 모두 같은 층에서 가로와 세로를 더해 4칸 이내로 가까이 가야 반짝이기 시작합니다. 멀리 있을 때는 빛나지 않으며 소모품은 무엇인지 알 수 없는 작고 칙칙한 꾸러미로만 보입니다. 가까워지거나 멀어질 때 서서히 켜지고 꺼지며, 계단에 서 있는 동안에는 아무것도 반짝이지 않습니다.</p>
+        <div class="info-grid">
+          <article><h3>소모품 (계속 반짝임)</h3><p>4칸 밖에 있으면 칙칙한 꾸러미만 보이고, 4칸 안으로 들어서면 반짝임이 켜져 가까이 있는 동안 계속 빛납니다.</p></article>
+          <article><h3>떨어진 장비와 시체 장비</h3><p>4칸 안에 들어선 뒤 0.4초에 처음 빛나고, 그 뒤 4초마다 0.5초씩 작은 별 하나로 반짝입니다. 부서진 장비 조각은 주울 수 없으므로 반짝이지 않습니다.</p></article>
+        </div>
+        <div class="scene-gallery" data-scene="shine-range"></div>
+        <h3 class="subhead">바닥에 내려놓은 장비 (전체 화면 크게 보기)</h3>
+        <p class="lead">장비 반짝임은 4초마다 0.5초만 나타나는 작은 별입니다. 전체 화면을 크게 배치해 5칸 거리, 4칸 진입 직후, 4칸 정지 시점의 변화를 비교할 수 있게 했습니다.</p>
+        <div class="photo-grid-large">
+          <figure data-photo-id="shine-gear-1-far"><img src="images/v0.7.0/shine-gear-1-far.webp" alt="바닥에 내려놓은 검에서 5칸 떨어짐: 검만 보이고 반짝이지 않음" loading="lazy" decoding="async"><figcaption><p>바닥에 내려놓은 검 · 5칸 거리: 검만 보이고 반짝이지 않음 (HP 55/100)</p></figcaption></figure>
+          <figure data-photo-id="shine-gear-2-fading"><img src="images/v0.7.0/shine-gear-2-fading.webp" alt="4칸 안에 들어선 직후: 검의 작은 반짝임이 켜지는 중" loading="lazy" decoding="async"><figcaption><p>바닥에 내려놓은 검 · 4칸 진입 직후: 검날 위의 작은 별 반짝임이 켜지는 중</p></figcaption></figure>
+          <figure data-photo-id="shine-gear-3-near"><img src="images/v0.7.0/shine-gear-3-near.webp" alt="4칸 거리에 멈춰 섬: 검이 작게 반짝임" loading="lazy" decoding="async"><figcaption><p>바닥에 내려놓은 검 · 4칸 정지: 검날 위의 작은 별이 또렷하게 반짝임</p></figcaption></figure>
+        </div>
+        <h3 class="subhead">바닥에 내려놓은 장비 (검 주변 확대)</h3>
+        <div class="photo-grid-three">
+          <figure data-photo-id="shine-gear-zoom-1-far"><img src="images/v0.7.0/shine-gear-zoom-1-far.webp" alt="확대: 5칸 거리에서는 검날에 반짝임 없음" loading="lazy" decoding="async"><figcaption><p>[확대] 5칸 거리: 검날에 반짝임 없음</p></figcaption></figure>
+          <figure data-photo-id="shine-gear-zoom-2-fading"><img src="images/v0.7.0/shine-gear-zoom-2-fading.webp" alt="확대: 4칸 진입 직후 검날 위 작은 별이 켜지는 중" loading="lazy" decoding="async"><figcaption><p>[확대] 4칸 진입 직후: 작은 별이 켜지는 중</p></figcaption></figure>
+          <figure data-photo-id="shine-gear-zoom-3-near"><img src="images/v0.7.0/shine-gear-zoom-3-near.webp" alt="확대: 4칸 정지 상태에서 검날 위 작은 별이 빛남" loading="lazy" decoding="async"><figcaption><p>[확대] 4칸 정지: 검날 위 작은 별 반짝임</p></figcaption></figure>
+        </div>
+        <h3 class="subhead">시체에 떨어진 장비 (전체 화면 크게 보기)</h3>
+        <p class="lead">사망한 자리에 남은 검과 방패도 같은 규칙으로 4칸 안에 들어와야 작은 별이 잠깐 반짝입니다.</p>
+        <div class="photo-grid-large">
+          <figure data-photo-id="shine-corpse-1-far"><img src="images/v0.7.0/shine-corpse-1-far.webp" alt="사망한 자리의 장비에서 5칸 떨어짐: 장비만 보이고 반짝이지 않음" loading="lazy" decoding="async"><figcaption><p>시체 장비 · 5칸 거리: 장비만 보이고 반짝이지 않음 (HP 53/100)</p></figcaption></figure>
+          <figure data-photo-id="shine-corpse-2-fading"><img src="images/v0.7.0/shine-corpse-2-fading.webp" alt="4칸 안에 들어선 직후: 시체 장비의 작은 반짝임이 켜지는 중" loading="lazy" decoding="async"><figcaption><p>시체 장비 · 4칸 진입 직후: 떨어진 검 위의 작은 별이 켜지는 중</p></figcaption></figure>
+          <figure data-photo-id="shine-corpse-3-near"><img src="images/v0.7.0/shine-corpse-3-near.webp" alt="4칸 거리에 멈춰 섬: 시체 장비가 작게 반짝임" loading="lazy" decoding="async"><figcaption><p>시체 장비 · 4칸 정지: 떨어진 검 위의 작은 별이 또렷하게 반짝임</p></figcaption></figure>
+        </div>
+        <h3 class="subhead">시체에 떨어진 장비 (장비 주변 확대)</h3>
+        <div class="photo-grid-three">
+          <figure data-photo-id="shine-corpse-zoom-1-far"><img src="images/v0.7.0/shine-corpse-zoom-1-far.webp" alt="확대: 5칸 거리에서는 시체 장비에 반짝임 없음" loading="lazy" decoding="async"><figcaption><p>[확대] 5칸 거리: 시체 장비에 반짝임 없음</p></figcaption></figure>
+          <figure data-photo-id="shine-corpse-zoom-2-fading"><img src="images/v0.7.0/shine-corpse-zoom-2-fading.webp" alt="확대: 4칸 진입 직후 시체 장비의 작은 별이 켜지는 중" loading="lazy" decoding="async"><figcaption><p>[확대] 4칸 진입 직후: 작은 별이 켜지는 중</p></figcaption></figure>
+          <figure data-photo-id="shine-corpse-zoom-3-near"><img src="images/v0.7.0/shine-corpse-zoom-3-near.webp" alt="확대: 4칸 정지 상태에서 시체 장비의 작은 별이 빛남" loading="lazy" decoding="async"><figcaption><p>[확대] 4칸 정지: 떨어진 검 위 작은 별 반짝임</p></figcaption></figure>
         </div>
       </section>
 
@@ -201,19 +240,19 @@
 
       <section id="raid">
         <h2>기습</h2>
-        <p class="lead">같은 층에서 플레이어나 몬스터 중 한쪽이 1초 이상 제자리에 멈춰 있을 때 다른 쪽이 다가가 닿으면, 다가간 쪽이 기본 공격 1회로 먼저 시작합니다. 기습 공격은 20% 확률로 약점 공격(피해 1.3배)이 됩니다. 기습만으로는 쓰러뜨리거나 승리하지 않으며, 보스에게나 계단에 있는 동안에는 일어나지 않습니다.</p>
+        <p class="lead">같은 층에서 플레이어나 몬스터 중 한쪽이 1초 이상 제자리에 멈춰 있을 때 다른 쪽이 다가가 닿으면, 다가간 쪽이 기본 공격 1회로 먼저 시작합니다. 함정에 묶여 움직이지 못하는 동안에도 몬스터가 다가오면 기습당합니다. 기습 공격은 20% 확률로 약점 공격(피해 1.3배)이 됩니다. 기습만으로는 쓰러뜨리거나 승리하지 않으며, 보스에게나 계단에 있는 동안에는 일어나지 않습니다.</p>
         <div class="scene-gallery" data-scene="raid"></div>
       </section>
 
       <section id="ambush">
         <h2>이동 중 매복</h2>
-        <p class="lead">일반 맵에서 한 걸음마다 2% 확률로 매복이 발생하며 스테이지 전체에서 최대 5번입니다. 계단과 1.5층에서의 걸음도 함께 셉니다. 맵 입장과 몬스터 접촉은 매복 판정 걸음에 포함되지 않으며, 맵 입장 직후와 전투 직후 10걸음은 안전합니다. 계단에서 매복을 이기면 드롭은 계단 앞 1층 칸에 떨어집니다.</p>
+        <p class="lead">일반 맵에서 한 걸음마다 2% 확률로 매복이 발생하며 스테이지 전체에서 최대 5번입니다. 계단과 1.5층에서의 걸음도 함께 셉니다. 맵 입장, 몬스터 접촉, 함정을 밟은 걸음에서는 매복이 일어나지 않으며(함정 걸음은 걸음 수에 포함), 맵 입장 직후와 전투 직후 10걸음은 안전합니다. 계단에서 매복을 이기면 드롭은 계단 앞 1층 칸에 떨어집니다.</p>
         <div class="scene-gallery" data-scene="ambush"></div>
       </section>
 
       <section id="battle">
         <h2>전투 규칙과 행동</h2>
-        <p class="lead">전투는 양쪽이 행동을 정한 뒤 한꺼번에 진행합니다. 완전 방어와 아이템이 공격보다 먼저 처리되고, 그 외 행동은 민첩 순으로 진행합니다. 약점 노리기는 성공하면 피해가 1.3배가 되고 브레이크까지 필요한 횟수가 1 줄며, 실패하면 빗나갑니다. 강공격은 공격력 2배로 즉시 타격하고 다음 턴의 공격을 소모합니다. 전투 화면의 브레이크 표기도 하나의 표현으로 통일했습니다.</p>
+        <p class="lead">전투는 양쪽이 행동을 정한 뒤 한꺼번에 진행합니다. 완전 방어와 아이템이 공격보다 먼저 처리되고, 그 외 행동은 민첩 순으로 진행합니다. 약점 노리기는 성공하면 피해가 1.3배가 되고 브레이크까지 필요한 횟수가 1 줄며, 실패하면 빗나갑니다. 강공격은 공격력 2배로 즉시 타격하고 다음 턴의 공격을 소모합니다.</p>
         <div class="info-grid">
           <article><h3>행동</h3><p>검 공격, 약점 노리기, 방패 치기, 강공격, 완전 방어, 아이템 사용, 숨 고르기(넘기기) 중 하나를 고릅니다.</p></article>
           <article><h3>브레이크</h3><p>필요한 약점 적중 횟수는 일반 몬스터 1회, 중간보스 2회, 최종보스 3회입니다. 브레이크 상태에서는 적이 쉬고 받는 피해가 2배가 됩니다.</p></article>
@@ -227,7 +266,7 @@
         <div class="info-grid">
           <article><h3>고블린 투사</h3><p>HP 35 · 공격 14 · 방어 0 · 민첩 6</p><p>근접 공격을 합니다.</p></article>
           <article><h3>고블린 도적</h3><p>HP 28 · 공격 20 · 방어 0 · 민첩 9</p><p>공격마다 30% 확률로 독 단검을 사용합니다.</p></article>
-          <article><h3>고블린 궁수</h3><p>HP 36 · 공격 18 · 방어 0 · 민첩 12</p><p>원거리에서 활을 쏩니다.</p></article>
+          <article><h3>고블린 궁수</h3><p>HP 36 · 공격 24 (상향) · 방어 0 · 민첩 12</p><p>원거리에서 활을 쏩니다. v0.7.0에서 공격력을 높였습니다.</p></article>
         </div>
         <div class="scene-gallery" data-scene="monsters"></div>
       </section>
@@ -235,8 +274,8 @@
       <section id="bosses">
         <h2>보스 3종, 흔적, 잠긴 문</h2>
         <div class="info-grid">
-          <article><h3>홉 고블린 · 중간보스</h3><p>HP 100 · 공격 22 · 방어 0 · 민첩 3. 두 번 공격하고 두 번 쉬며 두 번째 공격은 강공격입니다.</p></article>
-          <article><h3>고블린 라이더 · 중간보스</h3><p>HP 82 · 공격 18 · 방어 0 · 민첩 8. 활 공격과 근접 공격을 번갈아 사용합니다.</p></article>
+          <article><h3>홉 고블린 · 중간보스</h3><p>HP 100 · 공격 34 (상향) · 방어 0 · 민첩 3. 두 번 공격하고 두 번 쉬며 두 번째 공격은 강공격입니다.</p></article>
+          <article><h3>고블린 라이더 · 중간보스</h3><p>HP 82 · 근접 공격 28 (상향) · 활 공격 9 · 방어 0 · 민첩 8. 활 공격과 근접 2회 공격을 번갈아 사용합니다.</p></article>
           <article><h3>낙오된 고블린 검사 · 최종보스</h3><p>HP 280 · 공격 22 · 방어 2 · 민첩 7. 공격, 강공격, 넘기기를 섞습니다.</p></article>
         </div>
         <p class="lead">중간보스 맵에 들어가면 문이 잠기고 보스를 쓰러뜨려야 열립니다. 보스 맵과 이어진 맵에는 발판에 가리지 않는 위치 (5,5)와 (11,5)에 흔적이 놓이며, 막힌 길 너머에는 흔적을 남기지 않습니다.</p>
@@ -245,7 +284,7 @@
 
       <section id="poison">
         <h2>중독과 독 피해</h2>
-        <p class="lead">독은 전투가 끝나도 해독제를 쓸 때까지 남습니다. 전투 중에는 턴이 끝날 때 2 피해, 탐색 중에는 5걸음마다 1 피해를 줍니다. 탐색 중 독으로 HP가 1 아래로 내려가지 않으며 방어력과 방패를 무시합니다.</p>
+        <p class="lead">독은 전투가 끝나도 해독제를 쓸 때까지 남습니다. 전투 중에는 턴이 끝날 때 2 피해, 탐색 중에는 5걸음마다 1 피해를 줍니다. 탐색 중 독으로 HP가 1 아래로 내려가지 않으며 방어력과 방패를 무시합니다. 같은 걸음에 독과 함정 피해가 겹치면 독이 먼저 적용됩니다.</p>
         <div class="scene-gallery" data-scene="poison"></div>
       </section>
 
@@ -257,13 +296,13 @@
 
       <section id="glint">
         <h2>바닥 반짝임</h2>
-        <p class="lead">일반 맵마다 40% 확률로 하나 나타납니다. 1.5층 맵에서는 1층에서 발판에 가려지지 않는 칸에만 놓입니다. 회복약 70%, 해독제 30%이며 가까이에서 버튼을 눌러 주변 물건 화면에서 가방으로 끌어 넣습니다. 넣지 않은 물건은 그 자리에 남습니다.</p>
+        <p class="lead">일반 맵마다 40% 확률로 소모품(회복약·해독제) 하나가 놓입니다. 1.5층 맵에서는 1층에서 발판에 가려지지 않는 칸에만 놓이며, 같은 층에서 4칸 이내로 가까이 가야 반짝이기 시작합니다. 가까이에서 버튼을 눌러 주변 물건 화면에서 가방으로 끌어 넣으며, 넣지 않은 물건은 그 자리에 남습니다.</p>
         <div class="scene-gallery" data-scene="glint"></div>
       </section>
 
       <section id="drops">
         <h2>몬스터 드롭</h2>
-        <p class="lead">일반 몬스터는 65% 확률로 소모품 하나를 바닥에 떨어뜨립니다. 전투에서 이겨도 자동으로 가방에 들어가지 않으며, 탐색으로 돌아와 가까이에서 버튼을 눌러 줍습니다. 무기는 최종보스만 드롭합니다.</p>
+        <p class="lead">일반 몬스터는 90% 확률로 소모품 하나를 바닥에 떨어뜨립니다(회복약 80%, 해독제 20%). 전투에서 이겨도 자동으로 가방에 들어가지 않으며, 탐색으로 돌아와 가까이에서 버튼을 눌러 줍습니다. 무기는 최종보스만 드롭합니다.</p>
         <div class="scene-gallery" data-scene="drops"></div>
       </section>
 
@@ -286,7 +325,7 @@
 
       <section id="potion">
         <h2>회복약과 해독제</h2>
-        <p class="lead">회복약 2개와 해독제 1개를 들고 시작합니다. 회복약은 HP 30을 회복하고 해독제는 독을 풉니다. 가방에서 직접 사용하며 전투 중에는 한 턴을 씁니다.</p>
+        <p class="lead">회복약 2개와 해독제 1개를 들고 시작합니다. v0.7.0에서는 회복약의 회복량을 25로 줄이는 대신 일반 몬스터 드롭 확률을 90%(회복약 80%·해독제 20%)로 높였습니다. 해독제는 독을 풀며, 가방에서 직접 사용하고 전투 중에는 한 턴을 씁니다.</p>
         <div class="scene-gallery" data-scene="potion"></div>
       </section>
 
@@ -303,28 +342,39 @@
       </section>
 
       <section id="difficulty">
-        <h2>난이도 측정</h2>
-        <p class="lead">몬스터 수치 변경 없이 새 시드 20,000회에서 직접 줍고 자리를 만드는 기준으로 측정한 첫 회차 결과입니다(오차 0.6).</p>
+        <h2>난이도와 피해</h2>
+        <p class="lead">몬스터 HP를 늘리지 않고 공격력 상향, 회복약 회복량 조정, 함정의 위험으로 로그라이크다운 난이도를 맞췄습니다. 새 시드 20,000회 자동 플레이 결과(오차 0.7) 첫 회차 클리어율은 일반 몬스터를 피할 때 47.0%, 모두 싸울 때 40.7%입니다(이전 v0.6.0은 81.3%와 70.6%였음). 장비를 회수하며 이어 하면 5회차 안에 한 번이라도 깨는 비율은 96.5%와 93.1%입니다.</p>
         <div class="metric-grid">
-          <article><strong>81.3%</strong><span>일반 몬스터 회피</span></article>
-          <article><strong>70.6%</strong><span>모든 일반 몬스터와 전투</span></article>
-          <article><strong>1.20 / 1.16</strong><span>회차당 매복 평균 (회피 / 전투)</span></article>
-          <article><strong>190 / 275</strong><span>회차당 걸음 수 평균 (회피 / 전투)</span></article>
-          <article><strong>2.66개</strong><span>회차당 연 상자 평균</span></article>
-          <article><strong>약 52%</strong><span>중간보스를 꼭 지나야 하는 비율</span></article>
+          <article><strong>47.0%</strong><span>첫 회차 클리어 (일반 몬스터 피하기)</span></article>
+          <article><strong>40.7%</strong><span>첫 회차 클리어 (모두 싸우기)</span></article>
+          <article><strong>96.5% / 93.1%</strong><span>5회차 이내 클리어 (피하기 / 모두 싸우기)</span></article>
+          <article><strong>45.8% / 40.4%</strong><span>홉 고블린 등장 시 첫 회차 (피하기 / 전투)</span></article>
+          <article><strong>48.2% / 42.4%</strong><span>고블린 라이더 등장 시 첫 회차 (피하기 / 전투)</span></article>
+          <article><strong>평균 18턴</strong><span>최종보스 전투 길이</span></article>
         </div>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead><tr><th>몬스터</th><th>공격력 (v0.7.0)</th><th>방어 5 + 방패 적용 피해</th></tr></thead>
+            <tbody>
+              <tr><td>홉 고블린 (중간보스)</td><td>34 (상향)</td><td>15 피해</td></tr>
+              <tr><td>고블린 라이더 근접 (중간보스)</td><td>28 (상향, 2회 공격)</td><td>회당 12 피해 (철 방패 방어 6이면 11)</td></tr>
+              <tr><td>고블린 라이더 활 (중간보스)</td><td>9 (유지)</td><td>2 피해</td></tr>
+              <tr><td>고블린 궁수</td><td>24 (상향)</td><td>10 피해</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="scene-gallery" data-scene="difficulty"></div>
       </section>
 
       <section id="updates">
         <h2>업데이트</h2>
         <ul class="patch-list">
-          <li>반짝임, 상자, 드롭, 시체 장비 모두 자동으로 줍지 않고 가까이에서 버튼을 눌러 주변 물건이나 상자 안(3×4칸)과 가방(2×4칸)을 나란히 열어 직접 끌어다 넣도록 바꿨습니다.</li>
-          <li>가방 안의 물건이 자동으로 비켜나지 않으며, 직접 옮겨 자리를 만들거나 바닥에 내려놓고 상자에 맡길 수 있습니다.</li>
-          <li>1.5층을 40칸(맵 6·10은 8×5, 맵 14·18은 4×10)으로 두 배 넓히고 장애물 1~2개를 배치했습니다. 보스 흔적은 발판에 가리지 않게 (5,5)와 (11,5)로 옮겼습니다.</li>
-          <li>1층에서는 1.5층 바닥과 장애물만 희미하게 보이고, 1.5층에서는 1층이 크게 어두워지며 층 글자 표시를 없앴습니다.</li>
-          <li>탐색과 전투의 짧은 상태 안내는 상자 없이 작은 글자로 잠깐 떴다 사라지게 바꿨고, 전투 화면의 브레이크 용어를 하나로 통일했습니다.</li>
-          <li>전사와 장비의 채도를 낮춰 더 어둡고 현실적인 모습으로 바꿨습니다.</li>
-          <li>새 난이도 측정값(20,000회, 오차 0.6)은 일반 몬스터를 피하면 81.3%, 모두 싸우면 70.6%입니다.</li>
+          <li>일반 맵 바닥에 처음부터 보이는 함정을 추가했습니다(일반 맵마다 0~2개, 시작·보스 맵 없음). 밟으면 3초 동안 묶이고 방어를 무시한 피해 10을 입으며(HP 1은 남음), 묶인 동안에도 몬스터가 다가와 기습합니다.</li>
+          <li>바닥의 소모품, 내려놓은 장비, 시체 장비는 같은 층에서 4칸 이내로 다가가야 서서히 반짝이기 시작하도록 바꿨습니다. 장비 반짝임은 4초마다 0.5초씩 작은 별 하나로 표시됩니다.</li>
+          <li>프로토타입 확인용으로 각 맵 중앙 바닥에 맵 번호(1~20)를 표시해 재시작 시 지도의 같은 칸에 다른 맵이 배치되는 것을 확인할 수 있게 했습니다.</li>
+          <li>홉 고블린(34), 고블린 라이더 근접(28, 활 9 유지), 고블린 궁수(24)의 공격력을 높여 로그라이크다운 난이도로 조정했습니다.</li>
+          <li>회복약 회복량은 25로 줄이고, 일반 몬스터 드롭 확률을 90%(회복약 80%·해독제 20%)로 높였습니다.</li>
+          <li>새 시드 20,000회 자동 플레이 결과(오차 0.7) 첫 회차 클리어율은 피하기 47.0%, 모두 싸우기 40.7%이며(이전 v0.6.0은 81.3%, 70.6%), 장비 회수를 포함해 5회차 안에 깨는 비율은 96.5%와 93.1%입니다.</li>
         </ul>
       </section>
     </div>
@@ -332,7 +382,7 @@
     <div id="alternate-panel" hidden></div>
   </main>
 
-  <script src="i18n-en.js?v=20261229-4"></script>
-  <script src="app.js?v=20261229-4"></script>
+  <script src="i18n-en.js?v=20261230-1"></script>
+  <script src="app.js?v=20261230-1"></script>
 </body>
 </html>

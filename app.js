@@ -1,11 +1,30 @@
 (function () {
   "use strict";
 
-  var latest = "v0.6.0";
-  var assetVersion = "20261229-4";
+  var latest = "v0.7.0";
+  var assetVersion = "20261230-1";
   var EN = window.REVIEW_I18N_EN || null;
 
   var koMenus = {
+    "v0.7.0": [
+      ["개요와 조작", [["overview", "개요와 조작"]]],
+      ["스테이지", [["map", "스테이지 배치와 지도"]]],
+      ["막힌 길", [["blocked", "막힌 길"]]],
+      ["맵", [["rooms", "맵 20가지"], ["objects", "장애물과 바닥 장식"]]],
+      ["맵 번호", [["map-numbers", "맵 번호와 재시작"]]],
+      ["1.5층", [["floor-15", "1.5층 구조와 시야"]]],
+      ["함정", [["traps", "함정"]]],
+      ["반짝임 거리", [["shine-range", "반짝임 거리"]]],
+      ["상태 안내", [["notices", "짧은 상태 안내"]]],
+      ["줍기", [["pickup", "상호작용과 주변 물건"], ["pickup-room", "자리 만들기와 배치 제한"], ["pickup-putdown", "내려놓기와 시체 회수"]]],
+      ["탐색", [["movement", "이동과 카메라"]]],
+      ["매복과 추적", [["pathing", "배회와 추적"], ["raid", "기습"], ["ambush", "이동 중 매복"]]],
+      ["전투", [["battle", "전투 규칙과 행동"], ["monsters", "일반 몬스터 3종"], ["bosses", "보스와 흔적·잠긴 문"], ["poison", "중독"]]],
+      ["아이템", [["chest", "상자 열기와 맡기기"], ["glint", "반짝임"], ["drops", "몬스터 드롭"], ["gear", "장비·내구도·유물"], ["potion", "회복약·해독제"]]],
+      ["가방", [["bag", "가방"]]],
+      ["진행", [["death", "사망과 장비 회수"], ["clear", "클리어"], ["difficulty", "난이도와 피해"]]],
+      ["업데이트", [["updates", "업데이트"]]]
+    ],
     "v0.6.0": [
       ["개요와 조작", [["overview", "개요와 조작"]]],
       ["스테이지", [["map", "스테이지 배치와 지도"]]],
@@ -66,6 +85,7 @@
   };
 
   var archiveFiles = {
+    "v0.6.0": "historical-v0.6.0.html",
     "v0.5.0": "historical-v0.5.0.html",
     "v0.4.0": "historical-v0.4.0.html",
     "v0.3.0": "historical-v0.3.0.html",
@@ -80,13 +100,14 @@
     "v0.1.0": "v0.1.0은 2.5D 탐색과 1인칭 전투를 갖춘 첫 버전입니다."
   };
 
+  // [fileId, koCaption, optionalCaptionKey]
   var sceneCaptures = {
     overview: [
-      ["stage-start-1", "시작 맵의 HUD와 4×3 스테이지 지도(시작 왼쪽 아래, 최종보스 오른쪽 위)"],
-      ["map-01", "17×11칸 시작 맵과 어두운 톤으로 바뀐 전사"]
+      ["map-01", "시작 맵의 HUD, 4×3 스테이지 지도, 바닥 중앙의 맵 번호 1", "overview-start"],
+      ["trap-1-before", "일반 맵 바닥에 처음부터 보이는 녹슨 쇠 덫(함정)", "overview-trap"]
     ],
     map: [
-      ["stage-start-1", "시드 1: 맵 8개, 중간보스 (1,0), 위와 오른쪽 출구"],
+      ["map-01", "시드 1: 맵 8개, 중간보스 (1,0), 위와 오른쪽 출구", "stage-start-1"],
       ["stage-start-2", "시드 2: 맵 9개, 중간보스 (2,2), 오른쪽 출구"],
       ["stage-start-3", "시드 3: 맵 7개, 중간보스 (3,1), 위쪽 출구"],
       ["stage-explored-1", "시드 1: 다녀온 맵 7곳과 길이 지도에 그려짐"],
@@ -138,6 +159,28 @@
       ["map-17", "부서진 기둥과 쓰러진 기둥"],
       ["map-18", "오두막 야영지와 40칸 1.5층 다리 발판"]
     ],
+    "map-numbers": [
+      ["map-01", "맵 1 바닥 번호 (전사가 중앙에 서 있어도 읽힘)", "number-01"],
+      ["number-02", "맵 2 바닥 번호 (가운데에 중간보스가 서 있어도 읽힘)"],
+      ["number-03", "맵 3 바닥 번호 (가운데에 최종보스가 서 있어도 읽힘)"],
+      ["number-04", "맵 4 바닥 번호"],
+      ["number-05", "맵 5 바닥 번호"],
+      ["number-06", "맵 6 바닥 번호"],
+      ["number-07", "맵 7 바닥 번호"],
+      ["number-08", "맵 8 바닥 번호"],
+      ["number-09", "맵 9 바닥 번호"],
+      ["number-10", "맵 10 바닥 번호"],
+      ["number-11", "맵 11 바닥 번호"],
+      ["number-12", "맵 12 바닥 번호"],
+      ["number-13", "맵 13 바닥 번호"],
+      ["number-14", "맵 14 바닥 번호"],
+      ["number-15", "맵 15 바닥 번호"],
+      ["number-16", "맵 16 바닥 번호"],
+      ["number-17", "맵 17 바닥 번호"],
+      ["number-18", "맵 18 바닥 번호"],
+      ["number-19", "맵 19 바닥 번호"],
+      ["number-20", "맵 20 바닥 번호"]
+    ],
     floor15: [
       ["upper-06-1-floor", "맵 6 · 1층: 1.5층 바닥과 장애물만 희미하고 몬스터와 상자는 보이지 않음"],
       ["upper-06-2-stair1", "맵 6 · 계단 첫 칸"],
@@ -169,9 +212,23 @@
       ["upper-18-whole", "맵 18 · 1.5층 전체(40칸, 4×10) (꾸밈: 카메라만 옮김)"],
       ["upper-chest-1-closed", "1.5층(맵 6)의 닫힌 상자와 버튼 안내"],
       ["upper-chest-2-open", "1.5층 상자를 열면 상자 안(3×4)과 가방이 나란히 열림"],
-      ["upper-battle-1-approach", "1.5층(맵 14)에서 몬스터에게 닿기 직전"],
-      ["upper-battle-2-menu", "1.5층에서 이어진 전투, 행동 고르기"],
-      ["upper-battle-3-hit", "1.5층 전투에서 검 공격"]
+      ["upper-battle-1-approach", "1.5층(맵 6)에서 몬스터에게 닿기 직전"],
+      ["upper-battle-2-menu", "1.5층에서 이어진 전투, 행동 고르기 (HP 92/100)"],
+      ["upper-battle-3-hit", "1.5층 전투에서 검 공격 (HP 74/100)"]
+    ],
+    traps: [
+      ["trap-1-before", "함정을 밟기 전: 바닥의 녹슨 쇠 덫은 처음부터 보임 (HP 100/100)"],
+      ["trap-2-snap", "함정을 밟은 순간: 덫이 닫히며 피해 10을 입고 묶임 (HP 90/100)"],
+      ["trap-3-held", "묶인 중: 남은 시간(1.5초) 표시, 움직일 수 없음 (HP 90/100)"],
+      ["trap-4-free", "풀린 뒤: 다시 이동 가능, 닫힌 덫은 남고 다시 작동하지 않음 (HP 90/100)"],
+      ["trap-raid-1", "함정에 묶인 동안 몬스터가 다가옴 (4칸 거리, HP 60/100)"],
+      ["trap-raid-2", "묶인 전사에게 몬스터가 닿기 직전 (HP 60/100)"],
+      ["trap-raid-3", "묶인 채 기습당하며 시작된 전투: 고블린 투사가 먼저 1회 공격 (HP 55/100)"]
+    ],
+    "shine-range": [
+      ["shine-item-1-far", "소모품 · 5칸 거리: 무엇인지 알 수 없는 칙칙한 꾸러미만 보이고 빛나지 않음"],
+      ["shine-item-2-fading", "소모품 · 4칸 안에 들어선 직후: 반짝임이 서서히 켜지는 중"],
+      ["shine-item-3-near", "소모품 · 4칸 거리 정지: 반짝임이 다 켜짐"]
     ],
     notices: [
       ["blocked-rubble-up", "무너진 돌을 밀 때 상자 없이 잠깐 떴다 사라지는 안내 글자"],
@@ -190,12 +247,12 @@
     ],
     "pickup-room": [
       ["pick-room-1-before", "자리 만들기 1: 포션이 두 줄에 걸쳐 있어 세로 4칸 검이 들어갈 자리가 없음 (꾸밈: 커서를 그려 넣음)"],
-      ["pick-room-2-potion", "자리 만들기 2: 오른쪽 줄의 해독제를 왼쪽 줄로 끌어 옮김 (꾸밈: 커서를 그려 넣음)"],
+      ["pick-room-2-potion", "자리 만들기 2: 오른쪽 줄의 회복약을 왼쪽 줄로 끌어 옮김 (꾸밈: 커서를 그려 넣음)"],
       ["pick-room-3-made", "자리 만들기 3: 오른쪽 줄 4칸이 비었음 (꾸밈: 커서를 그려 넣음)"],
       ["pick-room-4-sword", "자리 만들기 4: 검을 끌어 놓을 수 있는 칸이 초록색으로 표시됨 (꾸밈: 커서를 그려 넣음)"],
       ["pick-room-5-done", "자리 만들기 5: 검이 가방에 들어감 (꾸밈: 커서를 그려 넣음)"],
       ["pick-no-fit", "배치 불가: 검을 포션이 있는 줄에 대면 빨간 칸으로 표시됨 (꾸밈: 커서를 그려 넣음)"],
-      ["pick-no-fit-2-back", "맞지 않는 곳에 놓으면 원래 자리로 돌아감 (꾸밈: 커서를 그려 넣음)"],
+      ["pick-room-1-before", "맞지 않는 곳에 놓으면 원래 자리로 돌아감 (꾸밈: 커서를 그려 넣음)", "pick-no-fit-2-back"],
       ["pick-full", "가방 가득 참(8/8): 놓을 수 있는 칸이 없음 (꾸밈: 커서를 그려 넣음)"]
     ],
     "pickup-putdown": [
@@ -222,57 +279,57 @@
       ["chase-6", "전사 옆에 도착해 전투 직전"]
     ],
     raid: [
-      ["action-20-raid-player", "기습: 멈춰 있던 고블린 투사에게 다가가 먼저 1회 공격"],
-      ["action-21-raid-monster", "기습당함: 멈춰 있던 전사에게 고블린 투사가 다가와 먼저 공격"]
+      ["action-20-raid-player", "기습: 멈춰 있던 고블린 투사에게 다가가 먼저 1회 공격 (약점 적중 13 피해, HP 100/100)"],
+      ["action-21-raid-monster", "기습당함: 멈춰 있던 전사에게 고블린 투사가 다가와 먼저 공격 (HP 94/100)"]
     ],
     ambush: [
       ["ambush-1", "걷는 중에 화면이 어두워지며 매복이 시작됨"],
       ["ambush-2", "'매복!' 글자와 함께 고블린 도적이 덮쳐 옴"],
       ["ambush-3", "횃불이 다시 켜지고 전투 자세"],
-      ["ambush-4", "매복 직후 행동을 고르는 장면"],
-      ["ambush-5", "고블린 도적의 공격"]
+      ["ambush-4", "매복 직후 행동을 고르는 장면 (HP 100/100)"],
+      ["ambush-5", "고블린 도적의 공격 (8 피해, HP 92/100)"]
     ],
     battle: [
-      ["action-01-sword", "검 공격"],
-      ["action-02-strong", "강공격: 공격력의 2배"],
-      ["action-03-aim-menu", "약점 노리기 선택과 성공률 표시"],
-      ["action-04-aim-hit", "약점 노리기 성공: 피해 1.3배"],
-      ["action-05-aim-miss", "약점 노리기 실패: 빗나가 피해 없음"],
-      ["action-06-break", "약점을 정해진 횟수만큼 맞혀 브레이크"],
-      ["action-07-broken-rest", "브레이크된 적은 행동하지 못함"],
-      ["action-08-broken-double-damage", "브레이크된 적에게 강공격: 약점은 항상 맞고 피해 2배"],
-      ["action-09-double-player", "전사의 2회 행동"],
-      ["action-10-double-enemy", "적의 2회 행동"],
-      ["action-11-bash", "방패 치기: 공격력의 절반"],
-      ["action-12-bash-reduced", "방패 치기를 한 턴에는 받는 공격 피해 절반"],
-      ["action-13-guard", "완전 방어: 회차당 3번"],
-      ["action-14-guard-blocked", "완전 방어로 공격 피해를 막음"],
-      ["action-15-potion-bag", "전투 중 가방을 열어 회복약 선택"],
-      ["action-16-potion-drink", "회복약을 마심"],
-      ["action-17-potion-healed", "HP 30 회복"],
-      ["action-18-pass-menu", "강공격 다음 턴: 숨 고르기, 완전 방어, 가방만 선택 가능"],
-      ["action-19-pass", "숨 고르기로 턴을 넘김"],
-      ["action-20-raid-player", "전사가 먼저 시작하는 기습 공격"],
-      ["action-21-raid-monster", "몬스터가 먼저 시작하는 기습 공격"],
-      ["battle-normal-2-aim", "일반 전투의 약점 노리기 성공률 표시"],
-      ["battle-normal-3-miss", "일반 전투에서 약점 공격이 빗나감"],
-      ["battle-normal-4-enemy-hit", "일반 전투에서 고블린 투사의 공격"]
+      ["action-01-sword", "검 공격 (10 피해, HP 100/100)"],
+      ["action-02-strong", "강공격: 공격력의 2배 (20 피해, HP 96/100)"],
+      ["action-03-aim-menu", "약점 노리기 선택과 성공률 표시 (HP 63/110)"],
+      ["action-04-aim-hit", "약점 노리기 성공: 피해 1.3배 (13 피해, HP 63/110)"],
+      ["action-05-aim-miss", "약점 노리기 실패: 빗나가 피해 없음 (HP 61/110)"],
+      ["action-06-break", "약점을 정해진 횟수만큼 맞혀 브레이크 (HP 53/100)"],
+      ["action-07-broken-rest", "브레이크된 적은 행동하지 못함 (HP 63/110)"],
+      ["action-08-broken-double-damage", "브레이크된 적에게 강공격: 약점은 항상 맞고 피해 2배 (56 피해, HP 63/110)"],
+      ["action-09-double-player", "전사의 2회 행동 (HP 55/110)"],
+      ["action-10-double-enemy", "적의 2회 행동 (HP 47/110)"],
+      ["action-11-bash", "방패 치기: 공격력의 절반 (5 피해, HP 70/100)"],
+      ["action-12-bash-reduced", "방패 치기를 한 턴에는 받는 공격 피해 절반 (-4 피해, HP 66/100)"],
+      ["action-13-guard", "완전 방어: 회차당 3번 (HP 44/100)"],
+      ["action-14-guard-blocked", "완전 방어로 공격 피해를 막음 (HP 44/100)"],
+      ["action-15-potion-bag", "전투 중 가방을 열어 회복약 선택 (HP 42/100)"],
+      ["action-16-potion-drink", "회복약을 마심 (HP 42/100)"],
+      ["action-17-potion-healed", "회복약으로 HP 25 회복 (42 → 67/100)"],
+      ["action-18-pass-menu", "강공격 다음 턴: 숨 고르기, 완전 방어, 가방만 선택 가능 (HP 50/110)"],
+      ["action-19-pass", "숨 고르기로 턴을 넘김 (HP 50/110)"],
+      ["action-20-raid-player", "전사가 먼저 시작하는 기습 공격 (약점 적중 13 피해, HP 100/100)"],
+      ["action-21-raid-monster", "몬스터가 먼저 시작하는 기습 공격 (HP 94/100)"],
+      ["battle-normal-2-aim", "일반 전투의 약점 노리기 성공률 표시 (HP 57/110)"],
+      ["battle-normal-3-miss", "일반 전투에서 약점 공격이 빗나감 (HP 57/110)"],
+      ["battle-normal-4-enemy-hit", "일반 전투에서 고블린 투사의 공격 (4 피해, HP 96/100)"]
     ],
     monsters: [
-      ["battle-normal-1-menu", "고블린 투사와의 전투"],
-      ["battle-normal-5-rogue", "고블린 도적과의 전투"],
-      ["battle-normal-7-archer", "고블린 궁수의 화살 공격"]
+      ["battle-normal-1-menu", "고블린 투사와의 전투 (HP 100/100)"],
+      ["battle-normal-5-rogue", "고블린 도적과의 전투 (HP 70/100)"],
+      ["battle-normal-7-archer", "고블린 궁수의 화살 공격 (공격 24, 10 피해, HP 90/100)"]
     ],
     bosses: [
-      ["battle-midboss-hobgoblin-1-menu", "홉 고블린과의 전투 시작"],
-      ["battle-midboss-hobgoblin-2-hit", "홉 고블린에게 검 공격"],
-      ["battle-midboss-hobgoblin-3-enemy-hit", "홉 고블린의 망치 공격"],
-      ["battle-midboss-rider-1-menu", "고블린 라이더와의 전투 시작"],
-      ["battle-midboss-rider-2-bow", "고블린 라이더의 활 공격"],
-      ["battle-midboss-rider-3-melee", "고블린 라이더의 근접 2회 공격"],
-      ["battle-finalboss-1-menu", "낙오된 고블린 검사와의 전투 시작"],
-      ["battle-finalboss-2-hit", "낙오된 고블린 검사에게 검 공격"],
-      ["battle-finalboss-3-strong", "낙오된 고블린 검사의 강공격"],
+      ["battle-midboss-hobgoblin-1-menu", "홉 고블린과의 전투 시작 (HP 100/100)"],
+      ["battle-midboss-hobgoblin-2-hit", "홉 고블린에게 검 공격 (10 피해, HP 100/100)"],
+      ["battle-midboss-hobgoblin-3-enemy-hit", "홉 고블린의 망치 공격 (공격 34, 15 피해, HP 85/100)"],
+      ["battle-midboss-rider-1-menu", "고블린 라이더와의 전투 시작 (HP 100/100)"],
+      ["battle-midboss-rider-2-bow", "고블린 라이더의 활 공격 (공격 9, 2 피해, HP 98/100)"],
+      ["battle-midboss-rider-3-melee", "고블린 라이더의 근접 2회 공격 중 두 번째 (공격 28, 철 방패 방어 6으로 11 피해, HP 66/100)"],
+      ["battle-finalboss-1-menu", "낙오된 고블린 검사와의 전투 시작 (HP 62/110)"],
+      ["battle-finalboss-2-hit", "낙오된 고블린 검사에게 검 공격 (10 피해, HP 62/110)"],
+      ["battle-finalboss-3-strong", "낙오된 고블린 검사의 강공격 (19 피해, HP 32/110)"],
       ["trace-hobgoblin", "홉 고블린 맵 옆의 흔적 힌트"],
       ["trace-rider", "고블린 라이더 맵 옆의 흔적 힌트"],
       ["trace-final-boss", "최종보스 맵 옆의 흔적 힌트"],
@@ -281,14 +338,14 @@
       ["gate-2-open", "중간보스 처치 후 문이 열림"]
     ],
     poison: [
-      ["poison-explore", "탐색 중 중독: 5걸음마다 HP 1 감소"],
-      ["poison-battle", "전투 중 중독: 턴이 끝날 때 2 피해"],
-      ["battle-normal-6-poison", "고블린 도적의 독 단검에 중독"]
+      ["poison-explore", "탐색 중 중독: 5걸음마다 HP 1 감소 (HP 45/100)"],
+      ["poison-battle", "전투 중 중독: 턴이 끝날 때 2 피해 (HP 44/100)"],
+      ["battle-normal-6-poison", "고블린 도적의 독 단검에 중독 (HP 46/100)"]
     ],
     chest: [
       ["chest-1-closed", "닫힌 상자 옆에 서면 버튼 안내만 표시됨"],
       ["pick-chest-bag", "버튼을 누르면 상자 안(3×4)과 가방(2×4)이 나란히 열림"],
-      ["chest-2-open-taken", "상자의 강철 검을 가방으로 끌어 옮긴 뒤 (꾸밈: 커서를 그려 넣음)"],
+      ["pick-room-5-done", "상자의 강철 검을 가방으로 끌어 옮긴 뒤 (꾸밈: 커서를 그려 넣음)", "chest-2-open-taken"],
       ["chest-3-empty", "비운 상자는 열린 채 남으며, 물건을 맡길 수 있어 안내가 표시됨"],
       ["chest-4-open-shield-left", "넣지 않은 철 방패가 열린 상자에 남음"],
       ["chest-5-open-sword-left", "넣지 않은 검이 열린 상자에 남음"],
@@ -304,7 +361,7 @@
       ["glint-3-bag-full", "가방이 가득 차면 물건은 그 자리에 남음 (꾸밈: 커서를 그려 넣음)"]
     ],
     drops: [
-      ["drop-1-battle", "승리 뒤 전리품이 바닥에 떨어졌다고 알림(자동으로 줍지 않음)"],
+      ["drop-1-battle", "승리 뒤 전리품이 바닥에 떨어졌다고 알림(자동으로 줍지 않음, HP 62/100)"],
       ["drop-2-explore", "탐색으로 돌아오면 싸운 칸에 전리품이 반짝이고 버튼 안내가 뜸"],
       ["drop-3-near", "버튼을 누르면 전리품이 주변 물건에 나타남"]
     ],
@@ -314,7 +371,7 @@
       ["bag-3-worn-sword", "병사의 검을 착용한 뒤(벗은 낡은 검이 그 칸에 들어감)"],
       ["bag-4-found-shield", "얻은 철 방패 선택(착용 장비와 비교 표시)"],
       ["bag-5-worn-shield", "철 방패를 착용한 뒤"],
-      ["action-15-potion-bag", "전투 중 가방에서 회복약 선택"]
+      ["action-15-potion-bag", "전투 중 가방에서 회복약 선택 (HP 42/100)"]
     ],
     gear: [
       ["bag-2-found-sword", "얻은 병사의 검"],
@@ -322,13 +379,15 @@
       ["bag-4-found-shield", "얻은 철 방패"],
       ["bag-5-worn-shield", "착용한 철 방패"],
       ["death-2-sword-intact", "다음 회차: 검은 그대로, 나무 방패는 조각"],
-      ["relic", "중간보스 처치 보상: 성장과 수호의 부적"]
+      ["relic", "중간보스 처치 보상: 성장과 바람의 깃털 (HP 53/110)"]
     ],
     potion: [
+      ["potion-25-1-before", "회복약 사용 전: HP 38/110"],
+      ["potion-25-2-after", "회복약 하나로 HP 25 회복: 38 → 63/110"],
       ["bag-1-start", "회복약 2개와 해독제 1개로 시작"],
-      ["action-15-potion-bag", "전투 중 가방에서 회복약 선택"],
-      ["action-16-potion-drink", "회복약을 마시는 장면"],
-      ["action-17-potion-healed", "회복약 사용 뒤 HP 30 회복"]
+      ["action-15-potion-bag", "전투 중 가방에서 회복약 선택 (HP 42/100)"],
+      ["action-16-potion-drink", "회복약을 마시는 장면 (HP 42/100)"],
+      ["action-17-potion-healed", "전투 중 회복약으로 HP 25 회복 (42 → 67/100)", "potion-action-17"]
     ],
     death: [
       ["death-1-screen", "사망 화면: 재시작 버튼만 표시"],
@@ -341,36 +400,52 @@
     ],
     clear: [
       ["clear", "최종보스 낙오된 고블린 검사를 처치한 클리어 화면"]
+    ],
+    difficulty: [
+      ["damage-hobgoblin", "홉 고블린(공격 34)의 공격: 방어 5와 방패로 15 피해 (HP 55/100)"],
+      ["damage-rider-melee", "고블린 라이더 근접(공격 28): 방어 5와 방패로 12 피해씩 2회 공격 (첫 타격 직후 HP 60/100)"],
+      ["damage-rider-bow", "고블린 라이더 활(공격 9): 방어 5와 방패로 2 피해 (HP 48/100)"],
+      ["damage-archer", "고블린 궁수의 화살(공격 24): 방어 5와 방패로 10 피해 (HP 80/100)"]
     ]
   };
 
   var sceneVideos = {
+    "map-numbers": [
+      { file: "clip-restart-number", duration: "20.93초", caption: "맵 6의 번호를 보고 1.5층 몬스터에게 사망한 뒤 재시작하면 지도의 같은 칸(가로 2번째, 세로 3번째)이 맵 12로 바뀜(편집 없이 한 번에 이어짐)" }
+    ],
     floor15: [
-      { file: "clip-stairs", duration: "9.00초", caption: "맵 10 계단을 한 칸씩 올라 1.5층을 걸어 다닌 뒤 다시 내려옴(다른 층이 어두워졌다 되돌아감)" },
-      { file: "clip-below", duration: "5.20초", caption: "맵 6의 1.5층 발판 아래를 지나가며 위쪽이 흐려짐" },
-      { file: "clip-upper-battle", duration: "5.27초", caption: "맵 14의 1.5층에서 고블린 궁수와 전투" }
+      { file: "clip-stairs", duration: "11.07초", caption: "맵 10 계단을 한 칸씩 올라 1.5층을 걸어 다닌 뒤 다시 내려옴(오르면 위가 보이고 1층은 어두워지며 내려오면 되돌아감)" },
+      { file: "clip-below", duration: "10.13초", caption: "맵 6의 1.5층 발판 아래를 지나가며 위쪽이 흐려짐" },
+      { file: "clip-upper-battle", duration: "8.40초", caption: "맵 6의 1.5층에서 고블린 궁수에게 닿아 전투가 이어짐" }
+    ],
+    traps: [
+      { file: "clip-trap", duration: "10.40초", caption: "맵 13에서 함정을 밟아 피해 10을 받고 3초 동안 묶였다가 풀린 뒤 다시 걸음" },
+      { file: "clip-trap-raid", duration: "11.87초", caption: "함정에 묶인 동안 몬스터가 다가와 기습하고, 전투가 되어 전사가 반격함" }
+    ],
+    "shine-range": [
+      { file: "clip-shine", duration: "12.73초", caption: "맵 13: 멀리서 다가가면 소모품이 4칸 이내에서 반짝이기 시작하고, 멀어지면 꺼지고, 돌아오면 다시 켜짐" }
     ],
     pickup: [
-      { file: "clip-pick-glint", duration: "6.20초", caption: "반짝임에 다가가 버튼을 누르고 회복약을 가방 칸으로 끌어 넣고 닫음 (꾸밈: 커서를 그려 넣음)" }
+      { file: "clip-pick-glint", duration: "6.47초", caption: "반짝임에 다가가 버튼을 누르고 물건을 가방 칸으로 끌어 넣고 닫음 (꾸밈: 커서를 그려 넣음)" }
     ],
     "pickup-room": [
-      { file: "clip-chest-room", duration: "8.67초", caption: "상자를 열고 해독제를 옮겨 자리를 만든 뒤 강철 검을 끌어 넣음 (꾸밈: 커서를 그려 넣음)" }
+      { file: "clip-chest-room", duration: "8.67초", caption: "상자를 열고 회복약을 옮겨 자리를 만든 뒤 검을 끌어 넣음 (꾸밈: 커서를 그려 넣음)" }
     ],
     movement: [
-      { file: "clip-walk", duration: "11.80초", caption: "시작 맵을 걷다가 위쪽 출구로 다음 맵에 들어가는 이동과 카메라 추적" }
+      { file: "clip-walk", duration: "26.13초", caption: "시작 맵에서 맵 19, 10, 16, 4, 18, 13을 차례로 지나며 카메라가 전사를 따라가고 스테이지 지도가 채워짐" }
     ],
     pathing: [
-      { file: "clip-chase", duration: "6.60초", caption: "추적형 고블린 투사가 장애물을 돌아 다가와 전투가 시작됨" }
+      { file: "clip-chase", duration: "12.87초", caption: "추적형 몬스터가 장애물을 돌아 다가와 기습하고, 전투에서 전사가 검으로 반격함" }
     ],
     raid: [
-      { file: "clip-raid-player", duration: "8.73초", caption: "멈춰 있던 고블린 투사에게 다가가 전사가 먼저 기습하고 이어서 검 공격" },
-      { file: "clip-raid-monster", duration: "5.20초", caption: "멈춰 서 있던 전사에게 고블린 투사가 다가와 기습함" }
+      { file: "clip-raid-player", duration: "6.93초", caption: "멈춰 있던 몬스터에게 다가가 전사가 먼저 기습하고 이어서 검 공격" },
+      { file: "clip-raid-monster", duration: "7.87초", caption: "멈춰 서 있던 전사에게 몬스터가 다가와 기습하고 전사가 반격함" }
     ],
     ambush: [
-      { file: "clip-ambush", duration: "6.93초", caption: "걷다가 매복한 고블린 투사를 만나 전투가 시작됨" }
+      { file: "clip-ambush", duration: "7.13초", caption: "걷다가 매복한 몬스터를 만나 전투가 시작됨" }
     ],
     battle: [
-      { file: "clip-battle", duration: "11.00초", caption: "고블린 도적과의 전투 시작부터 승리, 전리품이 바닥에 떨어지는 것까지" }
+      { file: "clip-battle", duration: "7.53초", caption: "전투 시작부터 승리, 전리품이 바닥에 떨어지는 것까지" }
     ]
   };
 
@@ -391,7 +466,8 @@
   var archiveCache = {};
   var highlightedCategory = null;
   var programmaticScroll = false;
-  var programmaticTimer = null;
+  var programmaticEndTimer = null;
+  var programmaticMaxTimer = null;
 
   function loadSavedLang() {
     try {
@@ -420,6 +496,14 @@
     koSnapshots.oldBannerText = bannerText ? bannerText.textContent : "";
     koSnapshots.latestButton = latestButton ? latestButton.textContent : "";
     koSnapshots.sections = {};
+
+    // Ensure static figures with data-photo-id also carry their Korean caption snapshot
+    latestPanel.querySelectorAll("figure[data-photo-id]").forEach(function (fig) {
+      if (!fig.hasAttribute("data-ko-caption")) {
+        var p = fig.querySelector("figcaption p");
+        fig.setAttribute("data-ko-caption", p ? p.textContent : "");
+      }
+    });
 
     latestPanel.querySelectorAll("section[id]").forEach(function (sec) {
       var id = sec.id;
@@ -571,7 +655,7 @@
       }
     });
 
-    // Update dynamic gallery captions, alts, and video badges
+    // Update gallery captions, static zoom captions, alts, and video badges
     latestPanel.querySelectorAll("figure[data-photo-id]").forEach(function (fig) {
       var id = fig.getAttribute("data-photo-id");
       var koText = fig.getAttribute("data-ko-caption") || "";
@@ -602,18 +686,21 @@
   }
 
   function createPhotoFigure(capture) {
+    var fileId = capture[0];
+    var captionText = capture[1];
+    var capKey = capture[2] || fileId;
     var figure = document.createElement("figure");
-    figure.setAttribute("data-photo-id", capture[0]);
-    figure.setAttribute("data-ko-caption", capture[1]);
+    figure.setAttribute("data-photo-id", capKey);
+    figure.setAttribute("data-ko-caption", captionText);
     var image = document.createElement("img");
-    image.src = "images/v0.6.0/" + capture[0] + ".webp";
-    image.alt = capture[1];
+    image.src = "images/" + latest + "/" + fileId + ".webp";
+    image.alt = captionText;
     image.loading = "lazy";
     image.decoding = "async";
     figure.appendChild(image);
     var figcaption = document.createElement("figcaption");
     var description = document.createElement("p");
-    description.textContent = capture[1];
+    description.textContent = captionText;
     figcaption.appendChild(description);
     figure.appendChild(figcaption);
     return figure;
@@ -627,7 +714,7 @@
     figure.setAttribute("data-ko-duration", clip.duration);
 
     var fallback = document.createElement("img");
-    fallback.src = "videos/v0.6.0/" + clip.file + ".webp?v=" + assetVersion;
+    fallback.src = "videos/" + latest + "/" + clip.file + ".webp?v=" + assetVersion;
     fallback.alt = clip.caption;
     fallback.loading = "lazy";
     fallback.decoding = "async";
@@ -641,11 +728,11 @@
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
     video.preload = "metadata";
-    video.poster = "videos/v0.6.0/" + clip.file + "-poster.webp?v=" + assetVersion;
+    video.poster = "videos/" + latest + "/" + clip.file + "-poster.webp?v=" + assetVersion;
     video.setAttribute("aria-label", clip.caption);
 
     var source = document.createElement("source");
-    source.src = "videos/v0.6.0/" + clip.file + ".mp4?v=" + assetVersion;
+    source.src = "videos/" + latest + "/" + clip.file + ".mp4?v=" + assetVersion;
     source.type = "video/mp4";
     video.appendChild(source);
     video.appendChild(fallback);
@@ -673,23 +760,46 @@
     return figure;
   }
 
-  var videoObserver = null;
-  function setupVideoPlayback() {
-    var videos = latestPanel.querySelectorAll("video");
+  var videoObservers = { latest: null, archive: null };
+  function setupVideoPlayback(container, key) {
+    var videos = container.querySelectorAll("video");
+    if (videoObservers[key]) {
+      videoObservers[key].disconnect();
+      videoObservers[key] = null;
+    }
     if (!videos.length) return;
-    if (videoObserver) videoObserver.disconnect();
+    videos.forEach(function (v) {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      var fb = v.querySelector("img");
+      var src = v.querySelector("source");
+      if (fb) {
+        var swap = function () {
+          if (v.parentNode) v.parentNode.replaceChild(fb, v);
+        };
+        if (typeof v.canPlayType === "function" && v.canPlayType("video/mp4") === "") {
+          swap();
+          return;
+        }
+        if (src) src.addEventListener("error", swap, { once: true });
+        v.addEventListener("error", swap, { once: true });
+      }
+    });
+    var activeVideos = container.querySelectorAll("video");
+    if (!activeVideos.length) return;
     if (!("IntersectionObserver" in window)) {
-      videos.forEach(function (v) {
+      activeVideos.forEach(function (v) {
         v.muted = true;
         var p = v.play();
         if (p && typeof p.catch === "function") p.catch(function () {});
       });
       return;
     }
-    videoObserver = new IntersectionObserver(function (entries) {
+    videoObservers[key] = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var v = entry.target;
-        if (entry.isIntersecting && !latestPanel.hidden) {
+        if (entry.isIntersecting && !container.hidden) {
           v.muted = true;
           var p = v.play();
           if (p && typeof p.catch === "function") p.catch(function () {});
@@ -698,11 +808,11 @@
         }
       });
     }, { threshold: 0.15 });
-    videos.forEach(function (v) { videoObserver.observe(v); });
+    activeVideos.forEach(function (v) { videoObservers[key].observe(v); });
   }
 
-  function pauseLatestVideos() {
-    latestPanel.querySelectorAll("video").forEach(function (v) { v.pause(); });
+  function pausePanelVideos(container) {
+    container.querySelectorAll("video").forEach(function (v) { v.pause(); });
   }
 
   function renderSceneGalleries() {
@@ -718,7 +828,7 @@
       captures.forEach(function (capture) { grid.appendChild(createPhotoFigure(capture)); });
       gallery.replaceChildren(grid);
     });
-    setupVideoPlayback();
+    setupVideoPlayback(latestPanel, "latest");
   }
 
   latestPanel.querySelectorAll("#rooms img").forEach(function (image) {
@@ -864,18 +974,35 @@
     return Math.ceil(topH + banH + menuH);
   }
 
-  function beginProgrammaticScroll(durationMs) {
+  function endProgrammaticScroll() {
+    programmaticScroll = false;
+    if (programmaticEndTimer) {
+      window.clearTimeout(programmaticEndTimer);
+      programmaticEndTimer = null;
+    }
+    if (programmaticMaxTimer) {
+      window.clearTimeout(programmaticMaxTimer);
+      programmaticMaxTimer = null;
+    }
+  }
+
+  function touchProgrammaticIdle(idleMs) {
+    if (programmaticEndTimer) window.clearTimeout(programmaticEndTimer);
+    programmaticEndTimer = window.setTimeout(endProgrammaticScroll, idleMs || 350);
+  }
+
+  function beginProgrammaticScroll(instant) {
+    endProgrammaticScroll();
     programmaticScroll = true;
-    if (programmaticTimer) window.clearTimeout(programmaticTimer);
-    programmaticTimer = window.setTimeout(function () {
-      programmaticScroll = false;
-      programmaticTimer = null;
-    }, durationMs || 850);
+    // Idle debounce extends automatically while long smooth-scroll events keep firing,
+    // while a hard cap ensures programmatic mode always settles even if scrollend never fires.
+    touchProgrammaticIdle(instant ? 400 : 600);
+    programmaticMaxTimer = window.setTimeout(endProgrammaticScroll, instant ? 900 : 4500);
   }
 
   function scrollToSection(container, category, instant) {
     var currentVersion = select.value || latest;
-    beginProgrammaticScroll(instant ? 450 : 900);
+    beginProgrammaticScroll(instant);
     if (!category || category === firstCategory(currentVersion)) {
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
@@ -908,7 +1035,7 @@
   }
 
   function showArchive(version, category) {
-    pauseLatestVideos();
+    pausePanelVideos(latestPanel);
     setLatestSectionsHidden(true);
     latestPanel.hidden = true;
     alternate.hidden = false;
@@ -919,6 +1046,7 @@
         if (select.value !== version || parseHash().version !== version) return;
         alternate.replaceChildren(content);
         updateArchiveLangNote();
+        setupVideoPlayback(alternate, "archive");
         scrollToSection(alternate, category, true);
       }).catch(function (error) {
         if (select.value !== version || parseHash().version !== version) return;
@@ -946,6 +1074,7 @@
   }
 
   function showLatest(category) {
+    pausePanelVideos(alternate);
     setLatestSectionsHidden(false);
     latestPanel.hidden = false;
     alternate.hidden = true;
@@ -998,13 +1127,12 @@
 
   function handleUserScroll(explicitInput) {
     if (explicitInput) {
-      programmaticScroll = false;
-      if (programmaticTimer) {
-        window.clearTimeout(programmaticTimer);
-        programmaticTimer = null;
-      }
+      endProgrammaticScroll();
+    } else if (programmaticScroll) {
+      // Keep programmatic guard alive while long smooth-scroll frames are still arriving
+      touchProgrammaticIdle(350);
+      return;
     }
-    if (programmaticScroll) return;
     clearMenuHighlight();
     closeAllMenus();
     closeLangMenu();
@@ -1017,11 +1145,7 @@
   window.addEventListener("touchmove", function () { handleUserScroll(true); }, { passive: true });
   window.addEventListener("scroll", function () { handleUserScroll(false); }, { passive: true });
   window.addEventListener("scrollend", function () {
-    programmaticScroll = false;
-    if (programmaticTimer) {
-      window.clearTimeout(programmaticTimer);
-      programmaticTimer = null;
-    }
+    if (programmaticScroll) touchProgrammaticIdle(80);
   });
   window.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
