@@ -2,7 +2,7 @@
   "use strict";
 
   var latest = "v0.8.1";
-  var assetVersion = "20261231-1";
+  var assetVersion = "20261231-2";
   var videoAssetVersion = "20261231-1";
   var EN = window.REVIEW_I18N_EN || null;
 
@@ -1427,6 +1427,31 @@
     }
   });
 
+  function positionMenuLinks(details) {
+    if (!details || !details.open) return;
+    var links = details.querySelector(".menu-links");
+    if (!links) return;
+    var margin = 8;
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    links.style.left = "0px";
+    links.style.right = "auto";
+    var groupRect = details.getBoundingClientRect();
+    var originLeft = groupRect.left + (details.clientLeft || 0);
+    var panelWidth = links.getBoundingClientRect().width;
+    var desiredLeft = groupRect.left;
+    if (desiredLeft + panelWidth > vw - margin) {
+      desiredLeft = vw - margin - panelWidth;
+    }
+    if (desiredLeft < margin) {
+      desiredLeft = margin;
+    }
+    links.style.left = (desiredLeft - originLeft).toFixed(2) + "px";
+  }
+
+  function positionOpenMenus() {
+    menu.querySelectorAll("details.menu-group[open]").forEach(positionMenuLinks);
+  }
+
   menu.addEventListener("toggle", function (event) {
     var target = event.target;
     if (!target || target.tagName !== "DETAILS") return;
@@ -1434,6 +1459,13 @@
       closeLangMenu();
       clearMenuHighlight();
       closeAllMenus(target);
+      positionMenuLinks(target);
+    } else {
+      var links = target.querySelector(".menu-links");
+      if (links) {
+        links.style.left = "";
+        links.style.right = "";
+      }
     }
   }, true);
 
@@ -1515,10 +1547,14 @@
   window.addEventListener("hashchange", render);
   window.addEventListener("resize", function () {
     updateBannerHeight();
+    positionOpenMenus();
     document.documentElement.dataset.overflow = String(document.documentElement.scrollWidth > innerWidth);
   });
   if ("ResizeObserver" in window) {
-    var ro = new ResizeObserver(updateBannerHeight);
+    var ro = new ResizeObserver(function () {
+      updateBannerHeight();
+      positionOpenMenus();
+    });
     ro.observe(banner);
     if (topbar) ro.observe(topbar);
     ro.observe(menu);
