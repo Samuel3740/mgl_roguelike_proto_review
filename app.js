@@ -1,12 +1,66 @@
 (function () {
   "use strict";
 
-  var latest = "v0.8.1";
-  var assetVersion = "20261231-2";
-  var videoAssetVersion = "20261231-1";
+  var latest = "v0.8.2";
+  var assetVersion = "20270102-1";
+  var videoAssetVersion = "20270102-1";
+  var v081VideoVersion = "20261231-1";
   var EN = window.REVIEW_I18N_EN || null;
 
+  var v082Images = {
+    "action-07-broken-rest": 1, "action-08-broken-double-damage": 1, "action-21-raid-monster": 1,
+    "ambush-1": 1, "ambush-2": 1, "ambush-3": 1, "ambush-4": 1, "ambush-5": 1,
+    "battle-midboss-rider-1-menu": 1, "battle-midboss-rider-2-bow": 1,
+    "chase-1": 1, "chase-2": 1, "chase-3": 1, "chase-4": 1, "chase-5": 1, "chase-6": 1,
+    "chest-4-open-shield-left": 1, "clear": 1,
+    "damage-rider-bow": 1, "damage-rider-melee": 1,
+    "gate-1-locked": 1, "glint-3-bag-full": 1,
+    "map-03": 1, "map-06": 1, "map-10": 1, "map-13": 1, "map-17": 1, "map-19": 1, "map-20": 1,
+    "map-whole-03": 1, "map-whole-06": 1, "map-whole-10": 1, "map-whole-13": 1, "map-whole-17": 1, "map-whole-19": 1, "map-whole-20": 1,
+    "number-03": 1, "number-18": 1,
+    "panel-2-faded": 1, "panel-4-floor-solid": 1,
+    "pick-full": 1, "restart-number-2-after": 1,
+    "shine-corpse-1-far": 1, "shine-corpse-2-fading": 1, "shine-corpse-3-near": 1,
+    "shine-gear-1-far": 1, "shine-gear-2-fading": 1, "shine-gear-3-near": 1,
+    "stage-blocked-2": 1, "sword-5-steel": 1,
+    "sword-combo-1": 1, "sword-combo-2": 1, "sword-combo-3": 1, "sword-combo-4": 1, "sword-combo-5": 1, "sword-combo-6": 1,
+    "upper-06-7-corner": 1,
+    "upper-10-1-floor": 1, "upper-10-2-stair1": 1, "upper-10-3-stair2": 1, "upper-10-4-stair3": 1,
+    "upper-10-5-top": 1, "upper-10-6-below": 1, "upper-10-whole": 1,
+    "upper-18-7-bridge": 1, "upper-18-8-bridge-below": 1,
+    "upper-battle-1-approach": 1, "upper-battle-2-menu": 1, "upper-battle-3-hit": 1
+  };
+  var v082Videos = {
+    "clip-below": 1,
+    "clip-chase": 1,
+    "clip-chest-room": 1,
+    "clip-raid-monster": 1,
+    "clip-restart-number": 1,
+    "clip-upper-battle": 1
+  };
+
   var koMenus = {
+    "v0.8.2": [
+      ["개요와 조작", [["overview", "개요와 조작"]]],
+      ["무기와 손", [["weapons", "손과 검 7종"], ["enemy-weapons", "몬스터 6종 무기"]]],
+      ["창 흐려짐", [["ui-fade", "체력 창과 지도 흐려짐"]]],
+      ["스테이지", [["map", "스테이지 배치와 지도"]]],
+      ["막힌 길", [["blocked", "막힌 길"]]],
+      ["맵", [["rooms", "맵 20가지"], ["objects", "장애물과 바닥 장식"]]],
+      ["맵 번호", [["map-numbers", "맵 번호와 재시작"]]],
+      ["1.5층", [["floor-15", "1.5층 모양과 시야"]]],
+      ["함정", [["traps", "함정"]]],
+      ["반짝임 거리", [["shine-range", "반짝임 거리"]]],
+      ["상태 안내", [["notices", "짧은 상태 안내"]]],
+      ["줍기", [["pickup", "상호작용과 주변 물건"], ["pickup-room", "자리 만들기와 배치 제한"], ["pickup-putdown", "내려놓기와 시체 회수"]]],
+      ["탐색", [["movement", "이동과 카메라"]]],
+      ["매복과 추적", [["pathing", "배회와 추적"], ["raid", "기습"], ["ambush", "이동 중 매복"]]],
+      ["전투", [["battle", "전투 규칙과 행동"], ["monsters", "일반 몬스터 3종"], ["bosses", "보스와 흔적·잠긴 문"], ["poison", "중독"]]],
+      ["아이템", [["chest", "상자 열기와 맡기기"], ["glint", "반짝임"], ["drops", "몬스터 드롭"], ["gear", "장비·내구도·유물"], ["potion", "회복약·해독제"]]],
+      ["가방", [["bag", "가방"]]],
+      ["진행", [["death", "사망과 장비 회수"], ["clear", "클리어"], ["difficulty", "난이도와 피해"]]],
+      ["업데이트", [["updates", "업데이트"]]]
+    ],
     "v0.8.1": [
       ["개요와 조작", [["overview", "개요와 조작"]]],
       ["무기와 손", [["weapons", "손과 검 7종"], ["enemy-weapons", "몬스터 6종 무기"]]],
@@ -107,6 +161,7 @@
   };
 
   var archiveFiles = {
+    "v0.8.1": "historical-v0.8.1.html",
     "v0.7.0": "historical-v0.7.0.html",
     "v0.6.0": "historical-v0.6.0.html",
     "v0.5.0": "historical-v0.5.0.html",
@@ -127,8 +182,8 @@
   var sceneCaptures = {
     overview: [
       ["sword-5-steel", "손이 손잡이를 감싸 쥐고 검날이 정면의 적을 향하는 전투 기본 자세 (강철 검 +4, HP 100/100)", "overview-sword"],
-      ["upper-18-7-bridge", "맵 18의 폭 2칸 다리로 이어진 새 1.5층 (HP 64/100)", "overview-bridge"],
-      ["panel-2-faded", "체력 창 뒤에 몬스터가 있을 때 창이 서서히 흐려져 뒤가 보임 (HP 100/100)", "overview-panel"],
+      ["upper-18-7-bridge", "맵 18의 폭 2칸 다리로 이어진 1.5층 (HP 62/100)", "overview-bridge"],
+      ["panel-2-faded", "체력 창 뒤에 몬스터가 있을 때 창이 서서히 흐려져 뒤가 보임 (HP 80/100)", "overview-panel"],
       ["map-01", "시작 맵의 HUD, 4×3 스테이지 지도, 바닥 중앙의 맵 번호 1", "overview-start"]
     ],
     swords: [
@@ -136,15 +191,15 @@
       ["sword-2-goblin", "고블린 장검 (공격 +1): 기본 자세 (HP 90/100)"],
       ["sword-3-rusty", "녹슨 장검 (공격 +2): 기본 자세 (HP 95/100)"],
       ["sword-4-soldier", "병사의 검 (공격 +3): 기본 자세 (HP 80/100)"],
-      ["sword-5-steel", "강철 검 (공격 +4): 기본 자세 (HP 100/100)"],
+      ["sword-5-steel", "강철 검 (공격 +4): 기본 자세 (시드 85, HP 100/100)"],
       ["sword-6-rare", "희귀 검 (+6): 기본 자세 — 현재 게임에서 나오지 않음 (꾸밈: 시험용 장비·수치 적용)"],
       ["sword-7-legend", "전설 검 (+10): 기본 자세 — 현재 게임에서 나오지 않음 (꾸밈: 시험용 장비·수치 적용)"]
     ],
     "sword-combo": [
-      ["sword-combo-1", "검 공격 1/6 · 대기: 행동을 고르는 기본 자세 (강철 검 +4, HP 62/110)"],
+      ["sword-combo-1", "검 공격 1/6 · 대기: 행동을 고르는 기본 자세 (병사의 검 +3, HP 64/110)"],
       ["sword-combo-2", "검 공격 2/6 · 들기: 검을 세워 드는 동안에도 손이 손잡이를 잡음"],
       ["sword-combo-3", "검 공격 3/6 · 휘두르기: 검날이 정면으로 나가며 내려옴"],
-      ["sword-combo-4", "검 공격 4/6 · 타격: 고블린 투사에게 16 피해"],
+      ["sword-combo-4", "검 공격 4/6 · 타격: 고블린 투사에게 15 피해"],
       ["sword-combo-5", "검 공격 5/6 · 지나감: 검이 반대쪽으로 지나간 뒤"],
       ["sword-combo-6", "검 공격 6/6 · 돌아옴: 기본 자세로 돌아가는 중"]
     ],
@@ -169,9 +224,9 @@
     ],
     "ui-fade": [
       ["panel-1-solid", "맵 14 1.5층: 창 뒤에 아무것도 없어 체력 창과 지도 모두 불투명 유지 (HP 63/110)"],
-      ["panel-2-faded", "맵 14 1.5층: 체력 창 뒤 구석에 몬스터가 있어 체력 창만 흐려지고 뒤가 보임 (글자 유지, HP 100/100)"],
+      ["panel-2-faded", "맵 14 1.5층: 체력 창 뒤 구석에 몬스터가 있어 체력 창만 흐려지고 뒤가 보임 (시드 31, 글자 유지, HP 80/100)"],
       ["panel-3-map-faded", "맵 18 다리 위: 지도 뒤에 몬스터와 상자가 있어 지도만 흐려짐 (길·표시 유지, HP 100/100)"],
-      ["panel-4-floor-solid", "맵 14 1층: 같은 몬스터가 1.5층에 있어 보이지 않으므로 체력 창이 흐려지지 않음 (HP 100/100)"]
+      ["panel-4-floor-solid", "맵 14 1층: 같은 몬스터가 1.5층에 있어 보이지 않으므로 체력 창이 흐려지지 않음 (시드 31, HP 80/100)"]
     ],
     map: [
       ["map-01", "시드 1: 맵 8개, 중간보스 (1,0), 위와 오른쪽 출구", "stage-start-1"],
@@ -182,7 +237,7 @@
       ["stage-explored-3", "시드 3: 다녀온 맵 6곳과 길이 지도에 그려짐"],
       ["stage-final-boss", "시드 1: 오른쪽 위 (3,0) 최종보스 맵 입장"],
       ["stage-blocked-1", "지도에 막힌 길(무너진 돌) 한 곳이 끊긴 길로 표시됨"],
-      ["stage-blocked-2", "지도에 막힌 길 두 곳(모두 철문)이 끊긴 길로 표시됨"]
+      ["stage-blocked-2", "지도에 막힌 길 두 곳(모두 철문)이 끊긴 길로 표시됨 (시드 6, 맵 15, HP 64/110)"]
     ],
     blocked: [
       ["blocked-rubble-up", "위쪽 길이 무너진 돌로 막힘(밀면 짧은 안내 글자 표시)"],
@@ -194,12 +249,12 @@
       ["blocked-gate-left", "왼쪽 길이 쇠사슬 철문으로 막힘"],
       ["blocked-gate-right", "오른쪽 길이 쇠사슬 철문으로 막힘"],
       ["stage-blocked-1", "다녀온 맵의 막힌 길(무너진 돌)이 지도에 끊긴 길로 표시됨"],
-      ["stage-blocked-2", "다녀온 맵의 막힌 길 두 곳(철문)이 지도에 끊긴 길로 표시됨"]
+      ["stage-blocked-2", "다녀온 맵의 막힌 길 두 곳(철문)이 지도에 끊긴 길로 표시됨 (시드 6, 맵 15, HP 64/110)"]
     ],
     rooms: [
       ["map-01", "1 · 시작 맵: 보급품과 부서진 기둥"],
       ["map-02", "2 · 중간보스 맵: 입장 직후 잠긴 문과 짧은 안내 글자"],
-      ["map-03", "3 · 최종보스 맵: 기둥 홀"],
+      ["map-03", "3 · 최종보스 맵: 기둥 홀 (시드 87, HP 55/110)"],
       ["map-04", "4 · 기둥 두 줄과 부러진 밑동"],
       ["map-05", "5 · 흩어진 바위"],
       ["map-06", "6 · 철창 울타리 두 줄과 ㄱ자 1.5층(39칸)"],
@@ -209,7 +264,7 @@
       ["map-10", "10 · 한쪽 구석이 무너진 맵과 안마당을 두른 ㄷ자 1.5층(39칸)"],
       ["map-11", "11 · 비스듬한 말뚝 줄"],
       ["map-12", "12 · 뒤쪽에 쌓인 훔친 물건"],
-      ["map-13", "13 · 가운데를 도는 벽 네 개"],
+      ["map-13", "13 · 가운데를 도는 벽 네 개(번호는 상자와 몬스터에 일부 가림)"],
       ["map-14", "14 · 석순 밭과 앞으로 갈수록 좁아지는 계단꼴 1.5층(38칸)"],
       ["map-15", "15 · 뒤쪽과 앞쪽의 감방"],
       ["map-16", "16 · 말뚝 방책 두 줄"],
@@ -229,7 +284,7 @@
     "map-numbers": [
       ["map-01", "맵 1 바닥 번호 (전사가 중앙에 서 있어도 읽힘)", "number-01"],
       ["number-02", "맵 2 바닥 번호 (가운데에 중간보스가 서 있어도 읽힘)"],
-      ["number-03", "맵 3 바닥 번호 (가운데에 최종보스가 서 있어도 읽힘)"],
+      ["number-03", "맵 3 바닥 번호 (가운데에 최종보스가 서 있어도 읽힘, 시드 52, HP 60/110)"],
       ["number-04", "맵 4 바닥 번호"],
       ["number-05", "맵 5 바닥 번호"],
       ["number-06", "맵 6 바닥 번호"],
@@ -244,7 +299,7 @@
       ["number-15", "맵 15 바닥 번호"],
       ["number-16", "맵 16 바닥 번호"],
       ["number-17", "맵 17 바닥 번호"],
-      ["number-18", "맵 18 바닥 번호"],
+      ["number-18", "맵 18 바닥 번호 (시드 90, HP 62/100)"],
       ["number-19", "맵 19 바닥 번호"],
       ["number-20", "맵 20 바닥 번호"]
     ],
@@ -255,17 +310,17 @@
       ["upper-06-4-stair3", "맵 6 · 계단 셋째 칸"],
       ["upper-06-5-top", "맵 6 · 1.5층 도착: 몬스터와 상자가 모두 보이고 1층은 어두워짐"],
       ["upper-06-6-below", "맵 6 · 발판 아래 통과: 위쪽이 흐려져 전사가 보임"],
-      ["upper-06-7-corner", "맵 6 · ㄱ자 1.5층이 꺾인 안쪽의 1층에 선 전사 (HP 62/110)"],
+      ["upper-06-7-corner", "맵 6 · ㄱ자 1.5층이 꺾인 안쪽의 1층에 선 전사 (시드 20, HP 63/110)"],
       ["upper-06-whole", "맵 6 · ㄱ자 1.5층 전체(39칸) (꾸밈: 카메라만 옮김)"],
-      ["upper-10-1-floor", "맵 10 · 1층: ㄷ자 1.5층 바닥과 장애물만 희미하게 보임"],
+      ["upper-10-1-floor", "맵 10 · 1층: ㄷ자 1.5층 바닥과 장애물만 희미하게 보임 (시드 78)"],
       ["upper-10-2-stair1", "맵 10 · 계단 첫 칸"],
       ["upper-10-3-stair2", "맵 10 · 계단 둘째 칸"],
       ["upper-10-4-stair3", "맵 10 · 계단 셋째 칸"],
-      ["upper-10-5-top", "맵 10 · 1.5층 도착: 몬스터와 상자가 모두 보이고 1층은 어두워짐"],
+      ["upper-10-5-top", "맵 10 · 1.5층 도착: 바닥·장애물·가까운 몬스터가 보이고 1층은 어두워짐(앞쪽 상자는 화면 아래쪽 밖에 있어 아래 전체 사진에서 확인)"],
       ["upper-10-6-below", "맵 10 · 발판 아래 통과: 위쪽이 흐려져 전사가 보임"],
       ["upper-10-7-courtyard", "맵 10 · ㄷ자 1.5층이 세 면에서 두른 안마당(1층)에 선 전사 (HP 62/100)"],
       ["upper-10-8-courtyard-from-above", "맵 10 · 1.5층에서 내려다본 안마당: 1층이 어둡게 보임 (HP 62/100)"],
-      ["upper-10-whole", "맵 10 · 안마당을 두른 ㄷ자 1.5층 전체(39칸) (꾸밈: 카메라만 옮김)"],
+      ["upper-10-whole", "맵 10 · 안마당을 두른 ㄷ자 1.5층 전체(39칸, 아래쪽 상자 포함) (꾸밈: 카메라만 옮김)"],
       ["upper-14-1-floor", "맵 14 · 1층: 계단꼴 1.5층 바닥과 장애물만 희미하게 보임"],
       ["upper-14-2-stair1", "맵 14 · 계단 첫 칸"],
       ["upper-14-3-stair2", "맵 14 · 계단 둘째 칸"],
@@ -280,14 +335,14 @@
       ["upper-18-4-stair3", "맵 18 · 계단 셋째 칸"],
       ["upper-18-5-top", "맵 18 · 1.5층 도착: 몬스터와 상자가 모두 보이고 1층은 어두워짐"],
       ["upper-18-6-below", "맵 18 · 발판 아래 통과: 위쪽이 흐려져 전사가 보임"],
-      ["upper-18-7-bridge", "맵 18 · 두 발판을 잇는 폭 2칸 다리 위에 선 전사 (HP 64/100)"],
-      ["upper-18-8-bridge-below", "맵 18 · 다리 아래 통과: 다리가 흐려져 아래의 전사가 보임 (HP 64/100)"],
+      ["upper-18-7-bridge", "맵 18 · 두 발판을 잇는 폭 2칸 다리 위에 선 전사 (시드 90, HP 62/100)"],
+      ["upper-18-8-bridge-below", "맵 18 · 다리 아래 통과: 다리가 흐려져 아래의 전사가 보임 (시드 90, HP 62/100)"],
       ["upper-18-whole", "맵 18 · 다리로 이은 두 발판 1.5층 전체(40칸) (꾸밈: 카메라만 옮김)"],
       ["upper-chest-1-closed", "1.5층(맵 6)의 닫힌 상자와 버튼 안내 (HP 44/110)"],
       ["upper-chest-2-open", "1.5층 상자를 열면 상자 안(3×4)과 가방이 나란히 열림"],
-      ["upper-battle-1-approach", "1.5층(맵 18)에서 몬스터에게 닿기 직전 (HP 74/100)"],
-      ["upper-battle-2-menu", "1.5층에서 이어진 전투, 행동 고르기 (HP 74/100)"],
-      ["upper-battle-3-hit", "1.5층 전투에서 검 공격 (13 피해, HP 74/100)"]
+      ["upper-battle-1-approach", "1.5층(맵 14, 시드 7)에서 몬스터에게 닿기 직전 (HP 95/100)"],
+      ["upper-battle-2-menu", "1.5층에서 이어진 전투, 행동 고르기 (다가간 전사의 기습 12 피해로 고블린 궁수 HP 24/36, 전사 HP 95/100)"],
+      ["upper-battle-3-hit", "1.5층 전투에서 검 공격 (12 피해, 화살 -10 피해, HP 85/100)"]
     ],
     traps: [
       ["trap-1-before", "함정을 밟기 전: 바닥의 녹슨 쇠 덫은 처음부터 보임 (HP 100/100)"],
@@ -308,7 +363,7 @@
       ["blocked-rubble-down", "아래쪽 무너진 돌을 밀 때도 전사와 돌을 가리지 않음"],
       ["blocked-gate-up", "쇠사슬 철문을 밀 때의 짧은 안내 글자"],
       ["blocked-gate-down", "아래쪽 쇠사슬 철문을 밀 때도 전사와 철문을 가리지 않음"],
-      ["gate-1-locked", "중간보스 맵 입장 시 잠긴 문 짧은 안내 글자"],
+      ["gate-1-locked", "중간보스 맵 입장 시 잠긴 문 짧은 안내 글자 (시드 5)"],
       ["gate-2-open", "중간보스 처치 후 문이 열렸다는 짧은 안내 글자"],
       ["notice-trace-again", "같은 보스 흔적에 다시 다가가면 힌트가 짧은 글자로 잠깐 표시됨"],
       ["death-5-nothing-left", "부서진 조각에서 버튼을 누르면 회수할 것이 없다는 짧은 안내가 나오고 사라짐"]
@@ -326,7 +381,7 @@
       ["pick-room-5-done", "자리 만들기 5: 검이 가방에 들어감 (꾸밈: 커서를 그려 넣음)"],
       ["pick-no-fit", "배치 불가: 검을 포션이 있는 줄에 대면 빨간 칸으로 표시됨 (꾸밈: 커서를 그려 넣음)"],
       ["pick-room-1-before", "맞지 않는 곳에 놓으면 원래 자리로 돌아감 (꾸밈: 커서를 그려 넣음)", "pick-no-fit-2-back"],
-      ["pick-full", "가방 가득 참(8/8): 놓을 수 있는 칸이 없음 (꾸밈: 커서를 그려 넣음)"]
+      ["pick-full", "가방 가득 참(8/8): 해독제를 주우려 해도 놓을 수 있는 칸이 없음 (시드 2, 2회차, HP 50/100) (꾸밈: 커서를 그려 넣음)"]
     ],
     "pickup-putdown": [
       ["pick-putdown-1-drag", "내려놓기: 가방의 해독제를 주변 물건 칸으로 끌어 옮김 (꾸밈: 커서를 그려 넣음)"],
@@ -344,7 +399,7 @@
       ["walk-4", "오른쪽으로 걷는 연속 프레임 4"]
     ],
     pathing: [
-      ["chase-1", "추적형 몬스터가 아직 플레이어를 알아채지 못함"],
+      ["chase-1", "추적형 몬스터가 아직 플레이어를 알아채지 못함 (시드 53, 2회차, 맵 11, HP 93/100)"],
       ["chase-2", "플레이어를 알아채고 '!' 표시"],
       ["chase-3", "장애물에 막혀 돌아가기 시작"],
       ["chase-4", "장애물 옆을 돌아오는 길"],
@@ -353,14 +408,14 @@
     ],
     raid: [
       ["action-20-raid-player", "기습: 멈춰 있던 고블린 투사에게 다가가 먼저 1회 공격 (약점 적중 13 피해, HP 100/100)"],
-      ["action-21-raid-monster", "기습당함: 멈춰 있던 전사에게 고블린 도적이 다가와 먼저 공격 (-8 피해, HP 57/100)"]
+      ["action-21-raid-monster", "기습당함: 멈춰 있던 전사에게 고블린 도적이 다가와 먼저 공격 (-7 피해, 시드 53, HP 86/100)"]
     ],
     ambush: [
-      ["ambush-1", "걷는 중에 화면이 어두워지며 매복이 시작됨"],
-      ["ambush-2", "'매복!' 글자와 함께 고블린 도적이 덮쳐 옴"],
-      ["ambush-3", "횃불이 다시 켜지고 전투 자세"],
-      ["ambush-4", "매복 직후 행동을 고르는 장면 (HP 84/100)"],
-      ["ambush-5", "고블린 도적의 독 단검 공격 (-8 피해, HP 76/100)"]
+      ["ambush-1", "걷는 중에 화면이 어두워지며 매복이 시작됨 (시드 4, 맵 6)"],
+      ["ambush-2", "'매복!' 글자와 함께 고블린 도적이 덮쳐 옴 (HP 100/100)"],
+      ["ambush-3", "횃불이 다시 켜지고 전투 자세 (HP 100/100)"],
+      ["ambush-4", "매복 직후 행동을 고르는 장면 (HP 100/100)"],
+      ["ambush-5", "고블린 도적의 공격 (-8 피해, HP 92/100)"]
     ],
     battle: [
       ["action-01-sword", "검 공격 (10 피해, HP 100/100)"],
@@ -369,8 +424,8 @@
       ["action-04-aim-hit", "약점 노리기 성공: 피해 1.3배 (15 피해, HP 53/100)"],
       ["action-05-aim-miss", "약점 노리기 실패: 빗나가 피해 없음 (HP 54/110)"],
       ["action-06-break", "약점을 정해진 횟수만큼 맞혀 브레이크 (13 피해, HP 53/100)"],
-      ["action-07-broken-rest", "브레이크된 적은 행동하지 못함 (HP 54/110)"],
-      ["action-08-broken-double-damage", "브레이크된 적에게 강공격: 약점은 항상 맞고 피해 2배 (72 피해, HP 54/110)"],
+      ["action-07-broken-rest", "브레이크된 적은 행동하지 못함 (시드 2, 2회차, HP 58/110)"],
+      ["action-08-broken-double-damage", "브레이크된 적에게 강공격: 약점은 항상 맞고 피해 2배 (66 피해, HP 58/110)"],
       ["action-09-double-player", "전사의 2회 행동 (HP 54/110)"],
       ["action-10-double-enemy", "적의 2회 행동 (HP 39/110)"],
       ["action-11-bash", "방패 치기: 공격력의 절반 (5 피해, HP 70/100)"],
@@ -383,7 +438,7 @@
       ["action-18-pass-menu", "강공격 다음 턴: 숨 고르기, 완전 방어, 가방만 선택 가능 (HP 45/110)"],
       ["action-19-pass", "숨 고르기로 턴을 넘김 (HP 45/110)"],
       ["action-20-raid-player", "전사가 먼저 시작하는 기습 공격 (약점 적중 13 피해, HP 100/100)"],
-      ["action-21-raid-monster", "몬스터가 먼저 시작하는 기습 공격 (-8 피해, HP 57/100)"],
+      ["action-21-raid-monster", "몬스터가 먼저 시작하는 기습 공격 (-7 피해, HP 86/100)"],
       ["battle-normal-2-aim", "일반 전투의 약점 노리기 성공률 표시 (HP 92/100)"],
       ["battle-normal-3-miss", "일반 전투에서 약점 공격이 빗나감 (HP 92/100)"],
       ["battle-normal-4-enemy-hit", "일반 전투에서 고블린 투사의 공격 (-4 피해, HP 96/100)"]
@@ -397,7 +452,7 @@
       ["battle-midboss-hobgoblin-1-menu", "홉 고블린과의 전투 시작 (HP 100/100)"],
       ["battle-midboss-hobgoblin-2-hit", "홉 고블린에게 검 공격 (10 피해, HP 100/100)"],
       ["battle-midboss-hobgoblin-3-enemy-hit", "홉 고블린의 망치 공격 (공격 34, -15 피해, HP 85/100)"],
-      ["battle-midboss-rider-1-menu", "고블린 라이더와의 전투 시작 (HP 100/100)"],
+      ["battle-midboss-rider-1-menu", "고블린 라이더와의 전투 시작 (시드 12, HP 100/100)"],
       ["battle-midboss-rider-2-bow", "고블린 라이더의 활 공격 (공격 9, -2 피해, HP 98/100)"],
       ["battle-midboss-rider-3-melee", "고블린 라이더의 근접 2회 공격 중 두 번째 (공격 28, -12 피해, HP 26/100)"],
       ["battle-finalboss-1-menu", "낙오된 고블린 검사와의 전투 시작 (HP 62/110)"],
@@ -407,7 +462,7 @@
       ["trace-rider", "고블린 라이더 맵 옆의 흔적 힌트"],
       ["trace-final-boss", "최종보스 맵 옆의 흔적 힌트"],
       ["notice-trace-again", "같은 흔적에 다시 다가가면 힌트가 짧은 글자로 잠깐 표시됨"],
-      ["gate-1-locked", "중간보스 맵 입장 시 잠긴 문과 짧은 안내 글자"],
+      ["gate-1-locked", "중간보스 맵 입장 시 잠긴 문과 짧은 안내 글자 (시드 5)"],
       ["gate-2-open", "중간보스 처치 후 문이 열림"]
     ],
     poison: [
@@ -420,7 +475,7 @@
       ["pick-chest-bag", "버튼을 누르면 상자 안(3×4)과 가방(2×4)이 나란히 열림"],
       ["pick-room-5-done", "상자의 강철 검을 가방으로 끌어 옮긴 뒤 (꾸밈: 커서를 그려 넣음)", "chest-2-open-taken"],
       ["chest-3-empty", "비운 상자는 열린 채 남으며, 물건을 맡길 수 있어 안내가 표시됨"],
-      ["chest-4-open-shield-left", "넣지 않은 철 방패가 열린 상자에 남음"],
+      ["chest-4-open-shield-left", "넣지 않은 철 방패가 열린 상자에 남음 (시드 5, 맵 12)"],
       ["chest-5-open-sword-left", "넣지 않은 검이 열린 상자에 남음"],
       ["pick-store-1-drag", "상자에 맡기기: 가방의 회복약을 상자 칸(3×4)으로 끌어 옮김 (꾸밈: 커서를 그려 넣음)"],
       ["pick-store-2-done", "상자에 맡긴 회복약은 이 회차 동안 상자에 남음 (꾸밈: 커서를 그려 넣음)"],
@@ -431,7 +486,7 @@
       ["glint-1-before", "반짝임 옆에 서면 버튼 안내만 뜨며 자동으로 줍지 않음"],
       ["glint-2a-drag", "회복약을 가방 칸으로 끌어 옮기는 중 (꾸밈: 커서를 그려 넣음)"],
       ["glint-2-picked", "끌어 놓은 뒤 가방에 들어감 (꾸밈: 커서를 그려 넣음)"],
-      ["glint-3-bag-full", "가방이 가득 차면 물건은 그 자리에 남음 (꾸밈: 커서를 그려 넣음)"]
+      ["glint-3-bag-full", "가방이 가득 차면 주우려는 해독제는 그 자리에 남음 (시드 2, 2회차, HP 50/100) (꾸밈: 커서를 그려 넣음)"]
     ],
     drops: [
       ["drop-1-battle", "승리 뒤 전리품이 바닥에 떨어졌다고 알림(자동으로 줍지 않음, HP 62/100)"],
@@ -472,25 +527,25 @@
       ["death-7-both-recovered", "검을 가방에 넣어 착용하고, 벗은 검을 내려놓은 자리에 방패도 넣음 (꾸밈: 커서를 그려 넣음)"]
     ],
     clear: [
-      ["clear", "최종보스 낙오된 고블린 검사를 처치한 클리어 화면"]
+      ["clear", "최종보스 낙오된 고블린 검사를 처치한 클리어 화면 (시드 9)"]
     ],
     difficulty: [
       ["damage-hobgoblin", "홉 고블린(공격 34)의 공격: 방어 5와 방패로 15 피해 (HP 85/100)"],
-      ["damage-rider-melee", "고블린 라이더 근접(공격 28): 방어 5와 방패로 12 피해씩 2회 공격 (첫 타격 직후 HP 60/100)"],
-      ["damage-rider-bow", "고블린 라이더 활(공격 9): 방어 5와 방패로 2 피해 (HP 50/100)"],
+      ["damage-rider-melee", "고블린 라이더 근접(공격 28): 방어 5와 방패로 12 피해씩 2회 공격 (시드 5, 2회차, 첫 타격 직후 HP 41/100)"],
+      ["damage-rider-bow", "고블린 라이더 활(공격 9): 방어 5와 방패로 2 피해 (시드 5, 2회차, HP 53/100)"],
       ["damage-archer", "고블린 궁수의 화살(공격 24): 방어 5와 방패로 10 피해 (HP 80/100)"]
     ]
   };
 
   var sceneVideos = {
     "map-numbers": [
-      { file: "clip-restart-number", duration: "22.60초", caption: "맵 12의 번호를 보고 몬스터에게 사망한 뒤 재시작하면 지도의 같은 칸(가로 2번째, 세로 3번째)이 맵 9로 바뀜(편집 없이 한 번에 이어짐)" }
+      { file: "clip-restart-number", duration: "19.33초", caption: "맵 12의 번호를 보고 몬스터에게 사망한 뒤 재시작하면 지도의 같은 칸(가로 2번째, 세로 3번째)이 맵 19로 바뀜(시드 49, 편집 없이 한 번에 이어짐)" }
     ],
     floor15: [
       { file: "clip-stairs", duration: "16.60초", caption: "맵 10 계단을 올라 ㄷ자 1.5층을 끝까지 돈 뒤 내려와 안마당을 지남(오르면 위가 보이고 1층은 어두워지며 내려오면 되돌아감)" },
       { file: "clip-bridge", duration: "12.40초", caption: "맵 18 계단을 올라 폭 2칸 다리를 건너 반대쪽 발판까지 갔다가 되돌아와 내려옴" },
-      { file: "clip-below", duration: "10.20초", caption: "맵 18의 1층에서 다리 아래와 두 발판 아래를 지나가며 위쪽이 흐려져 전사가 보임" },
-      { file: "clip-upper-battle", duration: "7.00초", caption: "맵 18의 1.5층에서 고블린 투사에게 닿아 전투가 이어짐" }
+      { file: "clip-below", duration: "10.20초", caption: "맵 18의 1층에서 다리 아래와 두 발판 아래를 지나가며 위쪽이 흐려져 전사가 보임 (시드 90)" },
+      { file: "clip-upper-battle", duration: "6.60초", caption: "맵 14의 1.5층에서 고블린 궁수에게 닿아 전투가 이어짐 (시드 7)" }
     ],
     traps: [
       { file: "clip-trap", duration: "10.40초", caption: "맵 13에서 함정을 밟아 피해 10을 받고 3초 동안 묶였다가 풀린 뒤 다시 걸음" },
@@ -503,17 +558,17 @@
       { file: "clip-pick-glint", duration: "6.47초", caption: "반짝임에 다가가 버튼을 누르고 물건을 가방 칸으로 끌어 넣고 닫음 (꾸밈: 커서를 그려 넣음)" }
     ],
     "pickup-room": [
-      { file: "clip-chest-room", duration: "10.33초", caption: "상자를 열고 회복약을 옮겨 자리를 만든 뒤 검을 끌어 넣음 (꾸밈: 커서를 그려 넣음)" }
+      { file: "clip-chest-room", duration: "8.67초", caption: "맵 6의 1.5층 상자를 열고 회복약을 옮겨 자리를 만든 뒤 검을 끌어 넣음 (시드 6, 2회차) (꾸밈: 커서를 그려 넣음)" }
     ],
     movement: [
       { file: "clip-walk", duration: "26.13초", caption: "시작 맵에서 맵 19, 10, 16, 4, 18, 13을 차례로 지나며 카메라가 전사를 따라가고 스테이지 지도가 채워짐" }
     ],
     pathing: [
-      { file: "clip-chase", duration: "13.07초", caption: "추적형 몬스터가 장애물을 돌아 다가와 기습하고, 전투에서 전사가 검으로 반격함" }
+      { file: "clip-chase", duration: "16.13초", caption: "추적형 몬스터가 장애물을 돌아 다가와 기습하고, 전투에서 전사가 검으로 반격함 (시드 53, 2회차, 맵 11)" }
     ],
     raid: [
       { file: "clip-raid-player", duration: "7.33초", caption: "멈춰 있던 몬스터에게 다가가 전사가 먼저 기습하고 이어서 검 공격" },
-      { file: "clip-raid-monster", duration: "8.00초", caption: "멈춰 서 있던 전사에게 몬스터가 다가와 기습하고 전사가 반격함" }
+      { file: "clip-raid-monster", duration: "9.53초", caption: "멈춰 서 있던 전사에게 몬스터가 다가와 기습하고 전사가 반격함 (시드 21, 맵 4)" }
     ],
     ambush: [
       { file: "clip-ambush", duration: "7.40초", caption: "걷다가 매복한 몬스터를 만나 전투가 시작됨" }
@@ -774,7 +829,8 @@
     image.loading = "lazy";
     image.decoding = "async";
     image.fetchPriority = "low";
-    var imgUrl = "images/" + latest + "/" + fileId + ".webp";
+    var imgFolder = v082Images[fileId] ? "v0.8.2" : "v0.8.1";
+    var imgUrl = "images/" + imgFolder + "/" + fileId + ".webp";
     if ("IntersectionObserver" in window) {
       image.dataset.lazySrc = imgUrl;
     } else {
@@ -796,8 +852,11 @@
     figure.setAttribute("data-ko-caption", clip.caption);
     figure.setAttribute("data-ko-duration", clip.duration);
 
-    var mp4Url = "videos/" + latest + "/" + clip.file + ".mp4?v=" + videoAssetVersion;
-    var webpUrl = "videos/" + latest + "/" + clip.file + ".webp?v=" + videoAssetVersion;
+    var isNewVid = Boolean(v082Videos[clip.file]);
+    var vidFolder = isNewVid ? "v0.8.2" : "v0.8.1";
+    var vidVer = isNewVid ? videoAssetVersion : v081VideoVersion;
+    var mp4Url = "videos/" + vidFolder + "/" + clip.file + ".mp4?v=" + vidVer;
+    var webpUrl = "videos/" + vidFolder + "/" + clip.file + ".webp?v=" + vidVer;
 
     var video = document.createElement("video");
     video.controls = true;
@@ -808,7 +867,7 @@
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
     video.preload = "none";
-    video.poster = "videos/" + latest + "/" + clip.file + "-poster.webp?v=" + videoAssetVersion;
+    video.poster = "videos/" + vidFolder + "/" + clip.file + "-poster.webp?v=" + vidVer;
     video.setAttribute("aria-label", clip.caption);
     video.dataset.mp4Src = mp4Url;
     video.dataset.webpSrc = webpUrl;

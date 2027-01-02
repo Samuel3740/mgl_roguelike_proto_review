@@ -2,7 +2,7 @@
   "use strict";
 
   window.REVIEW_I18N_EN = {
-    title: "Roguelike Game Review v0.8.1",
+    title: "Roguelike Game Review v0.8.2",
     pageTitle: "Roguelike Game Review",
     versionLabel: "Version",
     versionAria: "Select version",
@@ -17,6 +17,27 @@
     updatesSummaryLead: "Key changes introduced in this version.",
     videoBadgePrefix: "Video · ",
     menus: {
+      "v0.8.2": [
+        ["Overview & Controls", [["overview", "Overview & Controls"]]],
+        ["Weapons & Hand", [["weapons", "Hand & 7 Swords"], ["enemy-weapons", "6 Monster Weapons"]]],
+        ["Panel Fade", [["ui-fade", "HP Panel & Map Fade"]]],
+        ["Stage", [["map", "Stage Layout & Map"]]],
+        ["Blocked Ways", [["blocked", "Blocked Ways"]]],
+        ["Maps", [["rooms", "20 Map Layouts"], ["objects", "Obstacles & Floor Props"]]],
+        ["Map Numbers", [["map-numbers", "Map Numbers & Restart"]]],
+        ["Floor 1.5", [["floor-15", "Floor 1.5 Shapes & Sight"]]],
+        ["Traps", [["traps", "Traps"]]],
+        ["Glint Range", [["shine-range", "Glint Range"]]],
+        ["Notices", [["notices", "Floating Status Notices"]]],
+        ["Pickup", [["pickup", "Interact & Nearby Items"], ["pickup-room", "Making Space & Fit Checks"], ["pickup-putdown", "Drop & Corpse Recovery"]]],
+        ["Exploration", [["movement", "Movement & Camera"]]],
+        ["Ambush & Chase", [["pathing", "Roaming & Chase"], ["raid", "Surprise Attacks"], ["ambush", "Ambush While Moving"]]],
+        ["Combat", [["battle", "Combat Rules & Actions"], ["monsters", "3 Regular Monsters"], ["bosses", "Bosses, Traces & Locked Doors"], ["poison", "Poison"]]],
+        ["Items", [["chest", "Chests & Storage"], ["glint", "Floor Glints"], ["drops", "Monster Drops"], ["gear", "Gear, Durability & Relics"], ["potion", "Potions & Antidotes"]]],
+        ["Bag", [["bag", "Bag"]]],
+        ["Progress", [["death", "Death & Gear Recovery"], ["clear", "Final Boss & Clear"], ["difficulty", "Difficulty & Damage"]]],
+        ["Updates", [["updates", "Updates"]]]
+      ],
       "v0.8.1": [
         ["Overview & Controls", [["overview", "Overview & Controls"]]],
         ["Weapons & Hand", [["weapons", "Hand & 7 Swords"], ["enemy-weapons", "6 Monster Weapons"]]],
@@ -124,27 +145,52 @@
     },
     sections: {
       overview: {
-        h2: "v0.8.1 Overview & Controls",
+        h2: "v0.8.2 Overview & Controls",
         leads: [
-          "A dark roguelike set in a Goblin Den stage. This v0.8.1 release combines the changes from v0.8.0 and v0.8.1: the warrior's hand now wraps naturally around the sword grip across every motion, all 7 swords and all 6 monsters' weapons (including arrows) face straight toward their opponent, floor 1.5 platforms take distinct non-rectangular shapes per map (L-shape, U-shape courtyard, stepped taper, and dual platforms joined by a bridge), the HP panel and stage map fade smoothly whenever a visible monster or item passes behind them, and traps and glints no longer spawn on floor 1 tiles hidden by stairs or floor 1.5 platforms. Combat stats and difficulty remain unchanged. (Screenshots show the in-game Korean UI.)"
+          "A dark roguelike set in a Goblin Den stage. v0.8.2 introduces one focused rule fix: every map except the final boss map is now reachable without passing through the final boss map. Previously, roughly 1 in 4 stages placed a mid-boss map, regular map, or death map only behind the final boss map—since defeating the final boss immediately clears the stage, those maps were unreachable and fallen gear on a death map behind the final boss could never be recovered. Visuals, art, and combat stats match v0.8.1, and first-run clear rates are ~46% (46.2%) avoiding regular monsters and ~41% (40.8%) fighting all—virtually unchanged from v0.8.1. (Screenshots show the in-game Korean UI.)",
+          "Same seed and run: map layouts and cells are identical, and only the blocked passage changes. These explanatory maps mark every map as visited and overlay map numbers, colored highlights, and labels (Staged: in-game maps reveal only visited links and never display map numbers). Map legend inside each diagram: yellow bottom-left = Start map, goblin icon = Mid-boss, top-right crowns = Final boss, broken link = Blocked way, corner numbers = Map IDs, '?' = Empty cell. On mobile, Before and After stack vertically for readability."
+        ],
+        h3s: [
+          "v0.8.1 → v0.8.2 Stage Map Before & After (Explanatory Diagrams)",
+          "Key In-Game Screens"
         ],
         cards: [
-          ["Weapon Grip & Sword Direction", "The hand grips the hilt cleanly and stays paired with the sword from idle through raise, swing, and recovery. All 7 swords point edge-first toward the enemy (Rare and Legendary swords do not appear in the current game)."],
-          ["6 Monster Weapons", "All 6 monsters—Goblin Fighter, Rogue, Archer, Hobgoblin, Goblin Rider, and Fallen Goblin Swordsman—aim their weapons straight at the warrior, with arrows flying head-on."],
-          ["Varied Floor 1.5 & Occluded Tiles", "Map 6 has an L-shape (39 tiles), map 10 a U-shape around a courtyard (39 tiles), map 14 a forward-tapering step shape (38 tiles), and map 18 two platforms linked by a 2-tile bridge (40 tiles). Traps and glints no longer spawn on tiles hidden under stairs or platforms."],
-          ["Panel Fade & Controls", "During exploration, either the HP panel or stage map fades over 0.3s when a visible monster, chest, item, corpse gear, or warrior is behind it, and restores 1s after clearing. Move with Arrow keys/WASD, inspect with E, and open your bag with B."]
+          ["No Maps Trapped Behind Final Boss (v0.8.2)", "Both map placement and blocked-way generation guarantee that every other map is reachable from the start map without going through the final boss map, so mid-boss, regular, and death maps are never cut off."],
+          ["Visuals, Combat & Difficulty Unchanged", "Weapon grip, forward-facing swords and monster weapons, non-rectangular floor 1.5 layouts, panel fade, and combat stats remain identical to v0.8.1. First-run clear rates stay ~46% avoiding / ~41% fighting all."],
+          ["Controls", "Move with Arrow keys or WASD, press E to inspect nearby items, chests, or corpses, and press B to open your bag. Drag with the mouse or use the keyboard to arrange items. Choose battle actions with number keys or clicks."],
+          ["Exploration & Pickup", "Walk at 4 tiles/sec with a 2% ambush chance per step in regular maps (up to 5 per stage). Floor items and gear glint within 4 tiles; press interact nearby to drag them into your bag."]
+        ],
+        pairs: [
+          [
+            "Before (v0.8.1) · Mid-Boss Map 2 at (2,0) (Seed 5, Run 1): rubble blocks (2,0)–(2,1), trapping Mid-Boss Map 2 behind the Final Boss map (red box — unreachable before clearing). (Staged: explanatory map)",
+            "v0.8.1 explanatory map (Seed 5, Run 1): Mid-boss map 2 trapped behind the final boss map",
+            "After (v0.8.2) · Mid-Boss Map 2 at (2,0) (Seed 5, Run 1): the blocked way moves to a chained gate at (2,0)–(3,0), so Mid-Boss Map 2 is reachable without entering the Final Boss map (green box). (Staged: explanatory map)",
+            "v0.8.2 explanatory map (Seed 5, Run 1): Mid-boss map 2 reachable without passing through the final boss map"
+          ],
+          [
+            "Before (v0.8.1) · Regular Map 15 at (3,1) (Seed 20, Run 1): a chained gate blocks (2,1)–(3,1), leaving Map 15 accessible only through the Final Boss map (red box — unreachable). (Staged: explanatory map)",
+            "v0.8.1 explanatory map (Seed 20, Run 1): Regular map 15 trapped behind the final boss map",
+            "After (v0.8.2) · Regular Map 15 at (3,1) (Seed 20, Run 1): the gate moves to (3,0)–(3,1), making Map 15 reachable without touching the Final Boss map (green box). (Staged: explanatory map)",
+            "v0.8.2 explanatory map (Seed 20, Run 1): Regular map 15 reachable without passing through the final boss map"
+          ],
+          [
+            "Before (v0.8.1) · Death Map 7 at (2,0) (Seed 4155, Run 2): a chained gate blocks (2,0)–(2,1), trapping your previous death map behind the Final Boss so fallen gear could not be recovered (red box). (Staged: explanatory map)",
+            "v0.8.1 explanatory map (Seed 4155, Run 2): Previous death map 7 trapped behind the final boss map",
+            "After (v0.8.2) · Death Map 7 at (2,0) (Seed 4155, Run 2): the gate moves to (2,0)–(3,0), letting you reach Map 7 and recover your gear without entering the Final Boss map (green box). (Staged: explanatory map)",
+            "v0.8.2 explanatory map (Seed 4155, Run 2): Previous death map 7 reachable without passing through the final boss map"
+          ]
         ]
       },
       weapons: {
         h2: "Weapon-Gripping Hand & 7 Swords",
         leads: [
-          "In first-person combat, the warrior's hand now wraps naturally around the hilt so hand and sword stay connected through idle, lift, slash, impact, follow-through, and recovery. Instead of showing the flat side of the blade, the tip and edge face the enemy straight ahead and lead into every swing.",
+          "In first-person combat, the warrior's hand wraps naturally around the hilt so hand and sword stay connected through idle, lift, slash, impact, follow-through, and recovery. The tip and blade edge face the enemy straight ahead and lead into every swing.",
           "Compare how the hand holds the grip, how the blade angles toward the enemy, and how enemy weapons face the warrior side by side.",
-          "All 7 swords—5 obtainable in-game from Old Sword to Steel Sword plus Rare and Legendary swords (staged, not obtainable in the current game)—share the new grip and forward-facing blade.",
-          "Six consecutive frames of a single Steel Sword (+4) swing: idle → lift → slash → hit → follow-through → return. The hand stays locked on the grip in every frame."
+          "All 7 swords—5 obtainable in-game from Old Sword to Steel Sword plus Rare and Legendary swords (staged, not obtainable in the current game)—share the natural grip and forward-facing blade.",
+          "Six consecutive frames of a single Soldier's Sword (+3) swing: idle → lift → slash → hit → follow-through → return. The hand stays locked on the grip in every frame."
         ],
         h3s: [
-          "Hand & Sword Before vs. After (Left: v0.7.0 · Right: v0.8.1)",
+          "Hand & Sword Before vs. After (Left: v0.7.0 · Right: v0.8.1–v0.8.2)",
           "7 Swords — Idle Stance",
           "6-Frame Sword Swing Sequence"
         ],
@@ -152,33 +198,33 @@
           [
             "v0.7.0 · Idle stance facing a Goblin Fighter",
             "v0.7.0 idle stance with broad side of blade facing screen",
-            "v0.8.1 · Hand wraps the hilt and blade edge faces the enemy",
-            "v0.8.1 idle stance with hand gripping hilt and blade aimed forward"
+            "v0.8.2 · Hand wraps the hilt and blade edge faces the enemy",
+            "v0.8.2 idle stance with hand gripping hilt and blade aimed forward"
           ],
           [
             "v0.7.0 · Sword swing mid-attack",
             "v0.7.0 sword swing moment",
-            "v0.8.1 · Hand and sword move together, edge-first into the enemy",
-            "v0.8.1 sword swing showing hand and blade together facing forward"
+            "v0.8.2 · Hand and sword move together, edge-first into the enemy",
+            "v0.8.2 sword swing showing hand and blade together facing forward"
           ],
           [
             "v0.7.0 · Facing the Hobgoblin mid-boss",
             "v0.7.0 facing Hobgoblin mid-boss",
-            "v0.8.1 · Both warrior sword and Hobgoblin hammer aim head-on",
-            "v0.8.1 facing Hobgoblin with both weapons oriented forward"
+            "v0.8.2 · Both warrior sword and Hobgoblin hammer aim head-on",
+            "v0.8.2 facing Hobgoblin with both weapons oriented forward"
           ],
           [
             "v0.7.0 · Facing the Fallen Goblin Swordsman",
             "v0.7.0 facing Fallen Goblin Swordsman final boss",
-            "v0.8.1 · Warrior and final boss both point blades straight ahead",
-            "v0.8.1 facing final boss with forward-facing blades"
+            "v0.8.2 · Warrior and final boss both point blades straight ahead",
+            "v0.8.2 facing final boss with forward-facing blades"
           ]
         ]
       },
       "enemy-weapons": {
         h2: "6 Monster Weapons Facing Forward",
         leads: [
-          "All 3 regular monsters (Goblin Fighter, Rogue, Archer), both mid-bosses (Hobgoblin, Goblin Rider), and the final boss (Fallen Goblin Swordsman) now aim their weapons straight toward the warrior, and arrows fly directly toward the camera instead of sideways."
+          "All 3 regular monsters (Goblin Fighter, Rogue, Archer), both mid-bosses (Hobgoblin, Goblin Rider), and the final boss (Fallen Goblin Swordsman) aim their weapons straight toward the warrior, and arrows fly directly toward the camera."
         ]
       },
       "ui-fade": {
@@ -194,21 +240,22 @@
       map: {
         h2: "Stage Layout & Map",
         leads: [
-          "Each stage is a 4×3 grid holding 7 to 9 connected maps. The start map is fixed at the bottom-left (0,2) and the final boss map at the top-right (3,0). The mid-boss map spawns with equal probability on one of the 8 cells not adjacent to the start map.",
+          "Each stage is a 4×3 grid holding 7 to 9 connected maps. The start map is fixed at the bottom-left (0,2) and the final boss map at the top-right (3,0). The mid-boss map spawns with equal probability on one of the 8 cells not adjacent to the start map, and as of v0.8.2 every map except the final boss map is reachable without passing through the final boss map.",
           "The stage map reveals the final boss and mid-boss maps from the start and marks blocked ways discovered in visited maps as broken paths. During exploration, the map panel fades smoothly whenever a visible entity sits behind it."
         ],
-        tableHead: ["Rule", "v0.8.1 Value"],
+        tableHead: ["Rule", "v0.8.2 Value"],
         tableRows: [
           ["Stage grid", "4 wide × 3 tall"],
           ["Maps per stage", "7–9 maps"],
           ["Fixed maps", "Start at bottom-left (0,2) · Final boss at top-right (3,0)"],
+          ["Final boss bypass rule", "Every map except the final boss map is reachable from start without passing through the final boss"],
           ["Mid-boss placement", "Uniform random among 8 cells not adjacent to start"],
-          ["Forced mid-boss rate", "Approx. 52% of stages require passing the mid-boss to reach the final boss"],
+          ["Forced mid-boss rate", "Approx. 48% of stages require passing the mid-boss to reach the final boss"],
           ["Floor 1.5 maps", "4 of 17 regular maps (6 L-shape 39t · 10 U-shape 39t · 14 stepped 38t · 18 bridge 40t); at least 1 per stage"],
           ["Occluded tile rule", "Traps and glints never spawn on floor 1 tiles hidden by stairs or floor 1.5 platforms"],
           ["Trap placement", "Per regular map: 0 (25%), 1 (45%), 2 (30%); none in start or boss maps"],
-          ["Blocked ways", "Up to 2 passages between adjacent maps blocked per stage"],
-          ["Death map carryover", "Always returns on the next run in a new cell (fixed & mid-boss maps stay in place)"]
+          ["Blocked ways", "Up to 2 passages blocked per stage while never isolating any map behind the final boss"],
+          ["Death map carryover", "Always returns on the next run in a new cell (never trapped behind the final boss)"]
         ]
       },
       blocked: {
@@ -218,7 +265,7 @@
         ],
         cards: [
           ["Visual Distinction", "Edges with no neighboring map are plain stone walls. Rubble and chained gates appear only where a neighboring map exists but the path is blocked."],
-          ["Connectivity Guarantee", "Every map remains reachable. If a route to the final boss bypassed the mid-boss before blocking, at least one bypass route is preserved."],
+          ["Connectivity Guarantee", "Every non-final-boss map remains reachable without passing through the final boss map, and if a route bypassed the mid-boss before blocking, a bypass route is preserved."],
           ["Boss Traces & Stage Map", "Boss traces never spawn across a blocked way. Once visited, blocked exits appear as broken links on the stage map."]
         ]
       },
@@ -266,7 +313,7 @@
         h2: "Map Numbers & Restart",
         leads: [
           "A prototype-only verification marker: large floor numbers (1–20) are painted near the center of each map so you can confirm that map layouts shuffle across runs. They stay readable even when the warrior or a boss stands in the center, never block movement, and do not appear on the stage map.",
-          "After dying and restarting on the same seed (49), the exact same stage-map cell (column 2, row 3) receives a different layout—changing from map 12 on run 1 to map 9 on run 2."
+          "After dying and restarting on the same seed (49), the exact same stage-map cell (column 2, row 3) receives a different layout—changing from map 12 on run 1 to map 19 on run 2."
         ],
         h3s: [
           "Before & After Restart (Same Seed 49, Same Stage Cell)"
@@ -275,19 +322,19 @@
           [
             "Run 1 (before death) · Seed 49, stage cell (col 2, row 3) is map 12 (HP 4/110)",
             "Run 1 before restart: stage map cell is map 12",
-            "Run 2 (after restart) · Same seed, the same stage cell changed to map 9 (HP 100/100)",
-            "Run 2 after restart: the same stage map cell is now map 9"
+            "Run 2 (after restart) · Same seed, the same stage cell changed to map 19 (HP 100/100)",
+            "Run 2 after restart: the same stage map cell is now map 19"
           ]
         ]
       },
       "floor-15": {
         h2: "Floor 1.5",
         leads: [
-          "Four of the 17 regular maps (6, 10, 14, and 18) now replace plain rectangles with unique floor 1.5 silhouettes (38–40 tiles) featuring inner corners, a three-sided courtyard, and a 2-tile-wide bridge—never narrowing to a 1-tile bottleneck. Open cutouts belong solely to floor 1. At least one appears per stage, and traps and glints no longer spawn on floor 1 tiles hidden under stairs or platforms.",
-          "Each pair compares the v0.7.0 rectangular deck (left) against the redesigned v0.8.1 layout (right) with camera centered and HUD hidden. (Staged: camera centered)"
+          "Four of the 17 regular maps (6, 10, 14, and 18) feature unique floor 1.5 silhouettes (38–40 tiles) with inner corners, a three-sided courtyard, and a 2-tile-wide bridge—never narrowing to a 1-tile bottleneck. Open cutouts belong solely to floor 1. At least one appears per stage, and traps and glints no longer spawn on floor 1 tiles hidden under stairs or platforms.",
+          "Each pair compares the v0.7.0 rectangular deck (left) against the v0.8.2 non-rectangular layout (right) with camera centered and HUD hidden. (Staged: camera centered)"
         ],
         h3s: [
-          "Floor 1.5 Shape Comparison (Left: v0.7.0 Rectangles · Right: v0.8.1 New Shapes)",
+          "Floor 1.5 Shape Comparison (Left: v0.7.0 Rectangles · Right: v0.8.2 Shapes)",
           "Floor 1.5 Exploration, Courtyard, Bridge, Corners, Combat & Chests"
         ],
         cards: [
@@ -300,26 +347,26 @@
           [
             "v0.7.0 · Map 6 (8×5 rectangle, 40 tiles) (Staged: camera centered)",
             "v0.7.0 map 6 rectangular 8x5 floor 1.5",
-            "v0.8.1 · Map 6 (L-shape, 39 tiles) (Staged: camera centered)",
-            "v0.8.1 map 6 L-shaped 39-tile floor 1.5"
+            "v0.8.2 · Map 6 (L-shape, 39 tiles) (Staged: camera centered)",
+            "v0.8.2 map 6 L-shaped 39-tile floor 1.5"
           ],
           [
             "v0.7.0 · Map 10 (8×5 rectangle, 40 tiles) (Staged: camera centered)",
             "v0.7.0 map 10 rectangular 8x5 floor 1.5",
-            "v0.8.1 · Map 10 (U-shape around courtyard, 39 tiles) (Staged: camera centered)",
-            "v0.8.1 map 10 U-shaped 39-tile floor 1.5"
+            "v0.8.2 · Map 10 (U-shape around courtyard, 39 tiles) (Staged: camera centered)",
+            "v0.8.2 map 10 U-shaped 39-tile floor 1.5"
           ],
           [
             "v0.7.0 · Map 14 (4×10 rectangle, 40 tiles) (Staged: camera centered)",
             "v0.7.0 map 14 rectangular 4x10 floor 1.5",
-            "v0.8.1 · Map 14 (stepped taper, 38 tiles) (Staged: camera centered)",
-            "v0.8.1 map 14 stepped 38-tile floor 1.5"
+            "v0.8.2 · Map 14 (stepped taper, 38 tiles) (Staged: camera centered)",
+            "v0.8.2 map 14 stepped 38-tile floor 1.5"
           ],
           [
             "v0.7.0 · Map 18 (4×10 rectangle, 40 tiles) (Staged: camera centered)",
             "v0.7.0 map 18 rectangular 4x10 floor 1.5",
-            "v0.8.1 · Map 18 (two platforms + 2-tile bridge, 40 tiles) (Staged: camera centered)",
-            "v0.8.1 map 18 dual platforms with bridge floor 1.5"
+            "v0.8.2 · Map 18 (two platforms + 2-tile bridge, 40 tiles) (Staged: camera centered)",
+            "v0.8.2 map 18 dual platforms with bridge floor 1.5"
           ]
         ]
       },
@@ -492,14 +539,14 @@
       difficulty: {
         h2: "Difficulty & Damage",
         leads: [
-          "Combat stats and rules match v0.7.0, so overall difficulty is unchanged. Across 20,000 fresh auto-play seeds (±0.7 margin), first-run clear rates are about 47% (46.6%) when avoiding regular monsters and about 41% (40.6%) when fighting all—virtually identical to v0.7.0 (47.0% / 40.7%)."
+          "Combat stats and rules match v0.8.1 with no significant difficulty change. Across 20,000 fresh auto-play seeds (±0.7 margin), first-run clear rates are about 46% (46.2%) when avoiding regular monsters and about 41% (40.8%) when fighting all (compared to 46.6% / 40.6% in v0.8.1)."
         ],
         metrics: [
-          ["~47% (46.6%)", "First-run clear (avoiding regular monsters)"],
-          ["~41% (40.6%)", "First-run clear (fighting all monsters)"],
+          ["~46% (46.2%)", "First-run clear (avoiding regular monsters)"],
+          ["~41% (40.8%)", "First-run clear (fighting all monsters)"],
           ["Unchanged", "Monster ATK, HP & Potion values"]
         ],
-        tableHead: ["Monster", "Attack (unchanged in v0.8.1)", "Damage vs. DEF 5 + Shield"],
+        tableHead: ["Monster", "Attack (unchanged in v0.8.2)", "Damage vs. DEF 5 + Shield"],
         tableRows: [
           ["Hobgoblin (Mid-Boss)", "34", "15 damage"],
           ["Goblin Rider Melee (Mid-Boss)", "28 (hits twice)", "12 per hit (11 with Iron Shield DEF 6)"],
@@ -510,32 +557,28 @@
       updates: {
         h2: "Updates",
         bullets: [
-          "Weapon-gripping hand: the warrior's hand wraps naturally around the sword grip and stays visible with the sword across every motion.",
-          "Sword orientation: all 7 swords now point tip and blade edge straight toward the enemy, leading edge-first on swings (Rare and Legendary swords do not appear in the current game).",
-          "Monster weapons: all 6 monster types now aim their weapons toward the warrior, and arrows fly straight ahead.",
-          "Floor 1.5 shapes: replaced plain rectangles with distinct per-map shapes — map 6 L-shape (39 tiles), map 10 U-shape wrapping a courtyard (39 tiles), map 14 forward-tapering stepped shape (38 tiles), and map 18 two platforms connected by a 2-tile bridge (40 tiles).",
-          "HP panel & stage map fade: during exploration, either panel fades over 0.3s when a visible monster, chest, item, corpse gear, or warrior moves behind it, restoring after 1s clear (panels act independently; hidden other-floor entities and ambushes do not fade them).",
-          "Occluded tile rule: traps and floor glints no longer spawn on floor 1 tiles hidden under stairs or floor 1.5 platforms (combat drops and dropped items remain).",
-          "Difficulty unchanged: combat stats match v0.7.0, with 20,000-seed first-run clear rates of ~47% (46.6%) avoiding regular monsters and ~41% (40.6%, ±0.7) fighting all."
+          "Every map except the final boss map is now reachable without passing through the final boss map. Previously, about 1 in 4 stages placed a mid-boss map, regular map, or death map only behind the final boss—making it unreachable before clearing and preventing fallen gear recovery.",
+          "Enforced during both map placement and blocked-way generation; forced mid-boss rate is now approx. 48%.",
+          "Visuals, art, and combat stats remain identical to v0.8.1, with 20,000-seed first-run clear rates of ~46% (46.2%) avoiding regular monsters and ~41% (40.8%, ±0.7) fighting all."
         ]
       }
     },
     captions: {
       "overview-sword": "Combat idle stance: hand wrapping the hilt with blade edge aimed at the enemy (Steel Sword +4, HP 100/100)",
-      "overview-bridge": "Map 18's redesigned floor 1.5 with two platforms joined by a 2-tile bridge (HP 64/100)",
-      "overview-panel": "HP panel fading smoothly when a visible monster stands behind it during exploration (HP 100/100)",
+      "overview-bridge": "Map 18's floor 1.5 with two platforms joined by a 2-tile bridge (HP 62/100)",
+      "overview-panel": "HP panel fading smoothly when a visible monster stands behind it during exploration (HP 80/100)",
       "overview-start": "Start map HUD, 4×3 stage map, and floor map number 1",
       "sword-1-old": "Old Sword (ATK +0): idle stance with natural grip and forward-facing edge (HP 92/100)",
       "sword-2-goblin": "Goblin Longsword (ATK +1): idle stance (HP 90/100)",
       "sword-3-rusty": "Rusty Longsword (ATK +2): idle stance (HP 95/100)",
       "sword-4-soldier": "Soldier's Sword (ATK +3): idle stance (HP 80/100)",
-      "sword-5-steel": "Steel Sword (ATK +4): idle stance (HP 100/100)",
+      "sword-5-steel": "Steel Sword (ATK +4): idle stance (Seed 85, HP 100/100)",
       "sword-6-rare": "Rare Sword (+6): idle stance — does not appear in the current game (Staged: test weapon & stats)",
       "sword-7-legend": "Legendary Sword (+10): idle stance — does not appear in the current game (Staged: test weapon & stats)",
-      "sword-combo-1": "Sword swing 1/6 · Idle stance before swinging (Steel Sword +4, HP 62/110)",
+      "sword-combo-1": "Sword swing 1/6 · Idle stance before swinging (Soldier's Sword +3, HP 64/110)",
       "sword-combo-2": "Sword swing 2/6 · Lift: hand stays wrapped around the grip as the blade rises",
       "sword-combo-3": "Sword swing 3/6 · Slash: blade edge sweeps forward and down",
-      "sword-combo-4": "Sword swing 4/6 · Impact: 16 damage to the Goblin Fighter",
+      "sword-combo-4": "Sword swing 4/6 · Impact: 15 damage to the Goblin Fighter",
       "sword-combo-5": "Sword swing 5/6 · Follow-through across the frame",
       "sword-combo-6": "Sword swing 6/6 · Returning smoothly to idle stance",
       "enemy-fighter-1-rest": "Goblin Fighter · Idle stance (HP 100/100)",
@@ -556,9 +599,9 @@
       "enemy-swordsman-2-attack": "Fallen Goblin Swordsman · Attack: sword slashing forward (8 dmg)",
       "enemy-swordsman-3-strong": "Fallen Goblin Swordsman · Strong Attack: flaming blade cleaving straight down (19 dmg, HP 51/110)",
       "panel-1-solid": "Map 14 floor 1.5: nothing behind either panel, so both stay solid (HP 63/110)",
-      "panel-2-faded": "Map 14 floor 1.5: monster behind the HP panel fades only the HP panel while text stays legible (HP 100/100)",
+      "panel-2-faded": "Map 14 floor 1.5: monster behind the HP panel fades only the HP panel while text stays legible (Seed 31, HP 80/100)",
       "panel-3-map-faded": "Map 18 bridge: monster and chest behind the stage map fade only the map panel while icons stay clear (HP 100/100)",
-      "panel-4-floor-solid": "Map 14 floor 1: the same monster is hidden on floor 1.5, so the HP panel stays solid (HP 100/100)",
+      "panel-4-floor-solid": "Map 14 floor 1: the same monster is hidden on floor 1.5, so the HP panel stays solid (Seed 31, HP 80/100)",
       "stage-start-1": "Seed 1: 8 maps, mid-boss at (1,0), north and east exits",
       "stage-start-2": "Seed 2: 9 maps, mid-boss at (2,2), east exit",
       "stage-start-3": "Seed 3: 7 maps, mid-boss at (3,1), north exit",
@@ -567,7 +610,7 @@
       "stage-explored-3": "Seed 3: 6 visited maps and connections revealed on the stage map",
       "stage-final-boss": "Seed 1: entering the final boss map at top-right (3,0)",
       "stage-blocked-1": "One blocked way (rubble) shown as a broken link on the stage map",
-      "stage-blocked-2": "Two blocked ways (both chained gates) shown as broken links on the map",
+      "stage-blocked-2": "Two blocked ways (both chained gates) shown as broken links on the map (Seed 6, map 15, HP 64/110)",
       "blocked-rubble-up": "North exit sealed by rubble, showing a brief floating notice on push",
       "blocked-rubble-down": "South exit sealed by rubble; the floating notice leaves warrior and rubble unobstructed",
       "blocked-rubble-left": "West exit sealed by collapsed rubble",
@@ -578,7 +621,7 @@
       "blocked-gate-right": "East exit sealed by a chained gate",
       "map-01": "1 · Start map: supplies and broken pillars",
       "map-02": "2 · Mid-boss arena: locked doors and floating notice on entry",
-      "map-03": "3 · Final boss hall of pillars",
+      "map-03": "3 · Final boss hall of pillars (Seed 87, HP 55/110)",
       "map-04": "4 · Two rows of pillars with broken stumps",
       "map-05": "5 · Loose boulders around the center",
       "map-06": "6 · Twin iron fences with L-shaped floor 1.5 (39 tiles)",
@@ -588,7 +631,7 @@
       "map-10": "10 · Caved corner with U-shaped floor 1.5 around a courtyard (39 tiles)",
       "map-11": "11 · Slanted rows of stakes",
       "map-12": "12 · Stolen goods piled along the back",
-      "map-13": "13 · Four turning walls around the center",
+      "map-13": "13 · Four turning walls around the center (floor number partially overlapped by chest and monster)",
       "map-14": "14 · Stalagmite field with stepped floor 1.5 (38 tiles)",
       "map-15": "15 · Back and front prison cells",
       "map-16": "16 · Twin spiked barricades",
@@ -598,7 +641,7 @@
       "map-20": "20 · Walled corridors to north and south exits",
       "number-01": "Map 1 floor number (legible even with the warrior standing in the center)",
       "number-02": "Map 2 floor number (legible even with the mid-boss in the center)",
-      "number-03": "Map 3 floor number (legible even with the final boss in the center)",
+      "number-03": "Map 3 floor number (legible even with the final boss in the center, Seed 52, HP 60/110)",
       "number-04": "Map 4 floor number",
       "number-05": "Map 5 floor number",
       "number-06": "Map 6 floor number",
@@ -613,7 +656,7 @@
       "number-15": "Map 15 floor number",
       "number-16": "Map 16 floor number",
       "number-17": "Map 17 floor number",
-      "number-18": "Map 18 floor number",
+      "number-18": "Map 18 floor number (Seed 90, HP 62/100)",
       "number-19": "Map 19 floor number",
       "number-20": "Map 20 floor number",
       "upper-06-1-floor": "Map 6 · Floor 1: L-shaped floor 1.5 shows only dim tiles and obstacles; monsters and chest stay hidden",
@@ -622,17 +665,17 @@
       "upper-06-4-stair3": "Map 6 · Third stair step",
       "upper-06-5-top": "Map 6 · On floor 1.5: monsters and chest appear while floor 1 dims",
       "upper-06-6-below": "Map 6 · Walking under the platform: the upper deck fades to reveal the warrior",
-      "upper-06-7-corner": "Map 6 · Standing on floor 1 inside the inner corner of the L-shaped deck (HP 62/110)",
+      "upper-06-7-corner": "Map 6 · Standing on floor 1 inside the inner corner of the L-shaped deck (Seed 20, HP 63/110)",
       "upper-06-whole": "Map 6 · Full L-shaped floor 1.5 view (39 tiles) (Staged: camera centered)",
-      "upper-10-1-floor": "Map 10 · Floor 1: dim outline and obstacles of the U-shaped floor 1.5",
+      "upper-10-1-floor": "Map 10 · Floor 1: dim outline and obstacles of the U-shaped floor 1.5 (Seed 78)",
       "upper-10-2-stair1": "Map 10 · First stair step",
       "upper-10-3-stair2": "Map 10 · Second stair step",
       "upper-10-4-stair3": "Map 10 · Third stair step",
-      "upper-10-5-top": "Map 10 · On floor 1.5: monsters and chest revealed, floor 1 dimmed",
+      "upper-10-5-top": "Map 10 · On floor 1.5: upper tiles, obstacles, and nearby monster appear while floor 1 dims (the front chest lies just below the viewport; see the full-map view below)",
       "upper-10-6-below": "Map 10 · Walking under the platform: upper deck fades",
       "upper-10-7-courtyard": "Map 10 · Standing on floor 1 in the courtyard surrounded on three sides by floor 1.5 (HP 62/100)",
       "upper-10-8-courtyard-from-above": "Map 10 · Looking down into the dimmed courtyard from floor 1.5 (HP 62/100)",
-      "upper-10-whole": "Map 10 · Full U-shaped courtyard floor 1.5 view (39 tiles) (Staged: camera centered)",
+      "upper-10-whole": "Map 10 · Full U-shaped courtyard floor 1.5 view (39 tiles, showing the lower chest) (Staged: camera centered)",
       "upper-14-1-floor": "Map 14 · Floor 1: dim outline and stalagmites of the stepped floor 1.5",
       "upper-14-2-stair1": "Map 14 · First stair step",
       "upper-14-3-stair2": "Map 14 · Second stair step",
@@ -647,14 +690,14 @@
       "upper-18-4-stair3": "Map 18 · Third stair step",
       "upper-18-5-top": "Map 18 · On floor 1.5: monsters and chest revealed, floor 1 dimmed",
       "upper-18-6-below": "Map 18 · Walking under the platform: upper deck fades",
-      "upper-18-7-bridge": "Map 18 · Standing on the 2-tile-wide bridge linking both platforms (HP 64/100)",
-      "upper-18-8-bridge-below": "Map 18 · Walking beneath the bridge as the span fades overhead (HP 64/100)",
+      "upper-18-7-bridge": "Map 18 · Standing on the 2-tile-wide bridge linking both platforms (Seed 90, HP 62/100)",
+      "upper-18-8-bridge-below": "Map 18 · Walking beneath the bridge as the span fades overhead (Seed 90, HP 62/100)",
       "upper-18-whole": "Map 18 · Full dual-platform & bridge floor 1.5 view (40 tiles) (Staged: camera centered)",
       "upper-chest-1-closed": "Closed chest on floor 1.5 (map 6) showing the interact prompt (HP 44/110)",
       "upper-chest-2-open": "Opening the floor 1.5 chest shows the 3×4 chest alongside the bag",
-      "upper-battle-1-approach": "Approaching a monster on floor 1.5 (map 18, HP 74/100)",
-      "upper-battle-2-menu": "Combat action menu triggered on floor 1.5 (HP 74/100)",
-      "upper-battle-3-hit": "Landing a sword attack in a floor 1.5 battle (13 dmg, HP 74/100)",
+      "upper-battle-1-approach": "Approaching a monster on floor 1.5 (map 14, Seed 7, HP 95/100)",
+      "upper-battle-2-menu": "Combat action menu on floor 1.5 (Goblin Archer at 24/36 HP after warrior's 12-dmg surprise attack, warrior HP 95/100)",
+      "upper-battle-3-hit": "Landing a sword attack in a floor 1.5 battle (12 dmg, arrow -10 dmg, HP 85/100)",
       "trap-1-before": "Before stepping on the trap: the rusted iron trap is visible from the start (HP 100/100)",
       "trap-2-snap": "Triggering the trap: jaws snap shut for 10 damage and root the warrior (HP 90/100)",
       "trap-3-held": "Rooted in place: remaining timer (1.5s) shown; movement disabled (HP 90/100)",
@@ -665,19 +708,19 @@
       "shine-item-1-far": "Consumable · 5 tiles away: only an unidentifiable dull bundle appears with no glint",
       "shine-item-2-fading": "Consumable · Just inside 4 tiles: glint fading in smoothly",
       "shine-item-3-near": "Consumable · Stopped at 4 tiles: glint fully lit",
-      "shine-gear-1-far": "Dropped sword · 5 tiles away: only the sword is visible with no glint (HP 55/100)",
+      "shine-gear-1-far": "Dropped sword · 5 tiles away: only the sword is visible with no glint (Seed 4, map 13, HP 75/100)",
       "shine-gear-2-fading": "Dropped sword · Just inside 4 tiles: small star glint fading in on the blade",
       "shine-gear-3-near": "Dropped sword · Stopped at 4 tiles: small star clearly glinting on the blade",
       "shine-gear-zoom-1-far": "[Zoomed in] 5 tiles away: no glint on the sword blade",
       "shine-gear-zoom-2-fading": "[Zoomed in] Just inside 4 tiles: small star fading in on the blade",
       "shine-gear-zoom-3-near": "[Zoomed in] Stopped at 4 tiles: small star shining brightly on the blade",
-      "shine-corpse-1-far": "Corpse gear · 5 tiles away: dropped sword and shield visible with no glint (HP 60/100)",
+      "shine-corpse-1-far": "Corpse gear · 5 tiles away: dropped sword and shield visible with no glint (Seed 84, map 2, HP 41/100)",
       "shine-corpse-2-fading": "Corpse gear · Just inside 4 tiles: small star glint fading in on the fallen sword",
       "shine-corpse-3-near": "Corpse gear · Stopped at 4 tiles: small star clearly glinting on the fallen sword",
       "shine-corpse-zoom-1-far": "[Zoomed in] 5 tiles away: no glint on the fallen gear",
       "shine-corpse-zoom-2-fading": "[Zoomed in] Just inside 4 tiles: small star fading in on the fallen sword",
       "shine-corpse-zoom-3-near": "[Zoomed in] Stopped at 4 tiles: small star shining on the fallen sword",
-      "gate-1-locked": "Locked door status shown as brief boxless text on entering the mid-boss map",
+      "gate-1-locked": "Locked door status shown as brief boxless text on entering the mid-boss map (Seed 5)",
       "gate-2-open": "Door unlocked notice after defeating the mid-boss",
       "notice-trace-again": "Re-approaching a discovered boss trace shows the hint as brief floating text",
       "death-5-nothing-left": "Interacting with shattered gear shows a brief notice before clearing the spot",
@@ -691,7 +734,7 @@
       "pick-room-5-done": "Making space 5: sword placed cleanly into the bag (Staged: cursor drawn in)",
       "pick-no-fit": "Invalid placement: dragging the sword over a potion highlights slots red (Staged: cursor drawn in)",
       "pick-no-fit-2-back": "Releasing over an invalid spot snaps the item back to its original slot (Staged: cursor drawn in)",
-      "pick-full": "Bag full (8/8): no valid slots remain (Staged: cursor drawn in)",
+      "pick-full": "Bag full (8/8): no room left to pick up the Antidote (Seed 2, Run 2, HP 50/100) (Staged: cursor drawn in)",
       "pick-putdown-1-drag": "Dropping an item: dragging an antidote from the bag to Nearby Items (Staged: cursor drawn in)",
       "pick-putdown-2-done": "Dropped antidote appears in Nearby Items and can be picked back up (Staged: cursor drawn in)",
       "pick-putdown-3-floor": "The dropped antidote glints on the tile where the warrior stood",
@@ -703,27 +746,27 @@
       "walk-2": "Walking east — consecutive frame 2",
       "walk-3": "Walking east — consecutive frame 3",
       "walk-4": "Walking east — consecutive frame 4",
-      "chase-1": "Chaser monster has not noticed the warrior yet",
+      "chase-1": "Chaser monster has not noticed the warrior yet (Seed 53, Run 2, map 11, HP 93/100)",
       "chase-2": "Chaser spots the warrior and displays '!'",
       "chase-3": "Blocked by an obstacle, the monster begins routing around it",
       "chase-4": "Rounding the obstacle along the shortest path",
       "chase-5": "Closing in on the warrior",
       "chase-6": "Reaching the warrior right before combat starts",
       "action-20-raid-player": "Surprise attack: warrior approaches a stationary Goblin Fighter and hits first (weak-point 13 dmg, HP 100/100)",
-      "action-21-raid-monster": "Surprised: a Goblin Rogue walks into the stationary warrior and hits first (-8 dmg, HP 57/100)",
-      "ambush-1": "Screen darkens mid-walk as an ambush triggers",
-      "ambush-2": "Goblin Rogue lunges out with the 'Ambush!' alert",
-      "ambush-3": "Torches flare back up as both sides take combat stances",
-      "ambush-4": "Choosing an action right after an ambush (HP 84/100)",
-      "ambush-5": "Taking a venomous dagger hit from the ambushing Goblin Rogue (-8 dmg, HP 76/100)",
+      "action-21-raid-monster": "Surprised: a Goblin Rogue walks into the stationary warrior and hits first (-7 dmg, Seed 53, HP 86/100)",
+      "ambush-1": "Screen darkens mid-walk as an ambush triggers (Seed 4, map 6)",
+      "ambush-2": "Goblin Rogue lunges out with the 'Ambush!' alert (HP 100/100)",
+      "ambush-3": "Torches flare back up as both sides take combat stances (HP 100/100)",
+      "ambush-4": "Choosing an action right after an ambush (HP 100/100)",
+      "ambush-5": "Taking a hit from the ambushing Goblin Rogue (-8 dmg, HP 92/100)",
       "action-01-sword": "Basic sword attack (10 dmg, HP 100/100)",
       "action-02-strong": "Strong Attack dealing 2× attack power (20 dmg, HP 87/100)",
       "action-03-aim-menu": "Choosing between normal attack and Aim Weak Point with hit chance shown (60%, HP 53/100)",
       "action-04-aim-hit": "Weak-point hit dealing 1.3× damage (15 dmg, HP 53/100)",
       "action-05-aim-miss": "Missed weak-point attempt dealing no damage (HP 54/110)",
       "action-06-break": "Landing the required weak-point hits triggers Break (13 dmg, HP 53/100)",
-      "action-07-broken-rest": "Broken enemy loses its turn (HP 54/110)",
-      "action-08-broken-double-damage": "Strong Attack on a broken enemy: guaranteed weak-point hit for 2× break damage (72 dmg, HP 54/110)",
+      "action-07-broken-rest": "Broken enemy loses its turn (Seed 2, Run 2, HP 58/110)",
+      "action-08-broken-double-damage": "Strong Attack on a broken enemy: guaranteed weak-point hit for 2× break damage (66 dmg, HP 58/110)",
       "action-09-double-player": "Warrior triggers a double action (HP 54/110)",
       "action-10-double-enemy": "Enemy triggers a double action (HP 39/110)",
       "action-11-bash": "Shield Bash dealing half attack power (5 dmg, HP 70/100)",
@@ -745,7 +788,7 @@
       "battle-midboss-hobgoblin-1-menu": "Opening turn against the Hobgoblin mid-boss (HP 100/100)",
       "battle-midboss-hobgoblin-2-hit": "Sword attack hitting the Hobgoblin (10 dmg, HP 100/100)",
       "battle-midboss-hobgoblin-3-enemy-hit": "Hobgoblin's heavy hammer strike (ATK 34, -15 dmg, HP 85/100)",
-      "battle-midboss-rider-1-menu": "Opening turn against the Goblin Rider mid-boss (HP 100/100)",
+      "battle-midboss-rider-1-menu": "Opening turn against the Goblin Rider mid-boss (Seed 12, HP 100/100)",
       "battle-midboss-rider-2-bow": "Goblin Rider's bow shot (ATK 9, -2 dmg, HP 98/100)",
       "battle-midboss-rider-3-melee": "Second strike of Goblin Rider's double melee attack (ATK 28, -12 dmg, HP 26/100)",
       "battle-finalboss-1-menu": "Opening turn against the Fallen Goblin Swordsman (HP 62/110)",
@@ -761,14 +804,14 @@
       "pick-chest-bag": "Interacting opens the 3×4 chest side by side with the 2×4 bag",
       "chest-2-open-taken": "After dragging the Steel Sword from the chest into the bag (Staged: cursor drawn in)",
       "chest-3-empty": "Empty chests stay open and remain interactable for storing items",
-      "chest-4-open-shield-left": "An Iron Shield left inside an open chest",
+      "chest-4-open-shield-left": "An Iron Shield left inside an open chest (Seed 5, map 12)",
       "chest-5-open-sword-left": "A sword left inside an open chest",
       "pick-store-1-drag": "Storing items: dragging a Potion from the bag into the 3×4 chest (Staged: cursor drawn in)",
       "pick-store-2-done": "Stored Potion stays safely in the chest for the rest of the run (Staged: cursor drawn in)",
       "glint-1-before": "Approaching a glint displays the interact prompt without auto-pickup",
       "glint-2a-drag": "Dragging a Potion from Nearby Items into the bag (Staged: cursor drawn in)",
       "glint-2-picked": "Potion placed into the bag (Staged: cursor drawn in)",
-      "glint-3-bag-full": "When the bag is full, the item remains on the floor (Staged: cursor drawn in)",
+      "glint-3-bag-full": "When the bag is full (8/8), the Antidote remains on the floor (Seed 2, Run 2, HP 50/100) (Staged: cursor drawn in)",
       "drop-1-battle": "Victory notice stating loot dropped on the floor instead of entering the bag (HP 62/100)",
       "drop-2-explore": "Back on the map, the dropped consumable glints with an interact prompt",
       "drop-3-near": "Pressing interact displays the dropped Potion in Nearby Items",
@@ -786,27 +829,27 @@
       "death-4-both-broken": "Dying with starter gear leaves only shattered fragments",
       "death-6-both-intact": "Both uncommon sword and shield dropped intact on the death tile",
       "death-7-both-recovered": "Equipping the recovered sword and dropping the old one to make room for the shield (Staged: cursor drawn in)",
-      "clear": "Clear screen after defeating the Fallen Goblin Swordsman",
+      "clear": "Clear screen after defeating the Fallen Goblin Swordsman (Seed 9)",
       "damage-hobgoblin": "Hobgoblin (ATK 34): 15 damage vs. DEF 5 + shield (HP 85/100)",
-      "damage-rider-melee": "Goblin Rider melee (ATK 28): two hits of 12 damage vs. DEF 5 + shield (HP 60/100 after first hit)",
-      "damage-rider-bow": "Goblin Rider bow (ATK 9): 2 damage vs. DEF 5 + shield (HP 50/100)",
+      "damage-rider-melee": "Goblin Rider melee (ATK 28): two hits of 12 damage vs. DEF 5 + shield (Seed 5, Run 2, HP 41/100 after first hit)",
+      "damage-rider-bow": "Goblin Rider bow (ATK 9): 2 damage vs. DEF 5 + shield (Seed 5, Run 2, HP 53/100)",
       "damage-archer": "Goblin Archer arrow (ATK 24): 10 damage vs. DEF 5 + shield (HP 80/100)"
     },
     videos: {
-      "clip-restart-number": { duration: "22.60s", caption: "Checking map 12's floor number, dying to a monster, restarting, and walking back to the same stage cell (col 2, row 3) to see map 9 — unedited single take" },
+      "clip-restart-number": { duration: "19.33s", caption: "Checking map 12's floor number, dying to a monster, restarting, and walking back to the same stage cell (col 2, row 3) to see map 19 — Seed 49, unedited single take" },
       "clip-stairs": { duration: "16.60s", caption: "Map 10: climbing the stairs, circling the U-shaped floor 1.5, and descending through the inner courtyard as visibility shifts" },
       "clip-bridge": { duration: "12.40s", caption: "Map 18: climbing the stairs, crossing the 2-tile-wide bridge to the opposite platform, and returning down" },
-      "clip-below": { duration: "10.20s", caption: "Map 18: walking on floor 1 beneath the bridge and both platforms as the overhead deck fades" },
-      "clip-upper-battle": { duration: "7.00s", caption: "Map 18: engaging a Goblin Fighter up on floor 1.5" },
+      "clip-below": { duration: "10.20s", caption: "Map 18: walking on floor 1 beneath the bridge and both platforms as the overhead deck fades (Seed 90)" },
+      "clip-upper-battle": { duration: "6.60s", caption: "Map 14: engaging a Goblin Archer up on floor 1.5 (Seed 7)" },
       "clip-trap": { duration: "10.40s", caption: "Map 13: stepping on a floor trap, taking 10 damage, staying rooted for 3 seconds, and walking away once freed" },
       "clip-trap-raid": { duration: "10.20s", caption: "Map 20: while rooted in a trap, a monster approaches for a surprise attack and the warrior strikes back in combat" },
       "clip-shine": { duration: "12.73s", caption: "Map 13: approaching a floor consumable turns its glint on within 4 tiles, backing away fades it out, and returning lights it again" },
       "clip-pick-glint": { duration: "6.47s", caption: "Approaching a glint, opening Nearby Items, dragging the item into the bag, and closing (Staged: cursor drawn in)" },
-      "clip-chest-room": { duration: "10.33s", caption: "Opening a chest, moving a Potion to clear a vertical column, and dragging in a sword (Staged: cursor drawn in)" },
+      "clip-chest-room": { duration: "8.67s", caption: "Opening the floor 1.5 chest in map 6, moving a Potion to clear a vertical column, and dragging in a sword (Seed 6, Run 2) (Staged: cursor drawn in)" },
       "clip-walk": { duration: "26.13s", caption: "Walking from the start map across maps 19, 10, 16, 4, 18, and 13 as the camera follows and fills in the stage map" },
-      "clip-chase": { duration: "13.07s", caption: "Chaser monster routing around obstacles for a surprise attack, followed by the warrior's counterattack" },
+      "clip-chase": { duration: "16.13s", caption: "Chaser monster routing around obstacles for a surprise attack, followed by the warrior's counterattack (Seed 53, Run 2, map 11)" },
       "clip-raid-player": { duration: "7.33s", caption: "Warrior sneaking up on a stationary monster for a surprise attack, followed by a sword strike" },
-      "clip-raid-monster": { duration: "8.00s", caption: "Stationary warrior caught in a surprise attack by an approaching monster, then striking back" },
+      "clip-raid-monster": { duration: "9.53s", caption: "Stationary warrior caught in a surprise attack by an approaching monster, then striking back (Seed 21, map 4)" },
       "clip-ambush": { duration: "7.40s", caption: "Ambush triggering mid-walk and transitioning into combat" },
       "clip-battle": { duration: "16.00s", caption: "Full battle against a Goblin Fighter from opening turn through victory and floor loot drop" },
       "clip-battle-finalboss": { duration: "28.80s", caption: "Opening stretch of the final boss fight against the Fallen Goblin Swordsman (sword attacks, boss strikes, and flaming Strong Attack)" }
